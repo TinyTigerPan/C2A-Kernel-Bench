@@ -1,0 +1,10 @@
+name: sgm_8dir_stereo_cost_dp
+level: L4
+source_repo: fixstars/libSGM
+source_file: src/cost_aggregation.cu
+inputs:
+  cost_vol: {dtype: float32, shape: "[H, W, D]", contiguous: true}
+  p1:       {type: float}
+  p2:       {type: float}
+outputs:
+  agg_cost: {dtype: float32, shape: "[H, W, D]", contiguous: true}

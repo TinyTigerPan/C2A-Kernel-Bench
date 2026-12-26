@@ -1,0 +1,33 @@
+{
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "method": "upstream_original_cu (vLLM fused_minimax_m3_qknorm_rope_kv_insert_kernel.cu SM90)",
+  "cases": {
+    "decode_m64_q64_kv8_iq16_r64": {
+      "h100_cuda_us": 18.529,
+      "h100_eager_us": 851.245,
+      "h100_pcie_cuda_us_legacy": 12.779
+    },
+    "prefill_m512_q64_kv8_iq16_r64": {
+      "h100_cuda_us": 18.38,
+      "h100_eager_us": 853.615,
+      "h100_pcie_cuda_us_legacy": 19.972
+    },
+    "prefill_m2048_q32_kv8_iq8_r64": {
+      "h100_cuda_us": 43.564,
+      "h100_eager_us": 1016.012,
+      "h100_pcie_cuda_us_legacy": 46.61
+    },
+    "prefill_m1024_q64_kv8_iq16_r96": {
+      "h100_cuda_us": 43.131,
+      "h100_eager_us": 1017.079,
+      "h100_pcie_cuda_us_legacy": 41.154
+    },
+    "prefill_m4096_q32_kv4_iq8_r64": {
+      "h100_cuda_us": 61.026,
+      "h100_eager_us": 1308.018,
+      "h100_pcie_cuda_us_legacy": 76.648
+    }
+  },
+  "task": "l4-minimax-m3-qknorm-rope-kv",
+  "calibration_version": "sxm5_v3_authentic_upstream"
+}

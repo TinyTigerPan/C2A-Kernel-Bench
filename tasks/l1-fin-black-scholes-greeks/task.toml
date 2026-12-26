@@ -1,0 +1,20 @@
+schema_version = "1.4"
+
+[metadata]
+budget_tier = "standard"
+name = "l1-fin-black-scholes-greeks"
+level = "L1"
+category = "quant_finance_black_scholes_greeks"
+source_repo = "NVIDIA/cuda-samples"
+source_file = "Samples/5_Domain_Specific/BlackScholes/BlackScholes_kernel.cuh"
+target_hardware = "Ascend910B3"
+reference_gpu = "NVIDIA H100 PCIe"
+
+[agent]
+timeout_sec = 1200.0
+
+[verifier]
+timeout_sec = 600.0
+
+[environment]
+build_timeout_sec = 600.0

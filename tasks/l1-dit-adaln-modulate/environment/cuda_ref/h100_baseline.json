@@ -1,0 +1,33 @@
+{
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "method": "upstream_original_triton (SGLang scale_shift_triton.py)",
+  "cases": {
+    "flux_b1_s4096_d3072": {
+      "h100_cuda_us": 73.663,
+      "h100_eager_us": 560.778,
+      "h100_pcie_cuda_us_legacy": 134.844
+    },
+    "wan21_b1_s16384_d3072": {
+      "h100_cuda_us": 282.76,
+      "h100_eager_us": 2022.216,
+      "h100_pcie_cuda_us_legacy": 484.529
+    },
+    "dit_xl_b4_s2048_d4096": {
+      "h100_cuda_us": 205.249,
+      "h100_eager_us": 1382.319,
+      "h100_pcie_cuda_us_legacy": 397.716
+    },
+    "sd35_b2_s4096_d2432": {
+      "h100_cuda_us": 126.077,
+      "h100_eager_us": 851.289,
+      "h100_pcie_cuda_us_legacy": 264.294
+    },
+    "wan21_b2_s8192_d5120": {
+      "h100_cuda_us": 500.22,
+      "h100_eager_us": 3329.965,
+      "h100_pcie_cuda_us_legacy": 954.398
+    }
+  },
+  "task": "l1-dit-adaln-modulate",
+  "calibration_version": "sxm5_v3_authentic_upstream"
+}

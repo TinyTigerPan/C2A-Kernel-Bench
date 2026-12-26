@@ -1,0 +1,20 @@
+schema_version = "1.4"
+
+[metadata]
+budget_tier = "standard"
+name = "l4-mamba2-ssd-chunk-scan"
+level = "L4"
+category = "llm_ssm_mamba2_ssd_chunk_scan"
+source_repo = "state-spaces/mamba"
+source_file = "mamba_ssm/ops/triton/ssd_combined.py"
+target_hardware = "Ascend910B3"
+reference_gpu = "NVIDIA H100 PCIe"
+
+[agent]
+timeout_sec = 5400.0
+
+[verifier]
+timeout_sec = 900.0
+
+[environment]
+build_timeout_sec = 600.0

@@ -1,0 +1,16 @@
+name: cufinufft_es_spread_3d
+level: L4
+source_repo: flatironinstitute/finufft
+source_file: src/cuda/spreadinterp.cu
+inputs:
+  x:    {dtype: float32, shape: "[M]", contiguous: true, note: "non-uniform coords in [0, 2*pi)"}
+  y:    {dtype: float32, shape: "[M]", contiguous: true, note: "non-uniform coords in [0, 2*pi)"}
+  z:    {dtype: float32, shape: "[M]", contiguous: true, note: "non-uniform coords in [0, 2*pi)"}
+  c_re: {dtype: float32, shape: "[M]", contiguous: true}
+  c_im: {dtype: float32, shape: "[M]", contiguous: true}
+  N:    {type: int, note: "uniform 3D grid size N x N x N (e.g. 32, 48, 64)"}
+  beta: {type: float, note: "ES kernel shape parameter (e.g. 13.8)"}
+  w:    {type: int, note: "even support width (6 -> 6x6x6 = 216 grid points per NU point)"}
+outputs:
+  grid_re: {dtype: float32, shape: "[N, N, N]"}
+  grid_im: {dtype: float32, shape: "[N, N, N]"}

@@ -1,0 +1,13 @@
+name: amr_morton_zorder_prolong
+level: L4
+domain: STEM/Astrophysics/AMR
+source_repo: Forceflow/libmorton
+source_file: include/libmorton/morton3D.h
+inputs:
+  sorted_codes: {dtype: int64, shape: "[N]", contiguous: true}
+  coarse_u:     {dtype: float32, shape: "[N, C]", contiguous: true}
+  query_coords: {dtype: int32, shape: "[Q, 3]", contiguous: true}
+outputs:
+  fine_u: {dtype: float32, shape: "[Q, C]", contiguous: true}
+accuracy: {atol: 1.0e-5, rtol: 1.0e-5}
+hardware_peak_910b3: {hbm_tbps: 1.6, vec_fp32_tflops: 9.2}

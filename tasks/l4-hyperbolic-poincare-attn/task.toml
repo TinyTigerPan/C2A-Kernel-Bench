@@ -1,0 +1,21 @@
+schema_version = "1.4"
+
+[metadata]
+budget_tier = "standard"
+name = "l4-hyperbolic-poincare-attn"
+level = "L4"
+category = "hyperbolic_poincare_attention"
+domain = "LLM/Graph"
+source_repo = "mil-tokyo/hyperbolic_nn_plusplus"
+source_file = "geoopt_plusplus/manifolds/stereographic/math.py"
+target_hardware = "Ascend910B3"
+reference_gpu = "NVIDIA H100 PCIe"
+
+[agent]
+timeout_sec = 5400.0
+
+[verifier]
+timeout_sec = 900.0
+
+[environment]
+build_timeout_sec = 600.0

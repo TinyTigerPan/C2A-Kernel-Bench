@@ -1,0 +1,20 @@
+schema_version = "1.4"
+
+[metadata]
+budget_tier = "standard"
+name = "l4-bio-cryoem-fourier-slice-insert"
+level = "L4"
+category = "compbio_cryoem_fourier_slice_interpolation"
+source_repo = "3dem/relion"
+source_file = "src/acc/cuda/cuda_kernels/wavg.cuh"
+target_hardware = "Ascend910B3"
+reference_gpu = "NVIDIA H100 PCIe"
+
+[agent]
+timeout_sec = 5400.0
+
+[verifier]
+timeout_sec = 900.0
+
+[environment]
+build_timeout_sec = 600.0

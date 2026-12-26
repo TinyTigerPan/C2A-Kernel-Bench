@@ -1,0 +1,19 @@
+name: sph_fluid_wendland_c2
+level: L4
+source_repo: DualSPHysics/DualSPHysics
+source_file: src/source/JSphGpu_ker.cu
+inputs:
+  pos:        {dtype: float32, shape: "[N, 3]", contiguous: true}
+  vel:        {dtype: float32, shape: "[N, 3]", contiguous: true}
+  mass:       {dtype: float32, shape: "[N]", contiguous: true}
+  nbr_idx:    {dtype: int32,   shape: "[N, MaxNbr]", contiguous: true}
+  h:          {dtype: float32, scalar: true}
+  rho0:       {dtype: float32, scalar: true}
+  c0:         {dtype: float32, scalar: true}
+  gamma_eos:  {dtype: float32, scalar: true}
+  alpha_visc: {dtype: float32, scalar: true}
+outputs:
+  rho:        {dtype: float32, shape: "[N]"}
+  accel:      {dtype: float32, shape: "[N, 3]"}
+accuracy: {atol: 1.0e-3, rtol: 1.0e-4}
+hardware_peak_910b3: {hbm_tbps: 1.6, vec_fp32_tflops: 9.2}

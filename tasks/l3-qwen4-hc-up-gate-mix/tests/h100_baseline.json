@@ -1,0 +1,66 @@
+{
+  "gpu": "NVIDIA H100 80GB HBM3 (SXM5)",
+  "note": "hc_up_gate_mix.cu targets SM100 tcgen05; H100 baseline uses torch.compile(max-autotune) on SM90",
+  "cases": [
+    {
+      "name": "decode_16_H2560_R320",
+      "M": 16,
+      "H": 2560,
+      "R": 320,
+      "h100_eager_us": 67.244,
+      "h100_cuda_us": 40.076,
+      "min_hbm_bytes": 6973440,
+      "gemm_flops": 104857600,
+      "h100_pcie_cuda_us_legacy": 78.629
+    },
+    {
+      "name": "decode_64_H2560_R320",
+      "M": 64,
+      "H": 2560,
+      "R": 320,
+      "h100_eager_us": 101.583,
+      "h100_cuda_us": 53.144,
+      "min_hbm_bytes": 8232960,
+      "gemm_flops": 419430400,
+      "h100_pcie_cuda_us_legacy": 87.865
+    },
+    {
+      "name": "prefill_512_H2560_R320",
+      "M": 512,
+      "H": 2560,
+      "R": 320,
+      "h100_eager_us": 197.844,
+      "h100_cuda_us": 143.135,
+      "min_hbm_bytes": 19988480,
+      "gemm_flops": 3355443200,
+      "h100_pcie_cuda_us_legacy": 182.346
+    },
+    {
+      "name": "prefill_2048_H2560_R320",
+      "M": 2048,
+      "H": 2560,
+      "R": 320,
+      "h100_eager_us": 626.925,
+      "h100_cuda_us": 429.601,
+      "min_hbm_bytes": 60293120,
+      "gemm_flops": 13421772800,
+      "h100_pcie_cuda_us_legacy": 612.842
+    },
+    {
+      "name": "prefill_1024_H2048_R256",
+      "M": 1024,
+      "H": 2048,
+      "R": 256,
+      "h100_eager_us": 255.023,
+      "h100_cuda_us": 158.564,
+      "min_hbm_bytes": 25690112,
+      "gemm_flops": 4294967296,
+      "h100_pcie_cuda_us_legacy": 226.762
+    }
+  ],
+  "calibration_mode": "sm90_official_bench_h100",
+  "timing_method": "cuda_event_official",
+  "geomean_sxm5_us": 115.737,
+  "geomean_pcie_us_legacy": 177.273,
+  "ratio_pcie_over_sxm5": 1.532
+}

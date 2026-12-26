@@ -1,0 +1,15 @@
+name: dcp_context_parallel_lse
+level: L5
+world_size: 4
+interconnect: Ascend910B3_FullMesh_HCCS
+source_repo: flashinfer-ai/flashinfer
+source_file: include/flashinfer/comm/dcp_lse_reduce.cuh
+inputs:
+  local_out: {dtype: bfloat16, shape: "[B, H, S, D]", contiguous: true, note: "rank-local attention output"}
+  local_lse: {dtype: float32, shape: "[B, H, S]", contiguous: true, note: "rank-local natural-log LSE (-inf allowed)"}
+  group:     {type: ProcessGroup, world_size: 4, backend: hccl}
+outputs:
+  merged_out: {dtype: bfloat16, shape: "[B, H, S, D]", note: "globally merged attention output"}
+  merged_lse: {dtype: float32, shape: "[B, H, S]", note: "global logsumexp across ranks"}
+accuracy: {out_atol: 2.0e-2, out_rtol: 2.0e-2, lse_atol: 1.0e-3, lse_rtol: 1.0e-3}
+hardware_peak_4x910b3: {hbm_tbps: 1.6, hccs_link_gbps: 196.0}

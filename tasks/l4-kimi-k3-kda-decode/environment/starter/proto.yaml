@@ -1,0 +1,22 @@
+name: kimi_k3_kda_decode
+level: L4
+source_repo: vllm-project/vllm
+source_file: csrc/kimi_k3/fused_kda_decode_kernel.cu
+inputs:
+  x:             {dtype: bfloat16, shape: "[B, 3*H*128]", contiguous: true}
+  weight:        {dtype: float32, shape: "[3, 4, H*128]", contiguous: true}
+  bias:          {dtype: float32, shape: "[3*H*128]", optional: true}
+  conv_state:    {dtype: bfloat16, shape: "[slots, 3, 3*H*128]", contiguous: true, in_place: true}
+  raw_g:         {dtype: bfloat16, shape: "[1, B, H, 128]", contiguous: true}
+  raw_beta:      {dtype: bfloat16, shape: "[1, B, H]", contiguous: true}
+  a_log:         {dtype: float32, shape: "[H]", contiguous: true}
+  dt_bias:       {dtype: float32, shape: "[H*128]", contiguous: true}
+  state_indices: {dtype: int32, shape: "[B]", contiguous: true}
+  state:         {dtype: float32, shape: "[slots, H, 128, 128]", contiguous: true, in_place: true}
+  out:           {dtype: bfloat16, shape: "[1, B, H, 128]", contiguous: true, out_in_place: true}
+  lower_bound:   {type: float, optional: true}
+  output_gate:   {dtype: bfloat16, shape: "[1, B, H, 128]", optional: true}
+  norm_weight:   {dtype: float32, shape: "[128]", optional: true}
+  norm_eps:      {type: float, default: 1.0e-6}
+accuracy: {out_atol: 3.5e-2, out_rtol: 3.5e-2, state_atol: 5.0e-3, state_rtol: 5.0e-3}
+hardware_peak_910b3: {hbm_tbps: 1.6}

@@ -1,0 +1,15 @@
+name: vsa_3d_block_routing_forward
+level: L4
+domain: Multimodal/Video
+source_repo: hao-ai-lab/FastVideo
+source_file: fastvideo-kernel/csrc/attention/block_sparse_h100.cu
+inputs:
+  q: {dtype: bfloat16, shape: "[B, H, T, Y, X, 128]", contiguous: true}
+  k: {dtype: bfloat16, shape: "[B, H, T, Y, X, 128]", contiguous: true}
+  v: {dtype: bfloat16, shape: "[B, H, T, Y, X, 128]", contiguous: true}
+  topk_cuboids: {type: int, default: 8}
+outputs:
+  out: {dtype: bfloat16, shape: "[B, H, T, Y, X, 128]", contiguous: true}
+constants: {cuboid: [2, 4, 4], cuboid_tokens: 32, head_dim: 128}
+accuracy: {atol: 0.012, rtol: 0.025, max_rel_l2: 0.008}
+hardware_peak_910b3: {hbm_tbps: 1.6, cube_bf16_tflops: 313.0}

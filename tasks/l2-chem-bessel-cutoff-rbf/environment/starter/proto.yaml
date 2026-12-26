@@ -1,0 +1,15 @@
+name: bessel_cutoff_rbf
+level: L2
+source_repo: ACEsuit/mace
+source_file: mace/modules/radial.py
+inputs:
+  pos:        {dtype: float32, shape: "[N_atoms, 3]", contiguous: true}
+  edge_index: {dtype: int32, shape: "[2, E]", contiguous: true}
+  r_cut:      {type: float, default: 5.0}
+  n_rbf:      {type: int, values: [8, 16], default: 8}
+  p:          {type: int, default: 6}
+outputs:
+  rbf:       {dtype: float32, shape: "[E, n_rbf]"}
+  edge_dist: {dtype: float32, shape: "[E]"}
+accuracy: {atol: 1.0e-4, rtol: 1.0e-4}
+hardware_peak_910b3: {hbm_tbps: 1.6, vec_fp32_tflops: 9.2}

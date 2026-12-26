@@ -1,0 +1,15 @@
+name: ulysses_sp4_alltoall_qkv
+level: L5
+world_size: 4
+interconnect: Ascend910B3_FullMesh_HCCS
+source_repo: flashinfer-ai/flashinfer
+source_file: include/flashinfer/comm/ulysses_all_to_all.cuh
+inputs:
+  x_local: {dtype: bfloat16, shape: "[B, S_local, H_total, D]", contiguous: true, note: "rank-local sequence shard"}
+  cos:     {dtype: float32, shape: "[4*S_local, D//2]", contiguous: true, note: "full-sequence RoPE cos table"}
+  sin:     {dtype: float32, shape: "[4*S_local, D//2]", contiguous: true, note: "full-sequence RoPE sin table"}
+  group:   {type: ProcessGroup, world_size: 4, backend: hccl}
+outputs:
+  y_local: {dtype: bfloat16, shape: "[B, 4*S_local, H_total//4, D]", note: "head-sharded full-sequence RoPE output"}
+accuracy: {atol: 2.0e-2, rtol: 2.0e-2}
+hardware_peak_4x910b3: {hbm_tbps: 1.6, hccs_link_gbps: 196.0}

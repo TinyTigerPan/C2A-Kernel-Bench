@@ -1,0 +1,20 @@
+name: mace_symmetric_contraction
+level: L4
+source_repo: ACEsuit/mace
+source_file: mace/modules/symmetric_contraction.py
+inputs:
+  node_feats:   {dtype: float32, shape: "[N_nodes, C, 9]", contiguous: true}
+  node_species: {dtype: int32,   shape: "[N_nodes]", contiguous: true}
+  w3:           {dtype: float32, shape: "[S, K3, C]", contiguous: true}
+  w2:           {dtype: float32, shape: "[S, K2, C]", contiguous: true}
+  w1:           {dtype: float32, shape: "[S, C]", contiguous: true}
+  cg3_idx:      {dtype: int32,   shape: "[P3, 3]", contiguous: true}
+  cg3_path:     {dtype: int32,   shape: "[P3]", contiguous: true}
+  cg3_val:      {dtype: float32, shape: "[P3]", contiguous: true}
+  cg2_idx:      {dtype: int32,   shape: "[P2, 2]", contiguous: true}
+  cg2_path:     {dtype: int32,   shape: "[P2]", contiguous: true}
+  cg2_val:      {dtype: float32, shape: "[P2]", contiguous: true}
+outputs:
+  out:          {dtype: float32, shape: "[N_nodes, C]"}
+accuracy: {atol: 1.0e-4, rtol: 1.0e-4}
+hardware_peak_910b3: {hbm_tbps: 1.6, vec_fp32_tflops: 9.2}

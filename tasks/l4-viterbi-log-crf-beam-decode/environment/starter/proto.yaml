@@ -1,0 +1,10 @@
+name: viterbi_log_crf_decode
+level: L4
+source_repo: nanoporetech/dorado
+source_file: dorado/basecall/decode/CUDADecoder.cpp
+inputs:
+  trans_scores: {dtype: float32, shape: "[B, T, S, 4]", contiguous: true, note: "S in {256, 1024}; state s + base b -> next_s = ((s << 2) | b) & (S - 1)"}
+  init_scores:  {dtype: float32, shape: "[B, S]", contiguous: true}
+outputs:
+  best_path:    {dtype: int32,   shape: "[B, T]", note: "optimal DNA base sequence in {0,1,2,3}, ties broken by smaller predecessor state"}
+  best_score:   {dtype: float32, shape: "[B]", note: "optimal Viterbi max-plus log score"}

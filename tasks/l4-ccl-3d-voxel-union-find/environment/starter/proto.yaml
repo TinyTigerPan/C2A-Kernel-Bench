@@ -1,0 +1,11 @@
+name: ccl_3d_voxel_union_find
+level: L4
+domain: STEM/Medical Imaging
+source_repo: prittt/YACCLAB
+source_file: cuda/src/labeling_allegretti_2019_BKE.cu
+inputs:
+  mask: {dtype: uint8, shape: "[B, D, H, W]", contiguous: true}
+outputs:
+  labels: {dtype: int32, shape: "[B, D, H, W]", contiguous: true}
+accuracy: {exact: true}
+hardware_peak_910b3: {hbm_tbps: 1.6, vec_ops_tops: 9.2}

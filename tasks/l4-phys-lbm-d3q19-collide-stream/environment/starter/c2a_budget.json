@@ -1,0 +1,7 @@
+{
+  "task_id": "l4-phys-lbm-d3q19-collide-stream",
+  "level": "L4",
+  "tier": "standard",
+  "budget_sec": 5400,
+  "soft_margin_sec": 150
+}

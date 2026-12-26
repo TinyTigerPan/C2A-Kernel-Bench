@@ -1,0 +1,10 @@
+name: eikonal_redblack_3d
+level: L4
+source_repo: c2a_bench/reference
+source_file: cuda_ref/eikonal_redblack_3d.cu
+inputs:
+  T_init:   {dtype: float32, shape: "[NZ, NY, NX]", contiguous: true, note: "0.0 at source voxels, positive finite (e.g. 1e6) elsewhere"}
+  slowness: {dtype: float32, shape: "[NZ, NY, NX]", contiguous: true, note: "h = 1/c(x) > 0"}
+  n_iters:  {type: int, note: "exact number of Red-Black 3D Checkerboard Gauss-Seidel iterations"}
+outputs:
+  T_out:    {dtype: float32, shape: "[NZ, NY, NX]", note: "arrival-time field after n_iters Red-Black Godunov upwind sweeps"}

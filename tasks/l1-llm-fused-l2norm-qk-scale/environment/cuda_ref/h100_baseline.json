@@ -1,0 +1,37 @@
+{
+  "gpu": "NVIDIA H100 80GB HBM3 (SXM5)",
+  "method": "Custom SM90 CUDA warp-level fused QK-RMSNorm kernel (FlashInfer qk_norm.cu)",
+  "cases": {
+    "decode_m16_q32_k8_d128": {
+      "h100_cuda_us": 3.065,
+      "h100_eager_us": 96.51,
+      "h100_pcie_cuda_us_legacy": 2.531
+    },
+    "small_m128_q32_k8_d128": {
+      "h100_cuda_us": 3.013,
+      "h100_eager_us": 94.868,
+      "h100_pcie_cuda_us_legacy": 3.091
+    },
+    "prefill_m512_q64_k8_d128": {
+      "h100_cuda_us": 6.533,
+      "h100_eager_us": 118.671,
+      "h100_pcie_cuda_us_legacy": 7.789
+    },
+    "prefill_m2048_q32_k8_d128": {
+      "h100_cuda_us": 16.003,
+      "h100_eager_us": 222.304,
+      "h100_pcie_cuda_us_legacy": 23.455
+    },
+    "gemma3_m1024_q32_k8_d256": {
+      "h100_cuda_us": 14.353,
+      "h100_eager_us": 218.903,
+      "h100_pcie_cuda_us_legacy": 18.544
+    }
+  },
+  "calibration_mode": "sm90_native_cuda_ctypes",
+  "timing_method": "pure_cuda_event_with_cudagraph_lt80us",
+  "geomean_sxm5_us": 6.735,
+  "geomean_sxm5_eager_us": 139.523,
+  "geomean_pcie_us_legacy": 7.668,
+  "ratio_pcie_over_sxm5": 1.138
+}

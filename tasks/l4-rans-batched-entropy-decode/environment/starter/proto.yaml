@@ -1,0 +1,15 @@
+name: rans_batched_entropy_decode
+level: L4
+domain: Systems/Codec
+source_repo: facebookresearch/dietgpu
+source_file: dietgpu/ans/GpuANSDecode.cuh
+inputs:
+  stream_bytes: {dtype: uint8, shape: "[B, max_bytes]", contiguous: true}
+  init_state:   {dtype: int64, shape: "[B]", contiguous: true}
+  stream_pos:   {dtype: int32, shape: "[B]", contiguous: true}
+  cdf:          {dtype: int32, shape: "[257]", contiguous: true}
+  n_syms:       {type: int}
+outputs:
+  symbols: {dtype: uint8, shape: "[B, n_syms]", contiguous: true}
+accuracy: {exact: true}
+hardware_peak_910b3: {hbm_tbps: 1.6, vec_ops_tops: 9.2}

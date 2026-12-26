@@ -1,0 +1,18 @@
+name: ep4_moe_dispatch_combine
+level: L5
+world_size: 4
+interconnect: Ascend910B3_FullMesh_HCCS
+source_repo: vllm-project/vllm
+source_file: csrc/moe/moe_permute_unpermute_op.cu
+inputs:
+  x:              {dtype: bfloat16, shape: "[M, H]", contiguous: true, note: "rank-local tokens"}
+  topk_ids:       {dtype: int32, shape: "[M, K]", contiguous: true, note: "global expert IDs in [0, num_experts)"}
+  topk_weights:   {dtype: float32, shape: "[M, K]", contiguous: true, note: "routing weights"}
+  expert_w_scale: {dtype: bfloat16, shape: "[num_experts/4, H]", contiguous: true, note: "rank-local expert scale"}
+  expert_w_bias:  {dtype: bfloat16, shape: "[num_experts/4, H]", contiguous: true, note: "rank-local expert bias"}
+  num_experts:    {type: int, examples: [32, 64]}
+  group:          {type: ProcessGroup, world_size: 4, backend: hccl}
+outputs:
+  out:            {dtype: bfloat16, shape: "[M, H]", note: "sum_k topk_weights[m,k] * silu(x[m]*scale[e] + bias[e]) via EP=4 All-to-All"}
+accuracy: {atol: 3.0e-2, rtol: 3.0e-2}
+hardware_peak_4x910b3: {hbm_tbps: 1.6, hccs_link_gbps: 196.0}

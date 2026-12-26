@@ -1,0 +1,22 @@
+name: se3_ipa
+level: L4
+source_repo: aqlaboratory/openfold
+source_file: openfold/model/structure_module.py
+inputs:
+  R:         {dtype: float32, shape: "[B, N, 3, 3]", contiguous: true}
+  t:         {dtype: float32, shape: "[B, N, 3]", contiguous: true}
+  q_s:       {dtype: float32, shape: "[B, H, N, C]", contiguous: true}
+  k_s:       {dtype: float32, shape: "[B, H, N, C]", contiguous: true}
+  v_s:       {dtype: float32, shape: "[B, H, N, C]", contiguous: true}
+  q_p:       {dtype: float32, shape: "[B, H, N, P_qk, 3]", contiguous: true}
+  k_p:       {dtype: float32, shape: "[B, H, N, P_qk, 3]", contiguous: true}
+  v_p:       {dtype: float32, shape: "[B, H, N, P_v, 3]", contiguous: true}
+  pair_bias: {dtype: float32, shape: "[B, H, N, N]", contiguous: true}
+  gamma:     {dtype: float32, shape: "[H]", contiguous: true}
+  w_L:       {type: float, default: 0.5773502691896257}
+outputs:
+  out_s:      {dtype: float32, shape: "[B, H, N, C]"}
+  out_p:      {dtype: float32, shape: "[B, H, N, P_v, 3]"}
+  out_p_norm: {dtype: float32, shape: "[B, H, N, P_v]"}
+accuracy: {atol: 1.0e-3, rtol: 1.0e-3}
+hardware_peak_910b3: {hbm_tbps: 1.6, vec_fp32_tflops: 9.2}

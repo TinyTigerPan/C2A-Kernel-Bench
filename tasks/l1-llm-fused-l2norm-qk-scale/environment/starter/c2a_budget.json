@@ -1,0 +1,7 @@
+{
+  "task_id": "l1-llm-fused-l2norm-qk-scale",
+  "level": "L1",
+  "tier": "standard",
+  "budget_sec": 1200,
+  "soft_margin_sec": 120
+}

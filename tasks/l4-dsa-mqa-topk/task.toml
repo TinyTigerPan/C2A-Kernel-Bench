@@ -1,0 +1,20 @@
+schema_version = "1.4"
+
+[metadata]
+budget_tier = "standard"
+name = "l4-dsa-mqa-topk"
+level = "L4"
+category = "cube_vector_topk_superfusion"
+source_repo = "vllm-project/vllm"
+source_file = "csrc/attention/dsa/fused_mqa_topk/fused_mqa_topk.cu"
+target_hardware = "Ascend910B3"
+reference_gpu = "NVIDIA H100 PCIe"
+
+[agent]
+timeout_sec = 5400.0
+
+[verifier]
+timeout_sec = 900.0
+
+[environment]
+build_timeout_sec = 600.0

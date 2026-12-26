@@ -1,0 +1,20 @@
+schema_version = "1.4"
+
+[metadata]
+budget_tier = "standard"
+name = "l4-quantum-statevector-2q-gate"
+level = "L4"
+category = "quantum_statevector_2q_gate"
+source_repo = "NVIDIA/cuQuantum"
+source_file = "samples/custatevec/custatevec/gate_application.cu"
+target_hardware = "Ascend910B3"
+reference_gpu = "NVIDIA H100 PCIe"
+
+[agent]
+timeout_sec = 5400.0
+
+[verifier]
+timeout_sec = 900.0
+
+[environment]
+build_timeout_sec = 600.0

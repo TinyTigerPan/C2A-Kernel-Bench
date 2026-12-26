@@ -1,0 +1,20 @@
+schema_version = "1.4"
+
+[metadata]
+budget_tier = "standard"
+name = "l4-neural-marching-cubes-tet"
+level = "L4"
+category = "multimodal_3d_marching_tetrahedra"
+source_repo = "NVIDIAGameWorks/kaolin"
+source_file = "kaolin/ops/conversions/tetmesh.py"
+target_hardware = "Ascend910B3"
+reference_gpu = "NVIDIA H100 PCIe"
+
+[agent]
+timeout_sec = 5400.0
+
+[verifier]
+timeout_sec = 900.0
+
+[environment]
+build_timeout_sec = 600.0

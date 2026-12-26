@@ -1,0 +1,42 @@
+{
+  "gpu": "NVIDIA H100 80GB HBM3 (SXM5)",
+  "method": "native_cuda_sm90",
+  "cases": {
+    "bitnet_decode_m1_n2560_k2560": {
+      "h100_cuda_us": 15.462,
+      "h100_eager_us": 209.268,
+      "rel_l2": 0.0,
+      "h100_pcie_cuda_us_legacy": 18.89
+    },
+    "bitnet_decode_m1_n6912_k2560": {
+      "h100_cuda_us": 35.699,
+      "h100_eager_us": 793.578,
+      "rel_l2": 0.0,
+      "h100_pcie_cuda_us_legacy": 42.174
+    },
+    "bitnet_batch_m8_n2560_k6880": {
+      "h100_cuda_us": 63.124,
+      "h100_eager_us": 838.844,
+      "rel_l2": 1e-06,
+      "h100_pcie_cuda_us_legacy": 73.737
+    },
+    "bitnet_batch_m16_n4096_k4000": {
+      "h100_cuda_us": 101.802,
+      "h100_eager_us": 764.776,
+      "rel_l2": 2e-06,
+      "h100_pcie_cuda_us_legacy": 119.938
+    },
+    "bitnet_prefill_m32_n2560_k6880": {
+      "h100_cuda_us": 231.036,
+      "h100_eager_us": 815.702,
+      "rel_l2": 2.2e-05,
+      "h100_pcie_cuda_us_legacy": 253.158
+    }
+  },
+  "calibration_mode": "sm90_native_cuda_ctypes",
+  "timing_method": "pure_cuda_event",
+  "geomean_sxm5_us": 60.633,
+  "geomean_sxm5_eager_us": 613.491,
+  "geomean_pcie_us_legacy": 70.837,
+  "ratio_pcie_over_sxm5": 1.168
+}

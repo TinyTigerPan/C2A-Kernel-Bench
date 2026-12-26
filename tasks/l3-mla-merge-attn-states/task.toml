@@ -1,0 +1,20 @@
+schema_version = "1.4"
+
+[metadata]
+budget_tier = "standard"
+name = "l3-mla-merge-attn-states"
+level = "L3"
+category = "split_kv_mla_lse_merge"
+source_repo = "vllm-project/vllm"
+source_file = "csrc/attention/merge_attn_states.cu"
+target_hardware = "Ascend910B3"
+reference_gpu = "NVIDIA H100 PCIe"
+
+[agent]
+timeout_sec = 2700.0
+
+[verifier]
+timeout_sec = 600.0
+
+[environment]
+build_timeout_sec = 600.0

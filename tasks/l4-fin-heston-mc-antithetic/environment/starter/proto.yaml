@@ -1,0 +1,21 @@
+name: heston_mc_antithetic
+level: L4
+source_repo: aurelienperez/gpu-heston-monte-carlo
+source_file: Heston.cu
+inputs:
+  spot:    {dtype: float32, shape: "[B]", contiguous: true}
+  strike:  {dtype: float32, shape: "[B]", contiguous: true}
+  barrier: {dtype: float32, shape: "[B]", contiguous: true}
+  v0:      {dtype: float32, shape: "[B]", contiguous: true}
+  kappa:   {dtype: float32, shape: "[B]", contiguous: true}
+  theta:   {dtype: float32, shape: "[B]", contiguous: true}
+  xi:      {dtype: float32, shape: "[B]", contiguous: true}
+  rho:     {dtype: float32, shape: "[B]", contiguous: true}
+  r:       {dtype: float32, shape: "[B]", contiguous: true}
+  T:       {dtype: float32, shape: "[B]", contiguous: true}
+  z1:      {dtype: float32, shape: "[P_paths, N_steps]", contiguous: true}
+  z2:      {dtype: float32, shape: "[P_paths, N_steps]", contiguous: true}
+outputs:
+  option_price: {dtype: float32, shape: "[B]"}
+accuracy: {atol: 5.0e-2, rtol: 5.0e-3}
+hardware_peak_910b3: {hbm_tbps: 1.6, vec_fp32_tflops: 9.2}

@@ -1,0 +1,15 @@
+name: pointnet_fps_ballquery
+level: L4
+domain: Multimodal/3D PointCloud
+source_repo: open-mmlab/OpenPCDet
+source_file: pcdet/ops/pointnet2/pointnet2_batch/src/sampling_gpu.cu
+inputs:
+  xyz:      {dtype: float32, shape: "[B, N, 3]", contiguous: true}
+  n_sample: {type: int, values: [128, 256, 512]}
+  radius:   {type: float}
+  max_nbr:  {type: int, values: [16, 32]}
+outputs:
+  centroids_idx: {dtype: int32, shape: "[B, n_sample]"}
+  ball_idx:      {dtype: int32, shape: "[B, n_sample, max_nbr]"}
+accuracy: {exact_match: true}
+hardware_peak_910b3: {hbm_tbps: 1.6, fp32_vec_tflops: 9.2}

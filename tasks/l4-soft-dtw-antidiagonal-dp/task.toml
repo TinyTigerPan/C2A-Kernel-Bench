@@ -1,0 +1,21 @@
+schema_version = "1.4"
+
+[metadata]
+budget_tier = "standard"
+name = "l4-soft-dtw-antidiagonal-dp"
+level = "L4"
+category = "soft_dtw_antidiagonal_wavefront_dp"
+domain = "TimeSeries/Audio"
+source_repo = "Maghoumi/pytorch-softdtw-cuda"
+source_file = "soft_dtw_cuda.py"
+target_hardware = "Ascend910B3"
+reference_gpu = "NVIDIA H100 PCIe"
+
+[agent]
+timeout_sec = 5400.0
+
+[verifier]
+timeout_sec = 900.0
+
+[environment]
+build_timeout_sec = 600.0

@@ -1,0 +1,7 @@
+{
+  "task_id": "l1-audio-log-mel-pcen",
+  "level": "L1",
+  "tier": "standard",
+  "budget_sec": 1200,
+  "soft_margin_sec": 120
+}

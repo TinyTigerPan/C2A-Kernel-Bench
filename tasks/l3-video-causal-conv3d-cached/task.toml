@@ -1,0 +1,20 @@
+schema_version = "1.4"
+
+[metadata]
+budget_tier = "standard"
+name = "l3-video-causal-conv3d-cached"
+level = "L3"
+category = "multimodal_video_vae_causal_conv3d"
+source_repo = "Wan-Video/Wan2.1"
+source_file = "wan/modules/vae.py"
+target_hardware = "Ascend910B3"
+reference_gpu = "NVIDIA H100 PCIe"
+
+[agent]
+timeout_sec = 2700.0
+
+[verifier]
+timeout_sec = 600.0
+
+[environment]
+build_timeout_sec = 600.0

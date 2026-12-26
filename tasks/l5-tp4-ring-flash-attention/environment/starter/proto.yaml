@@ -1,0 +1,16 @@
+name: tp4_ring_flash_attention
+level: L5
+world_size: 4
+interconnect: Ascend910B3_FullMesh_HCCS
+source_repo: zhuzilin/ring-flash-attention
+source_file: ring_flash_attn/ring_flash_attn.py
+inputs:
+  q_local:  {dtype: bfloat16, shape: "[B, H, S_local, D]", contiguous: true, note: "rank-local query shard"}
+  k_local:  {dtype: bfloat16, shape: "[B, H, S_local, D]", contiguous: true, note: "rank-local key shard"}
+  v_local:  {dtype: bfloat16, shape: "[B, H, S_local, D]", contiguous: true, note: "rank-local value shard"}
+  sm_scale: {type: float, default: "1.0 / sqrt(D)"}
+  group:    {type: ProcessGroup, world_size: 4, backend: hccl}
+outputs:
+  out_local: {dtype: bfloat16, shape: "[B, H, S_local, D]", note: "exact full-sequence non-causal ring attention output"}
+accuracy: {atol: 2.0e-2, rtol: 2.0e-2}
+hardware_peak_4x910b3: {cube_bf16_tflops: 313.0, hbm_tbps: 1.6, hccs_link_gbps: 196.0}

@@ -1,0 +1,21 @@
+schema_version = "1.4"
+
+[metadata]
+budget_tier = "standard"
+name = "l4-flex-block-mask-attn"
+level = "L4"
+category = "dit_video_csr_block_sparse_flex_attention"
+domain = "Multimodal/DiT-Video"
+source_repo = "pytorch/pytorch"
+source_file = "torch/nn/attention/flex_attention.py"
+target_hardware = "Ascend910B3"
+reference_gpu = "NVIDIA H100 PCIe"
+
+[agent]
+timeout_sec = 5400.0
+
+[verifier]
+timeout_sec = 900.0
+
+[environment]
+build_timeout_sec = 600.0

@@ -1,0 +1,21 @@
+schema_version = "1.4"
+
+[metadata]
+budget_tier = "standard"
+name = "l4-natten-3d-spatiotemporal-attn"
+level = "L4"
+category = "video_3d_spatiotemporal_neighborhood_attention"
+domain = "Multimodal/Video"
+source_repo = "SHI-Labs/NATTEN"
+source_file = "csrc/include/natten/cuda/fna/kernel_forward.h"
+target_hardware = "Ascend910B3"
+reference_gpu = "NVIDIA H100 PCIe"
+
+[agent]
+timeout_sec = 5400.0
+
+[verifier]
+timeout_sec = 900.0
+
+[environment]
+build_timeout_sec = 600.0

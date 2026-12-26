@@ -1,0 +1,15 @@
+name: fused_add_rmsnorm_int8_quant
+level: L1
+source_repo: vllm-project/vllm
+source_file: csrc/layernorm_quant_kernels.cu
+inputs:
+  x:        {dtype: bfloat16, shape: "[M, H]", contiguous: true}
+  residual: {dtype: bfloat16, shape: "[M, H]", contiguous: true}
+  weight:   {dtype: bfloat16, shape: "[H]", contiguous: true}
+  eps:      {type: float, default: 1.0e-6}
+outputs:
+  q:        {dtype: int8, shape: "[M, H]"}
+  scale:    {dtype: float32, shape: "[M]"}
+  x_res:    {dtype: bfloat16, shape: "[M, H]"}
+accuracy: {q_max_abs_diff: 1, scale_atol: 1.0e-4, scale_rtol: 1.0e-3, x_res_atol: 2.0e-2, x_res_rtol: 2.0e-2}
+hardware_peak_910b3: {hbm_tbps: 1.6}

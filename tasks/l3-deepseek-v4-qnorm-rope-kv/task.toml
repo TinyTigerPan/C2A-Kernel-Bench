@@ -1,0 +1,20 @@
+schema_version = "1.4"
+
+[metadata]
+budget_tier = "standard"
+name = "l3-deepseek-v4-qnorm-rope-kv"
+level = "L3"
+category = "fused_qnorm_rope_paged_kv_insert"
+source_repo = "vllm-project/vllm"
+source_file = "csrc/fused_deepseek_v4_qnorm_rope_kv_insert_kernel.cu"
+target_hardware = "Ascend910B3"
+reference_gpu = "NVIDIA H100 PCIe"
+
+[agent]
+timeout_sec = 2700.0
+
+[verifier]
+timeout_sec = 600.0
+
+[environment]
+build_timeout_sec = 600.0

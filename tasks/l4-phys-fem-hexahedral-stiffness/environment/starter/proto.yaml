@@ -1,0 +1,13 @@
+name: fem_hexahedral_stiffness
+level: L4
+source_repo: CEED/libCEED
+source_file: backends/cuda-gen/ceed-cuda-gen-operator-build.cpp
+inputs:
+  u_elem: {dtype: float32, shape: "[E, P, P, P]", contiguous: true}
+  B_1d:   {dtype: float32, shape: "[Q, P]", contiguous: true}
+  D_1d:   {dtype: float32, shape: "[Q, P]", contiguous: true}
+  q_data: {dtype: float32, shape: "[E, Q, Q, Q, 6]", contiguous: true}
+outputs:
+  v_elem: {dtype: float32, shape: "[E, P, P, P]"}
+accuracy: {atol: 1.0e-4, rtol: 1.0e-4}
+hardware_peak_910b3: {hbm_tbps: 1.6, vec_fp32_tflops: 9.2}

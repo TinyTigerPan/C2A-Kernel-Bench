@@ -1,0 +1,20 @@
+schema_version = "1.4"
+
+[metadata]
+budget_tier = "standard"
+name = "l4-raft-4d-cost-volume-corr"
+level = "L4"
+category = "multimodal_optical_flow_corr"
+source_repo = "princeton-vl/RAFT"
+source_file = "alt_cuda_corr/correlation_kernel.cu"
+target_hardware = "Ascend910B3"
+reference_gpu = "NVIDIA H100 PCIe"
+
+[agent]
+timeout_sec = 5400.0
+
+[verifier]
+timeout_sec = 900.0
+
+[environment]
+build_timeout_sec = 600.0

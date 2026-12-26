@@ -1,0 +1,17 @@
+name: alphafold_fape_loss
+level: L3
+source_repo: aqlaboratory/openfold
+source_file: openfold/utils/loss.py
+inputs:
+  R_pred:     {dtype: float32, shape: "[B, N, 3, 3]", contiguous: true}
+  t_pred:     {dtype: float32, shape: "[B, N, 3]", contiguous: true}
+  x_pred:     {dtype: float32, shape: "[B, N, 3]", contiguous: true}
+  R_true:     {dtype: float32, shape: "[B, N, 3, 3]", contiguous: true}
+  t_true:     {dtype: float32, shape: "[B, N, 3]", contiguous: true}
+  x_true:     {dtype: float32, shape: "[B, N, 3]", contiguous: true}
+  clamp_dist: {type: float, default: 10.0}
+  eps:        {type: float, default: 1.0e-4}
+outputs:
+  fape_per_frame: {dtype: float32, shape: "[B, N]"}
+accuracy: {atol: 1.0e-4, rtol: 1.0e-4}
+hardware_peak_910b3: {hbm_tbps: 1.6, vec_fp32_tflops: 9.2}

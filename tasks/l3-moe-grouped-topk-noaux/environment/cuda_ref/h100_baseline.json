@@ -1,0 +1,38 @@
+{
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "method": "upstream_original_cu (vLLM grouped_topk_kernels.cu)",
+  "cases": {
+    "decode_m64_e256": {
+      "h100_cuda_us": 4.332,
+      "h100_eager_us": 200.208,
+      "rel_l2": 1e-07,
+      "h100_pcie_cuda_us_legacy": 7.487
+    },
+    "decode_m512_e256": {
+      "h100_cuda_us": 5.056,
+      "h100_eager_us": 200.481,
+      "rel_l2": 1e-07,
+      "h100_pcie_cuda_us_legacy": 9.422
+    },
+    "prefill_m4096_e256": {
+      "h100_cuda_us": 14.15,
+      "h100_eager_us": 255.749,
+      "rel_l2": 1e-07,
+      "h100_pcie_cuda_us_legacy": 41.485
+    },
+    "prefill_m8192_e256": {
+      "h100_cuda_us": 24.251,
+      "h100_eager_us": 458.504,
+      "rel_l2": 1e-07,
+      "h100_pcie_cuda_us_legacy": 77.885
+    },
+    "prefill_m16384_e256": {
+      "h100_cuda_us": 44.663,
+      "h100_eager_us": 798.756,
+      "rel_l2": 1e-07,
+      "h100_pcie_cuda_us_legacy": 150.543
+    }
+  },
+  "task": "l3-moe-grouped-topk-noaux",
+  "calibration_version": "sxm5_v3_authentic_upstream"
+}

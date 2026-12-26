@@ -1,0 +1,20 @@
+schema_version = "1.4"
+
+[metadata]
+budget_tier = "standard"
+name = "l3-w8a8-blockwise-fp8-gemm"
+level = "L3"
+category = "blockwise_fp8_e4m3_gemm"
+source_repo = "vllm-project/vllm"
+source_file = "csrc/quantization/w8a8/fp8/per_token_group_quant.cu"
+target_hardware = "Ascend910B3"
+reference_gpu = "NVIDIA H100 PCIe"
+
+[agent]
+timeout_sec = 2700.0
+
+[verifier]
+timeout_sec = 600.0
+
+[environment]
+build_timeout_sec = 600.0

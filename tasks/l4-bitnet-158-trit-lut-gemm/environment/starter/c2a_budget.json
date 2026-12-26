@@ -1,0 +1,7 @@
+{
+  "task_id": "l4-bitnet-158-trit-lut-gemm",
+  "level": "L4",
+  "tier": "standard",
+  "budget_sec": 5400,
+  "soft_margin_sec": 150
+}

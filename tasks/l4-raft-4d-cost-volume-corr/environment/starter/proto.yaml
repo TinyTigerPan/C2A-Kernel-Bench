@@ -1,0 +1,16 @@
+name: raft_4d_cost_volume_corr
+level: L4
+source_repo: princeton-vl/RAFT
+source_file: alt_cuda_corr/correlation_kernel.cu
+inputs:
+  fmap1:      {dtype: float32, shape: "[B, H, W, C]", contiguous: true}
+  fmap2_pyr0: {dtype: float32, shape: "[B, H, W, C]", contiguous: true}
+  fmap2_pyr1: {dtype: float32, shape: "[B, H//2, W//2, C]", contiguous: true}
+  fmap2_pyr2: {dtype: float32, shape: "[B, H//4, W//4, C]", contiguous: true}
+  fmap2_pyr3: {dtype: float32, shape: "[B, H//8, W//8, C]", contiguous: true}
+  coords:     {dtype: float32, shape: "[B, H, W, 2]", contiguous: true}
+  radius:     {type: int, default: 4}
+outputs:
+  corr:       {dtype: float32, shape: "[B, H, W, 4*(2*radius+1)^2]"}
+accuracy: {atol: 2.0e-3, rtol: 2.0e-3}
+hardware_peak_910b3: {hbm_tbps: 1.6, vec_fp32_tflops: 9.2}

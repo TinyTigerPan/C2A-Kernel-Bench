@@ -1,0 +1,18 @@
+name: sar_backprojection
+level: L4
+source_repo: atalNZM/Synthetic-Aperture-Radar-Backprojection-Imager
+source_file: kernels.cuh
+inputs:
+  pulses_re: {dtype: float32, shape: "[N_pulses, N_range]", contiguous: true}
+  pulses_im: {dtype: float32, shape: "[N_pulses, N_range]", contiguous: true}
+  plat_pos:  {dtype: float32, shape: "[N_pulses, 3]", contiguous: true}
+  img_x:     {dtype: float32, shape: "[H, W]", contiguous: true}
+  img_y:     {dtype: float32, shape: "[H, W]", contiguous: true}
+  r0:        {type: float}
+  dr:        {type: float}
+  k_phase:   {type: float}
+outputs:
+  img_re:    {dtype: float32, shape: "[H, W]"}
+  img_im:    {dtype: float32, shape: "[H, W]"}
+accuracy: {atol: 1.0e-3, rtol: 1.0e-3}
+hardware_peak_910b3: {hbm_tbps: 1.6, vec_fp32_tflops: 9.2}

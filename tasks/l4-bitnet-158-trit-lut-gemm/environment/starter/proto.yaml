@@ -1,0 +1,14 @@
+name: bitnet_158_trit_gemm_forward
+level: L4
+domain: LLM/Exotic
+source_repo: microsoft/BitNet
+source_file: gpu/bitnet_kernels/bitnet_kernels.cu
+inputs:
+  x: {dtype: bfloat16, shape: "[M, K]", contiguous: true, constraint: "K % 160 == 0"}
+  w_packed: {dtype: uint8, shape: "[N, K // 5]", contiguous: true, constraint: "values in 0..242"}
+  w_scale: {dtype: float32, shape: "[N]", contiguous: true}
+outputs:
+  out: {dtype: bfloat16, shape: "[M, N]", contiguous: true}
+constants: {trits_per_byte: 5, lut_entries: 243}
+accuracy: {atol: 0.05, rtol: 0.015, max_rel_l2: 0.005}
+hardware_peak_910b3: {hbm_tbps: 1.6, cube_bf16_tflops: 313.0}

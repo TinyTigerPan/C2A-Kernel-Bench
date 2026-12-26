@@ -1,0 +1,13 @@
+name: csr_spmm_balanced
+level: L3
+source_repo: dmlc/dgl
+source_file: src/array/cuda/spmm.cu
+inputs:
+  row_ptr: {dtype: int32, shape: "[M + 1]", contiguous: true}
+  col_idx: {dtype: int32, shape: "[NNZ]", contiguous: true}
+  values:  {dtype: float32, shape: "[NNZ]", contiguous: true}
+  B_mat:   {dtype: float32, shape: "[K, N]", contiguous: true}
+outputs:
+  C:       {dtype: float32, shape: "[M, N]"}
+accuracy: {atol: 1.0e-3, rtol: 1.0e-3}
+hardware_peak_910b3: {hbm_tbps: 1.6, vec_fp32_tflops: 9.2}

@@ -1,0 +1,20 @@
+schema_version = "1.4"
+
+[metadata]
+budget_tier = "standard"
+name = "l3-math-csr-spmm-balanced"
+level = "L3"
+category = "sparse_linalg_gnn_csr_spmm"
+source_repo = "dmlc/dgl"
+source_file = "src/array/cuda/spmm.cu"
+target_hardware = "Ascend910B3"
+reference_gpu = "NVIDIA H100 PCIe"
+
+[agent]
+timeout_sec = 2700.0
+
+[verifier]
+timeout_sec = 600.0
+
+[environment]
+build_timeout_sec = 600.0

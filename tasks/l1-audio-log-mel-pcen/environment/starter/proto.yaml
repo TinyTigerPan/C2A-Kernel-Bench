@@ -1,0 +1,15 @@
+name: audio_log_mel_pcen
+level: L1
+source_repo: NVIDIA/NeMo
+source_file: nemo/collections/asr/parts/preprocessing/pcen_kernel.cu
+inputs:
+  energy:   {dtype: float32, shape: "[B, T, F]", contiguous: true}
+  smooth_m: {dtype: float32, shape: "[B, T, F]", contiguous: true}
+  alpha:    {dtype: float32, shape: "[F]", contiguous: true}
+  delta:    {dtype: float32, shape: "[F]", contiguous: true}
+  root_r:   {dtype: float32, shape: "[F]", contiguous: true}
+  eps:      {type: float, default: 1.0e-6}
+outputs:
+  out:      {dtype: float32, shape: "[B, T, F]"}
+accuracy: {atol: 5.0e-4, rtol: 5.0e-4}
+hardware_peak_910b3: {hbm_tbps: 1.6}

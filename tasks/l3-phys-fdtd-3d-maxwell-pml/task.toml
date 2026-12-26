@@ -1,0 +1,20 @@
+schema_version = "1.4"
+
+[metadata]
+budget_tier = "standard"
+name = "l3-phys-fdtd-3d-maxwell-pml"
+level = "L3"
+category = "comp_electromagnetics_3d_fdtd_maxwell_pml"
+source_repo = "NVIDIA/cuda-samples"
+source_file = "Samples/5_Domain_Specific/FDTD3d/inc/FDTD3dGPUKernel.cuh"
+target_hardware = "Ascend910B3"
+reference_gpu = "NVIDIA H100 PCIe"
+
+[agent]
+timeout_sec = 2700.0
+
+[verifier]
+timeout_sec = 600.0
+
+[environment]
+build_timeout_sec = 600.0

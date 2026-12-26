@@ -1,0 +1,20 @@
+schema_version = "1.4"
+
+[metadata]
+budget_tier = "standard"
+name = "l2-gsplat-sh-forward"
+level = "L2"
+category = "3dgs_spherical_harmonics_aos_soa"
+source_repo = "nerfstudio-project/gsplat"
+source_file = "gsplat/cuda/csrc/SphericalHarmonicsCUDA.cu"
+target_hardware = "Ascend910B3"
+reference_gpu = "NVIDIA H100 PCIe"
+
+[agent]
+timeout_sec = 1800.0
+
+[verifier]
+timeout_sec = 600.0
+
+[environment]
+build_timeout_sec = 600.0

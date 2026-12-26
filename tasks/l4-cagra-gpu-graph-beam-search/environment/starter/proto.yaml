@@ -1,0 +1,15 @@
+name: cagra_graph_beam_search
+level: L4
+source_repo: rapidsai/cuvs
+source_file: cpp/src/neighbors/detail/cagra/search_single_cta_kernel.cuh
+inputs:
+  queries:   {dtype: float32, shape: "[Q, D]", contiguous: true, note: "D in {64, 128}"}
+  dataset:   {dtype: float32, shape: "[N, D]", contiguous: true}
+  graph:     {dtype: int32,   shape: "[N, deg]", contiguous: true, note: "deg in {16, 32}"}
+  seeds:     {dtype: int32,   shape: "[Q, beam_w]", contiguous: true, note: "beam_w <= 64"}
+  topk:      {type: int, note: "1 <= topk <= beam_w"}
+  beam_w:    {type: int, note: "1 <= beam_w <= 64"}
+  max_iters: {type: int, note: "max graph expansion iterations per query"}
+outputs:
+  out_ids:   {dtype: int32,   shape: "[Q, topk]", note: "top-k node IDs sorted ascending by (dist, id); -1 if fewer than topk"}
+  out_dists: {dtype: float32, shape: "[Q, topk]", note: "squared L2 distances; +inf if fewer than topk"}

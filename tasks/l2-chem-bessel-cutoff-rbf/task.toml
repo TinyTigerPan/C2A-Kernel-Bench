@@ -1,0 +1,20 @@
+schema_version = "1.4"
+
+[metadata]
+budget_tier = "standard"
+name = "l2-chem-bessel-cutoff-rbf"
+level = "L2"
+category = "compchem_radial_basis_fusion"
+source_repo = "ACEsuit/mace"
+source_file = "mace/modules/radial.py"
+target_hardware = "Ascend910B3"
+reference_gpu = "NVIDIA H100 PCIe"
+
+[agent]
+timeout_sec = 1800.0
+
+[verifier]
+timeout_sec = 600.0
+
+[environment]
+build_timeout_sec = 600.0

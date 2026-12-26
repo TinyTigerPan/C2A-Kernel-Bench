@@ -1,0 +1,20 @@
+schema_version = "1.4"
+
+[metadata]
+budget_tier = "standard"
+name = "l1-fused-add-rmsnorm-fp8-quant"
+level = "L1"
+category = "llm_fused_add_rmsnorm_quant"
+source_repo = "vllm-project/vllm"
+source_file = "csrc/layernorm_quant_kernels.cu"
+target_hardware = "Ascend910B3"
+reference_gpu = "NVIDIA H100 PCIe"
+
+[agent]
+timeout_sec = 1200.0
+
+[verifier]
+timeout_sec = 600.0
+
+[environment]
+build_timeout_sec = 600.0

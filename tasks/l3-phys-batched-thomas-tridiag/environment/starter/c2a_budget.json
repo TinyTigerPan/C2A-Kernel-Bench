@@ -1,0 +1,7 @@
+{
+  "task_id": "l3-phys-batched-thomas-tridiag",
+  "level": "L3",
+  "tier": "standard",
+  "budget_sec": 2700,
+  "soft_margin_sec": 120
+}

@@ -1,0 +1,20 @@
+schema_version = "1.4"
+
+[metadata]
+budget_tier = "standard"
+name = "l2-graph-csr-edge-softmax"
+level = "L2"
+category = "gnn_csr_segmented_softmax"
+source_repo = "dmlc/dgl"
+source_file = "src/array/cuda/edge_softmax.cu"
+target_hardware = "Ascend910B3"
+reference_gpu = "NVIDIA H100 PCIe"
+
+[agent]
+timeout_sec = 1800.0
+
+[verifier]
+timeout_sec = 600.0
+
+[environment]
+build_timeout_sec = 600.0

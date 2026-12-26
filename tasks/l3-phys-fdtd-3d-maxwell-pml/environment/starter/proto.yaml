@@ -1,0 +1,24 @@
+name: fdtd_3d_maxwell_pml
+level: L3
+source_repo: NVIDIA/cuda-samples
+source_file: Samples/5_Domain_Specific/FDTD3d/inc/FDTD3dGPUKernel.cuh
+inputs:
+  Ex:   {dtype: float32, shape: "[NZ, NY, NX]", contiguous: true}
+  Ey:   {dtype: float32, shape: "[NZ, NY, NX]", contiguous: true}
+  Ez:   {dtype: float32, shape: "[NZ, NY, NX]", contiguous: true}
+  Hx:   {dtype: float32, shape: "[NZ, NY, NX]", contiguous: true}
+  Hy:   {dtype: float32, shape: "[NZ, NY, NX]", contiguous: true}
+  Hz:   {dtype: float32, shape: "[NZ, NY, NX]", contiguous: true}
+  ca_e: {dtype: float32, shape: "[NZ, NY, NX]", contiguous: true}
+  cb_e: {dtype: float32, shape: "[NZ, NY, NX]", contiguous: true}
+  da_h: {dtype: float32, shape: "[NZ, NY, NX]", contiguous: true}
+  db_h: {dtype: float32, shape: "[NZ, NY, NX]", contiguous: true}
+outputs:
+  Ex_new: {dtype: float32, shape: "[NZ, NY, NX]"}
+  Ey_new: {dtype: float32, shape: "[NZ, NY, NX]"}
+  Ez_new: {dtype: float32, shape: "[NZ, NY, NX]"}
+  Hx_new: {dtype: float32, shape: "[NZ, NY, NX]"}
+  Hy_new: {dtype: float32, shape: "[NZ, NY, NX]"}
+  Hz_new: {dtype: float32, shape: "[NZ, NY, NX]"}
+accuracy: {atol: 1.0e-4, rtol: 1.0e-4}
+hardware_peak_910b3: {hbm_tbps: 1.6, vec_fp32_tflops: 9.2}

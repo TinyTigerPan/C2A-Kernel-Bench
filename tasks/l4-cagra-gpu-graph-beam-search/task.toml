@@ -1,0 +1,20 @@
+schema_version = "1.4"
+
+[metadata]
+budget_tier = "standard"
+name = "l4-cagra-gpu-graph-beam-search"
+level = "L4"
+category = "graph_ann_beam_search"
+source_repo = "rapidsai/cuvs"
+source_file = "cpp/src/neighbors/detail/cagra/search_single_cta_kernel.cuh"
+target_hardware = "Ascend910B3"
+reference_gpu = "NVIDIA H100 PCIe"
+
+[agent]
+timeout_sec = 5400.0
+
+[verifier]
+timeout_sec = 900.0
+
+[environment]
+build_timeout_sec = 600.0

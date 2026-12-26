@@ -1,0 +1,11 @@
+name: nvdiffrast_antialias_silhouette
+level: L4
+source_repo: NVlabs/nvdiffrast
+source_file: csrc/common/antialias.cu
+inputs:
+  color:       {dtype: float32, shape: "[B, H, W, C]", contiguous: true}
+  rast_tri_id: {dtype: int32,   shape: "[B, H, W]", contiguous: true}
+  pos_clip:    {dtype: float32, shape: "[V, 4]", contiguous: true}
+  tri_idx:     {dtype: int32,   shape: "[T, 3]", contiguous: true}
+outputs:
+  out:         {dtype: float32, shape: "[B, H, W, C]", contiguous: true}

@@ -1,0 +1,14 @@
+name: spconv_submanifold_3d
+level: L4
+domain: Multimodal/3D PointCloud
+source_repo: traveller59/spconv
+source_file: src/spconv/reordering.cu
+inputs:
+  features:     {dtype: bfloat16, shape: "[N_active, C_in]", contiguous: true}
+  weight:       {dtype: bfloat16, shape: "[27, C_in, C_out]", contiguous: true}
+  bias:         {dtype: bfloat16, shape: "[C_out]", contiguous: true}
+  neighbor_idx: {dtype: int32,    shape: "[N_active, 27]", contiguous: true}
+outputs:
+  out:          {dtype: bfloat16, shape: "[N_active, C_out]"}
+accuracy: {atol: 3.0e-2, rtol: 3.0e-2}
+hardware_peak_910b3: {hbm_tbps: 1.6, bf16_cube_tflops: 313.0}

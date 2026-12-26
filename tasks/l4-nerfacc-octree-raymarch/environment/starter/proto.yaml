@@ -1,0 +1,17 @@
+name: nerfacc_octree_raymarch
+level: L4
+source_repo: nerfstudio-project/nerfacc
+source_file: nerfacc/cuda/csrc/grid.cu
+inputs:
+  rays_o:       {dtype: float32, shape: "[R, 3]", contiguous: true}
+  rays_d:       {dtype: float32, shape: "[R, 3]", contiguous: true}
+  t_min:        {dtype: float32, shape: "[R]", contiguous: true}
+  t_max:        {dtype: float32, shape: "[R]", contiguous: true}
+  occ_bitfield: {dtype: uint8,   shape: "[G^3 / 8]", contiguous: true}
+  aabb:         {dtype: float32, shape: "[6]", contiguous: true}
+  step_size:    {type: float}
+  max_steps:    {type: int}
+outputs:
+  t_starts:     {dtype: float32, shape: "[R, max_steps]", contiguous: true}
+  t_ends:       {dtype: float32, shape: "[R, max_steps]", contiguous: true}
+  n_samples:    {dtype: int32,   shape: "[R]", contiguous: true}

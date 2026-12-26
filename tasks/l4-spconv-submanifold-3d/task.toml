@@ -1,0 +1,21 @@
+schema_version = "1.4"
+
+[metadata]
+budget_tier = "standard"
+name = "l4-spconv-submanifold-3d"
+level = "L4"
+category = "pointcloud_3d_submanifold_sparse_conv"
+domain = "Multimodal/3D PointCloud"
+source_repo = "traveller59/spconv"
+source_file = "src/spconv/reordering.cu"
+target_hardware = "Ascend910B3"
+reference_gpu = "NVIDIA H100 PCIe"
+
+[agent]
+timeout_sec = 5400.0
+
+[verifier]
+timeout_sec = 900.0
+
+[environment]
+build_timeout_sec = 600.0

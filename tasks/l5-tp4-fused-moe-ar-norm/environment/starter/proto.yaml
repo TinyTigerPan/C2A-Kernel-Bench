@@ -1,0 +1,18 @@
+name: tp4_fused_moe_ar_norm
+level: L5
+world_size: 4
+interconnect: Ascend910B3_FullMesh_HCCS
+source_repo: flashinfer-ai/flashinfer
+source_file: include/flashinfer/comm/trtllm_moe_allreduce_fusion.cuh
+inputs:
+  expert_partial: {dtype: bfloat16, shape: "[M, K, H]", contiguous: true, note: "rank-local TP shard of top-K expert outputs"}
+  topk_weights:   {dtype: float32, shape: "[M, K]", contiguous: true, note: "routing combination weights"}
+  residual:       {dtype: bfloat16, shape: "[M, H]", contiguous: true, note: "residual stream"}
+  gamma:          {dtype: bfloat16, shape: "[H]", contiguous: true, note: "RMSNorm scale"}
+  eps:            {type: float, default: 1.0e-6}
+  group:          {type: ProcessGroup, world_size: 4, backend: hccl}
+outputs:
+  norm_out:       {dtype: bfloat16, shape: "[M, H]", note: "RMSNorm(AllReduce(sum_k w_k * expert_partial_k) + residual, gamma, eps)"}
+  updated_res:    {dtype: bfloat16, shape: "[M, H]", note: "AllReduce(sum_k w_k * expert_partial_k) + residual"}
+accuracy: {atol: 5.0e-2, rtol: 5.0e-2}
+hardware_peak_4x910b3: {hbm_tbps: 1.6, hccs_link_gbps: 196.0}

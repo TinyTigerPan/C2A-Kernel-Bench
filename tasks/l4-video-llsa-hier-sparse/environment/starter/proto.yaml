@@ -1,0 +1,14 @@
+name: video_llsa_forward
+level: L4
+domain: Multimodal/Video
+source_repo: researchboost/video-llsa-v2
+source_file: operator/attention.py
+inputs:
+  q: {dtype: bfloat16, shape: "[B, H, N, 128]", contiguous: true}
+  k: {dtype: bfloat16, shape: "[B, H, N, 128]", contiguous: true}
+  v: {dtype: bfloat16, shape: "[B, H, N, 128]", contiguous: true}
+outputs:
+  out: {dtype: bfloat16, shape: "[B, H, N, 128]", contiguous: true}
+constants: {block_size: 16, topk: 8, head_dim: 128}
+accuracy: {atol: 0.012, rtol: 0.025, max_rel_l2: 0.008}
+hardware_peak_910b3: {hbm_tbps: 1.6, cube_bf16_tflops: 313.0}

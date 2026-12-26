@@ -1,0 +1,14 @@
+name: deformable_attn_msda
+level: L4
+source_repo: fundamentalvision/Deformable-DETR
+source_file: models/ops/src/cuda/ms_deform_im2col_cuda.cuh
+inputs:
+  value:              {dtype: float32, shape: "[B, S_total, M_heads, C_dim]", contiguous: true}
+  spatial_shapes:     {dtype: int64, shape: "[L, 2]", contiguous: true}
+  level_start_index:  {dtype: int64, shape: "[L]", contiguous: true}
+  sampling_locations: {dtype: float32, shape: "[B, Q, M_heads, L, P, 2]", contiguous: true}
+  attention_weights:  {dtype: float32, shape: "[B, Q, M_heads, L, P]", contiguous: true}
+outputs:
+  output:             {dtype: float32, shape: "[B, Q, M_heads, C_dim]"}
+accuracy: {atol: 1.0e-4, rtol: 1.0e-4}
+hardware_peak_910b3: {hbm_tbps: 1.6, fp32_vec_tflops: 19.6}

@@ -1,0 +1,20 @@
+schema_version = "1.4"
+
+[metadata]
+budget_tier = "standard"
+name = "l1-vision-nv12-to-rgb-norm"
+level = "L1"
+category = "multimodal_vision_isp_nv12_rgb_norm"
+source_repo = "NVIDIA/DALI"
+source_file = "dali/kernels/imgproc/color_space/cvtcolor_normalize.cu"
+target_hardware = "Ascend910B3"
+reference_gpu = "NVIDIA H100 PCIe"
+
+[agent]
+timeout_sec = 1200.0
+
+[verifier]
+timeout_sec = 600.0
+
+[environment]
+build_timeout_sec = 600.0

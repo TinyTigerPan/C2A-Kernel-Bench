@@ -1,0 +1,14 @@
+name: kmer_minimizer_minhash
+level: L4
+domain: STEM/Metagenomics
+source_repo: lh3/minimap2
+source_file: sketch.c
+inputs:
+  seqs_packed: {dtype: uint8, shape: "[B, L_bytes]", contiguous: true}
+  k: {type: int, default: 31}
+  w: {type: int, default: 19}
+outputs:
+  min_hashes: {dtype: int64, shape: "[B, L - k - w + 2]", contiguous: true}
+  min_pos:    {dtype: int32, shape: "[B, L - k - w + 2]", contiguous: true}
+accuracy: {exact: true}
+hardware_peak_910b3: {hbm_tbps: 1.6, vec_ops_tops: 9.2}

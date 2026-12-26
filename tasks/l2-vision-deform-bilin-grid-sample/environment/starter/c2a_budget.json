@@ -1,0 +1,7 @@
+{
+  "task_id": "l2-vision-deform-bilin-grid-sample",
+  "level": "L2",
+  "tier": "standard",
+  "budget_sec": 1800,
+  "soft_margin_sec": 120
+}

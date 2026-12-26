@@ -1,0 +1,18 @@
+name: tp4_layernorm_allgather_quant
+level: L5
+world_size: 4
+interconnect: Ascend910B3_FullMesh_HCCS
+source_repo: vllm-project/vllm
+source_file: csrc/layernorm_quant_kernels.cu
+inputs:
+  x_local:        {dtype: bfloat16, shape: "[M_local, H]", contiguous: true, note: "rank-local sequence-parallel hidden states"}
+  residual_local: {dtype: bfloat16, shape: "[M_local, H]", contiguous: true, note: "rank-local sequence-parallel residual stream"}
+  weight:         {dtype: bfloat16, shape: "[H]", contiguous: true, note: "RMSNorm gamma weight (identical across ranks)"}
+  eps:            {type: float, default: 1.0e-6}
+  group:          {type: ProcessGroup, world_size: 4, backend: hccl}
+outputs:
+  q_full:      {dtype: int8, shape: "[4 * M_local, H]", note: "all-gathered symmetric per-row INT8 activations"}
+  scale_full:  {dtype: float32, shape: "[4 * M_local]", note: "all-gathered per-row FP32 quantization scales"}
+  x_res_local: {dtype: bfloat16, shape: "[M_local, H]", note: "updated rank-local residual stream bf16(x_local + residual_local)"}
+accuracy: {x_res_atol: 2.0e-2, scale_atol: 1.0e-4, scale_rtol: 1.0e-4, q_max_abs: 1, q_exact_min: 0.99, dq_atol: 3.0e-2, dq_rtol: 2.0e-2}
+hardware_peak_4x910b3: {hbm_tbps: 1.6, hccs_link_gbps: 196.0}

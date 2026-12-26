@@ -1,0 +1,15 @@
+name: tp4_allgather_gemm_swiglu
+level: L5
+world_size: 4
+interconnect: Ascend910B3_FullMesh_HCCS
+source_repo: vllm-project/vllm
+source_file: csrc/custom_all_gather_reduce_scatter.cuh
+inputs:
+  x_shard: {dtype: bfloat16, shape: "[M_local, K]", contiguous: true, note: "rank-local sequence-parallel shard"}
+  w_gate:  {dtype: bfloat16, shape: "[N_local, K]", contiguous: true, note: "rank-local gate projection weight"}
+  w_up:    {dtype: bfloat16, shape: "[N_local, K]", contiguous: true, note: "rank-local up projection weight"}
+  group:   {type: ProcessGroup, world_size: 4, backend: hccl}
+outputs:
+  out:     {dtype: bfloat16, shape: "[4 * M_local, N_local]", note: "silu(X @ w_gate^T) * (X @ w_up^T) with X = AllGather(x_shard)"}
+accuracy: {atol: 3.0e-2, rtol: 3.0e-2}
+hardware_peak_4x910b3: {cube_bf16_tflops: 313.0, hbm_tbps: 1.6, hccs_link_gbps: 196.0}

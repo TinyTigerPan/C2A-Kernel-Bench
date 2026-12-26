@@ -1,0 +1,16 @@
+name: fmm_m2l_translation
+level: L4
+source_repo: exafmm/exafmm-t
+source_file: include/laplace.h
+inputs:
+  M_re:          {dtype: float32, shape: "[N_src, 16]", contiguous: true}
+  M_im:          {dtype: float32, shape: "[N_src, 16]", contiguous: true}
+  interact_src:  {dtype: int32,   shape: "[N_tgt, K_list]", contiguous: true}
+  interact_type: {dtype: int32,   shape: "[N_tgt, K_list]", contiguous: true}
+  T_re:          {dtype: float32, shape: "[T_ops, 16, 16]", contiguous: true}
+  T_im:          {dtype: float32, shape: "[T_ops, 16, 16]", contiguous: true}
+outputs:
+  L_re:          {dtype: float32, shape: "[N_tgt, 16]"}
+  L_im:          {dtype: float32, shape: "[N_tgt, 16]"}
+accuracy: {atol: 1.0e-4, rtol: 1.0e-4}
+hardware_peak_910b3: {hbm_tbps: 1.6, vec_fp32_tflops: 9.2}

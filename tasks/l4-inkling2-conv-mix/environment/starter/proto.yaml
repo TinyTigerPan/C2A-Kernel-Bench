@@ -1,0 +1,28 @@
+name: inkling2_conv_mix
+level: L4
+source_repo: vllm-project/vllm
+source_file: csrc/inkling2/conv_mix.cu
+inputs:
+  x:             {dtype: bfloat16, shape: "[T, D]", contiguous: true, constraint: "D in {2304, 4608}"}
+  cache:         {dtype: bfloat16, shape: "[num_blocks, num_heads, block_size, head_dim]", contiguous: true, in_place: true}
+  conv_weight:   {dtype: bfloat16, shape: "[D, 4]", contiguous: true}
+  positions:     {dtype: int64, shape: "[T]", contiguous: true}
+  seq_idx:       {dtype: int32, shape: "[T]", contiguous: true}
+  slots:         {dtype: int64, shape: "[T]", contiguous: true}
+  block_table:   {dtype: int32, shape: "[num_reqs, max_blocks]", contiguous: true}
+  query_start:   {dtype: int32, shape: "[T]", contiguous: true}
+  stream_offset: {type: int}
+  stream_width:  {type: int}
+  conv_scale:    {type: float}
+  residual:      {dtype: bfloat16, shape: "[T, D]", optional: true}
+  addend:        {dtype: bfloat16, shape: "[T, D]", optional: true}
+  conv_out:      {dtype: bfloat16, shape: "[T, D]", contiguous: true, out_in_place: true}
+  stack:         {dtype: bfloat16, shape: "[N_stack, T, D]", contiguous: true, constraint: "1 <= N_stack <= 8"}
+  last:          {dtype: bfloat16, shape: "[T, D]", optional: true}
+  queries:       {dtype: float32, shape: "[Q, D]", contiguous: true, constraint: "Q in {1, 3}"}
+  norm_weight:   {dtype: bfloat16, shape: "[Q, D]", optional: true}
+  eps:           {type: float, default: 1.0e-6}
+  norm_eps:      {type: float, default: 1.0e-6}
+  out:           {dtype: "bfloat16 or float32", shape: "[Q, T, D]", contiguous: true, out_in_place: true}
+accuracy: {atol: 3.5e-2, rtol: 3.5e-2}
+hardware_peak_910b3: {hbm_tbps: 1.6}

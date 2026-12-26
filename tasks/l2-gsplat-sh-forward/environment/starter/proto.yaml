@@ -1,0 +1,11 @@
+name: gsplat_sh_forward
+level: L2
+source_repo: nerfstudio-project/gsplat
+source_file: gsplat/cuda/csrc/SphericalHarmonicsCUDA.cu
+inputs:
+  dirs:   {dtype: float32, shape: "[N, 3]", contiguous: true}
+  coeffs: {dtype: float32, shape: "[N, 16, 3]", contiguous: true}
+outputs:
+  colors: {dtype: float32, shape: "[N, 3]"}
+accuracy: {atol: 1.0e-4, rtol: 1.0e-4}
+hardware_peak_910b3: {hbm_tbps: 1.6, fp32_vec_tflops: 19.6}

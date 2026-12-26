@@ -1,0 +1,61 @@
+{
+  "gpu": "4x NVIDIA H100 80GB HBM3 (SXM5 NVLink)",
+  "method": "4-GPU SXM5 NVLink SM90 CUDA (vocab_parallel_cross_entropy.cu) + NCCL FP32 AllReduce (MAX/SUM)",
+  "calibration_mode": "4gpu_sm90_cuda_nccl",
+  "ascend_world_size": 4,
+  "h100_world_size": 4,
+  "cross_hw_parity": "matched_4gpu_sxm5_nvlink_vs_4npu_910b3_hccs",
+  "recalibration_note": "Recalibrated on 4x NVIDIA H100 80GB HBM3 (SXM5 NVLink, world_size=4, NCCL). Legacy 2x H100 PCIe timings preserved under h100_2gpu_pcie_nccl_us_legacy.",
+  "warmup": 10,
+  "iters": 50,
+  "geomean_4gpu_sxm_us": 144.438,
+  "geomean_2gpu_pcie_us_legacy": 115.663,
+  "ratio_2gpu_pcie_over_4gpu_sxm": 0.801,
+  "cases": {
+    "ce_m16_v32k": {
+      "M": 16,
+      "V_local": 8192,
+      "h100_2gpu_nccl_us": 127.301,
+      "h100_2gpu_eager_us": 251.076,
+      "h100_4gpu_sxm_nccl_us": 127.301,
+      "h100_4gpu_sxm_eager_us": 322.423,
+      "h100_2gpu_pcie_nccl_us_legacy": 116.92
+    },
+    "ce_m128_v32k": {
+      "M": 128,
+      "V_local": 8192,
+      "h100_2gpu_nccl_us": 167.355,
+      "h100_2gpu_eager_us": 332.459,
+      "h100_4gpu_sxm_nccl_us": 167.355,
+      "h100_4gpu_sxm_eager_us": 367.91,
+      "h100_2gpu_pcie_nccl_us_legacy": 104.594
+    },
+    "ce_m256_v64k": {
+      "M": 256,
+      "V_local": 16384,
+      "h100_2gpu_nccl_us": 119.202,
+      "h100_2gpu_eager_us": 258.479,
+      "h100_4gpu_sxm_nccl_us": 119.202,
+      "h100_4gpu_sxm_eager_us": 321.543,
+      "h100_2gpu_pcie_nccl_us_legacy": 108.899
+    },
+    "ce_m512_v128k": {
+      "M": 512,
+      "V_local": 32064,
+      "h100_2gpu_nccl_us": 121.67,
+      "h100_2gpu_eager_us": 392.286,
+      "h100_4gpu_sxm_nccl_us": 121.67,
+      "h100_4gpu_sxm_eager_us": 331.931,
+      "h100_2gpu_pcie_nccl_us_legacy": 152.991
+    },
+    "ce_m256_v152k": {
+      "M": 256,
+      "V_local": 38016,
+      "h100_2gpu_nccl_us": 203.454,
+      "h100_2gpu_eager_us": 257.461,
+      "h100_4gpu_sxm_nccl_us": 203.454,
+      "h100_4gpu_sxm_eager_us": 394.084,
+      "h100_2gpu_pcie_nccl_us_legacy": 101.6
+    }
+  }
+}

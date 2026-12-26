@@ -1,0 +1,15 @@
+name: shake_bond_constraints
+level: L4
+source_repo: openmm/openmm
+source_file: platforms/common/src/kernels/integrationUtilities.cc
+inputs:
+  pos_old:           {dtype: float32, shape: "[B, 4, 3]", contiguous: true}
+  pos_unconstrained: {dtype: float32, shape: "[B, 4, 3]", contiguous: true}
+  inv_mass:          {dtype: float32, shape: "[B, 4]", contiguous: true}
+  bond_pairs:        {dtype: int32,   shape: "[M_bonds, 2]", contiguous: true}
+  bond_len_sq:       {dtype: float32, shape: "[B, M_bonds]", contiguous: true}
+  n_iters:           {dtype: int64,   scalar: true}
+outputs:
+  pos_constrained:   {dtype: float32, shape: "[B, 4, 3]"}
+accuracy: {atol: 1.0e-4, rtol: 1.0e-4}
+hardware_peak_910b3: {hbm_tbps: 1.6, vec_fp32_tflops: 9.2}

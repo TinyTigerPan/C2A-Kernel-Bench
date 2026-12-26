@@ -1,0 +1,20 @@
+schema_version = "1.4"
+
+[metadata]
+budget_tier = "standard"
+name = "l3-bio-smith-waterman-banded"
+level = "L3"
+category = "compbio_genomics_smith_waterman"
+source_repo = "nahmedraja/GASAL2"
+source_file = "src/kernels/local_kernel_template.h"
+target_hardware = "Ascend910B3"
+reference_gpu = "NVIDIA H100 PCIe"
+
+[agent]
+timeout_sec = 2700.0
+
+[verifier]
+timeout_sec = 600.0
+
+[environment]
+build_timeout_sec = 600.0

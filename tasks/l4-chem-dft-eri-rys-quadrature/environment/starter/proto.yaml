@@ -1,0 +1,13 @@
+name: dft_eri_rys_quadrature
+level: L4
+source_repo: pyscf/gpu4pyscf
+source_file: gpu4pyscf/lib/gint/g2e_root2.cu
+inputs:
+  sh_centers: {dtype: float32, shape: "[N_sh, 3]", contiguous: true}
+  sh_alpha:   {dtype: float32, shape: "[N_sh]", contiguous: true}
+  sh_coeff:   {dtype: float32, shape: "[N_sh]", contiguous: true}
+  quartets:   {dtype: int32,   shape: "[Q, 4]", contiguous: true}
+outputs:
+  eri_psps:   {dtype: float32, shape: "[Q, 3, 3]"}
+accuracy: {atol: 1.0e-4, rtol: 1.0e-4}
+hardware_peak_910b3: {hbm_tbps: 1.6, vec_fp32_tflops: 9.2}

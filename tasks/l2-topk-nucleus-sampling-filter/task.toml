@@ -1,0 +1,20 @@
+schema_version = "1.4"
+
+[metadata]
+budget_tier = "standard"
+name = "l2-topk-nucleus-sampling-filter"
+level = "L2"
+category = "llm_decoding_topk_nucleus_sampling"
+source_repo = "flashinfer-ai/flashinfer"
+source_file = "include/flashinfer/sampling.cuh"
+target_hardware = "Ascend910B3"
+reference_gpu = "NVIDIA H100 PCIe"
+
+[agent]
+timeout_sec = 1800.0
+
+[verifier]
+timeout_sec = 600.0
+
+[environment]
+build_timeout_sec = 600.0

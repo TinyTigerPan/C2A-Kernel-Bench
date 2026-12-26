@@ -1,0 +1,13 @@
+name: hashgrid_encode
+level: L4
+domain: Multimodal/NeRF
+source_repo: NVlabs/tiny-cuda-nn
+source_file: include/tiny-cuda-nn/encodings/grid.h
+inputs:
+  coords:      {dtype: float32, shape: "[N, 3]", contiguous: true}
+  embeddings:  {dtype: float32, shape: "[L * T_hash, 2]", contiguous: true}
+  resolutions: {dtype: int32,   shape: "[L]", contiguous: true}
+outputs:
+  out:         {dtype: float32, shape: "[N, L * 2]"}
+accuracy: {atol: 1.0e-4, rtol: 1.0e-4}
+hardware_peak_910b3: {hbm_tbps: 1.6, fp32_vec_tflops: 9.2}

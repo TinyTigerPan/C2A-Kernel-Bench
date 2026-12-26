@@ -1,0 +1,18 @@
+name: ep4_moe_a2a_grouped_gemm
+level: L5
+world_size: 4
+interconnect: Ascend910B3_FullMesh_HCCS
+source_repo: deepseek-ai/DeepEP
+source_file: csrc/kernels/intranode.cu
+inputs:
+  x:            {dtype: bfloat16, shape: "[M, H]", contiguous: true, note: "rank-local tokens, H in {1024, 2048}"}
+  topk_ids:     {dtype: int32, shape: "[M, K]", contiguous: true, note: "global expert IDs in [0, num_experts), K=2"}
+  topk_weights: {dtype: float32, shape: "[M, K]", contiguous: true, note: "routing weights"}
+  w_gate:       {dtype: bfloat16, shape: "[num_experts/4, H, H]", contiguous: true, note: "local expert gate weights"}
+  w_up:         {dtype: bfloat16, shape: "[num_experts/4, H, H]", contiguous: true, note: "local expert up weights"}
+  num_experts:  {type: int, examples: [16, 32]}
+  group:        {type: ProcessGroup, world_size: 4, backend: hccl}
+outputs:
+  out:          {dtype: bfloat16, shape: "[M, H]", note: "EP=4 All-to-All dispatch -> local expert SwiGLU GEMM -> weighted combine"}
+accuracy: {atol: 5.0e-2, rtol: 5.0e-2}
+hardware_peak_4x910b3: {cube_tflops: 313.0, hbm_tbps: 1.6, hccs_link_gbps: 196.0}

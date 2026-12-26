@@ -1,0 +1,37 @@
+{
+  "gpu": "NVIDIA H100 80GB HBM3 (SXM5)",
+  "method": "native_cuda_sm90",
+  "cases": {
+    "mace_sym_n512_c64": {
+      "h100_cuda_us": 10.758,
+      "h100_eager_us": 231.51,
+      "h100_pcie_cuda_us_legacy": 11.766
+    },
+    "mace_sym_n1024_c128": {
+      "h100_cuda_us": 15.0,
+      "h100_eager_us": 365.534,
+      "h100_pcie_cuda_us_legacy": 18.168
+    },
+    "mace_sym_n2048_c128": {
+      "h100_cuda_us": 25.036,
+      "h100_eager_us": 641.586,
+      "h100_pcie_cuda_us_legacy": 31.421
+    },
+    "mace_sym_n4096_c64": {
+      "h100_cuda_us": 25.093,
+      "h100_eager_us": 642.042,
+      "h100_pcie_cuda_us_legacy": 31.543
+    },
+    "mace_sym_n4096_c128": {
+      "h100_cuda_us": 45.363,
+      "h100_eager_us": 1192.967,
+      "h100_pcie_cuda_us_legacy": 104.339
+    }
+  },
+  "calibration_mode": "sm90_native_cuda_pybind",
+  "timing_method": "pure_cuda_event",
+  "geomean_sxm5_us": 21.504,
+  "geomean_sxm5_eager_us": 529.406,
+  "geomean_pcie_us_legacy": 29.438,
+  "ratio_pcie_over_sxm5": 1.369
+}

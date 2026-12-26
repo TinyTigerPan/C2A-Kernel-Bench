@@ -1,0 +1,16 @@
+name: dsa_fused_mqa_topk
+level: L4
+source_repo: vllm-project/vllm
+source_file: csrc/attention/dsa/fused_mqa_topk/fused_mqa_topk.cu
+inputs:
+  q:       {dtype: bfloat16, shape: "[rows, 32, 128]", contiguous: true}
+  k:       {dtype: bfloat16, shape: "[keys, 128]", contiguous: true}
+  scales:  {dtype: float32,  shape: "[keys]", contiguous: true}
+  weights: {dtype: float32,  shape: "[rows, 32]", contiguous: true}
+  starts:  {dtype: int32,    shape: "[rows]", contiguous: true}
+  ends:    {dtype: int32,    shape: "[rows]", contiguous: true}
+  topk:    {type: int, allowed: [512, 1024, 2048]}
+outputs:
+  indices: {dtype: int32, shape: "[rows, topk]", note: "unordered exact top-k key indices in [starts[r], ends[r]); padded with -1 when visible keys < topk"}
+accuracy: {min_recall: 0.995, boundary_rel_tol: 1.0e-2, min_score_ratio: 0.9995}
+hardware_peak_910b3: {hbm_tbps: 1.6, cube_bf16_tflops: 313.0}

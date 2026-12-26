@@ -1,0 +1,17 @@
+name: triangle_mul_outgoing
+level: L3
+source_repo: aqlaboratory/openfold
+source_file: openfold/model/triangular_multiplicative_update.py
+inputs:
+  a_proj:    {dtype: bfloat16, shape: "[B, N, N, C]", contiguous: true}
+  a_gate:    {dtype: bfloat16, shape: "[B, N, N, C]", contiguous: true}
+  b_proj:    {dtype: bfloat16, shape: "[B, N, N, C]", contiguous: true}
+  b_gate:    {dtype: bfloat16, shape: "[B, N, N, C]", contiguous: true}
+  out_gate:  {dtype: bfloat16, shape: "[B, N, N, C]", contiguous: true}
+  ln_weight: {dtype: float32, shape: "[C]", contiguous: true}
+  ln_bias:   {dtype: float32, shape: "[C]", contiguous: true}
+  eps:       {type: float, default: 1.0e-5}
+outputs:
+  out:       {dtype: bfloat16, shape: "[B, N, N, C]"}
+accuracy: {atol: 3.5e-2, rtol: 3.5e-2}
+hardware_peak_910b3: {hbm_tbps: 1.6, cube_tflops: 313.0}

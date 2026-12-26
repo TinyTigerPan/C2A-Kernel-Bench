@@ -1,0 +1,20 @@
+schema_version = "1.4"
+
+[metadata]
+budget_tier = "standard"
+name = "l3-qwen4-hc-down-silu"
+level = "L3"
+category = "cube_vector_down_proj_silu_split"
+source_repo = "vllm-project/vllm"
+source_file = "csrc/qwen4_exp/hc_down_silu.cu"
+target_hardware = "Ascend910B3"
+reference_gpu = "NVIDIA H100 PCIe"
+
+[agent]
+timeout_sec = 2700.0
+
+[verifier]
+timeout_sec = 600.0
+
+[environment]
+build_timeout_sec = 600.0

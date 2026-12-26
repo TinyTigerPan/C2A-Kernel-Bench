@@ -1,0 +1,20 @@
+schema_version = "1.4"
+
+[metadata]
+budget_tier = "standard"
+name = "l3-sage-int8-qk-block-attn"
+level = "L3"
+category = "multimodal_dit_sage_int8_attention"
+source_repo = "thu-ml/SageAttention"
+source_file = "csrc/qattn/qk_int_sv_f16_cuda_sm80.cu"
+target_hardware = "Ascend910B3"
+reference_gpu = "NVIDIA H100 PCIe"
+
+[agent]
+timeout_sec = 2700.0
+
+[verifier]
+timeout_sec = 600.0
+
+[environment]
+build_timeout_sec = 600.0

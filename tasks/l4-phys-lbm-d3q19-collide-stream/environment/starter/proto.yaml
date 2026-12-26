@@ -1,0 +1,14 @@
+name: lbm_d3q19_collide_stream
+level: L4
+source_repo: ProjectPhysX/FluidX3D
+source_file: src/kernel.cpp
+inputs:
+  f_in:  {dtype: float32, shape: "[NZ, NY, NX, 19]", contiguous: true}
+  solid: {dtype: uint8,   shape: "[NZ, NY, NX]", contiguous: true}
+  omega: {type: float, default: 1.25}
+outputs:
+  f_out: {dtype: float32, shape: "[NZ, NY, NX, 19]"}
+  rho:   {dtype: float32, shape: "[NZ, NY, NX]"}
+  vel:   {dtype: float32, shape: "[NZ, NY, NX, 3]"}
+accuracy: {atol: 1.0e-4, rtol: 1.0e-4}
+hardware_peak_910b3: {hbm_tbps: 1.6, vec_fp32_tflops: 9.2}

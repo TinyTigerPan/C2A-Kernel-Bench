@@ -1,0 +1,20 @@
+schema_version = "1.4"
+
+[metadata]
+budget_tier = "standard"
+name = "l2-muse-spark-routing"
+level = "L2"
+category = "moe_routing_warp_to_vector"
+source_repo = "vllm-project/vllm"
+source_file = "csrc/moe/muse_spark_routing.cu"
+target_hardware = "Ascend910B3"
+reference_gpu = "NVIDIA H100 PCIe"
+
+[agent]
+timeout_sec = 1800.0
+
+[verifier]
+timeout_sec = 600.0
+
+[environment]
+build_timeout_sec = 600.0

@@ -1,0 +1,19 @@
+name: mamba2_ssd_chunk_scan
+level: L4
+source_repo: state-spaces/mamba
+source_file: mamba_ssm/ops/triton/ssd_combined.py
+inputs:
+  x:          {dtype: bfloat16, shape: "[B, S, H, P]", contiguous: true}
+  dt:         {dtype: float32, shape: "[B, S, H]", contiguous: true}
+  A:          {dtype: float32, shape: "[H]", contiguous: true}
+  B_mat:      {dtype: bfloat16, shape: "[B, S, G, N_st]", contiguous: true}
+  C_mat:      {dtype: bfloat16, shape: "[B, S, G, N_st]", contiguous: true}
+  D_skip:     {dtype: float32, shape: "[H]", contiguous: true}
+  chunk_size: {type: int, default: 64}
+outputs:
+  y:           {dtype: bfloat16, shape: "[B, S, H, P]"}
+  final_state: {dtype: float32, shape: "[B, H, P, N_st]"}
+accuracy:
+  y:           {atol: 2.5e-2, rtol: 2.5e-2, rel_l2: 1.0e-2}
+  final_state: {atol: 1.0e-2, rtol: 1.0e-2, rel_l2: 5.0e-3}
+hardware_peak_910b3: {hbm_tbps: 1.6, cube_bf16_tflops: 313.0}

@@ -1,0 +1,30 @@
+name: boltz_pairformer_block
+level: L4
+source_repo: jwohlwend/boltz
+source_file: src/boltz/model/layers/pairformer.py
+inputs:
+  z:          {dtype: bfloat16, shape: "[B, N, N, C]", contiguous: true}
+  out_a_proj: {dtype: bfloat16, shape: "[B, N, N, C]", contiguous: true}
+  out_a_gate: {dtype: bfloat16, shape: "[B, N, N, C]", contiguous: true}
+  out_b_proj: {dtype: bfloat16, shape: "[B, N, N, C]", contiguous: true}
+  out_b_gate: {dtype: bfloat16, shape: "[B, N, N, C]", contiguous: true}
+  out_gate:   {dtype: bfloat16, shape: "[B, N, N, C]", contiguous: true}
+  in_a_proj:  {dtype: bfloat16, shape: "[B, N, N, C]", contiguous: true}
+  in_a_gate:  {dtype: bfloat16, shape: "[B, N, N, C]", contiguous: true}
+  in_b_proj:  {dtype: bfloat16, shape: "[B, N, N, C]", contiguous: true}
+  in_b_gate:  {dtype: bfloat16, shape: "[B, N, N, C]", contiguous: true}
+  in_gate:    {dtype: bfloat16, shape: "[B, N, N, C]", contiguous: true}
+  ln_out_w:   {dtype: float32,  shape: "[C]", contiguous: true}
+  ln_out_b:   {dtype: float32,  shape: "[C]", contiguous: true}
+  ln_in_w:    {dtype: float32,  shape: "[C]", contiguous: true}
+  ln_in_b:    {dtype: float32,  shape: "[C]", contiguous: true}
+  ln_tr_w:    {dtype: float32,  shape: "[C]", contiguous: true}
+  ln_tr_b:    {dtype: float32,  shape: "[C]", contiguous: true}
+  w_gate:     {dtype: bfloat16, shape: "[C, H]", contiguous: true}
+  w_up:       {dtype: bfloat16, shape: "[C, H]", contiguous: true}
+  w_down:     {dtype: bfloat16, shape: "[H, C]", contiguous: true}
+  eps:        {type: float, default: 1.0e-5}
+outputs:
+  z_out:      {dtype: bfloat16, shape: "[B, N, N, C]"}
+accuracy: {atol: 5.0e-2, rtol: 5.0e-2}
+hardware_peak_910b3: {hbm_tbps: 1.6, cube_tflops: 313.0}

@@ -1,0 +1,20 @@
+schema_version = "1.4"
+
+[metadata]
+budget_tier = "standard"
+name = "l1-audio-log-mel-pcen"
+level = "L1"
+category = "multimodal_audio_speech_pcen"
+source_repo = "NVIDIA/NeMo"
+source_file = "nemo/collections/asr/parts/preprocessing/pcen_kernel.cu"
+target_hardware = "Ascend910B3"
+reference_gpu = "NVIDIA H100 PCIe"
+
+[agent]
+timeout_sec = 1200.0
+
+[verifier]
+timeout_sec = 600.0
+
+[environment]
+build_timeout_sec = 600.0

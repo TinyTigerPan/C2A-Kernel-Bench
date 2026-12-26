@@ -1,0 +1,14 @@
+name: qwen4_hc_down_silu
+level: L3
+source_repo: vllm-project/vllm
+source_file: csrc/qwen4_exp/hc_down_silu.cu
+inputs:
+  lowrank: {dtype: bfloat16, shape: "[M, R]", contiguous: true, out_in_place: true}
+  inj_out: {dtype: bfloat16, shape: "[M, 4]", contiguous: true, out_in_place: true}
+  xn:      {dtype: bfloat16, shape: "[M, HD]", contiguous: true}
+  w_down:  {dtype: bfloat16, shape: "[N_w, HD]", contiguous: true, constraint: "N_w >= R + 4"}
+supported_shapes:
+  - {HD: 10240, R: 320, HC: 4}
+  - {HD: 8192, R: 256, HC: 4}
+accuracy: {atol: 3.5e-2, rtol: 3.5e-2}
+hardware_peak_910b3: {hbm_tbps: 1.6, cube_bf16_tflops: 313.0}

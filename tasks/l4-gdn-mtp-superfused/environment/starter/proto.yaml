@@ -1,0 +1,12 @@
+name: gdn_decode_post_conv_mtp_16bit
+level: L4
+source_repo: vllm-project/vllm
+source_file: csrc/gdn/fused_gdn_decode_16bit_kernel.cu
+dim_K_V: 128
+max_mtp_tokens: 16
+supported_hv_over_h_ratios: [1, 2, 3, 4, 8]
+supported_state_dtypes: [bfloat16, float16]
+supported_dt_bias_dtypes: [float32, bfloat16, float16]
+supported_norm_weight_dtypes: [float32, bfloat16]
+accuracy: {out_atol: 3e-2, out_rtol: 3e-2, state_atol: 2e-2, state_rtol: 2e-2}
+hardware_peak_910b3: {hbm_tbps: 1.6}

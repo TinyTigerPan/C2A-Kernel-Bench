@@ -1,0 +1,38 @@
+{
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "method": "upstream_official_lib (FlashInfer BatchMLAPagedAttentionWrapper SM90)",
+  "cases": {
+    "decode_b4_h32_s512_ps16": {
+      "h100_cuda_us": 14.497,
+      "h100_eager_us": 785.989,
+      "rel_l2": 0.00258,
+      "h100_pcie_cuda_us_legacy": 104.254
+    },
+    "decode_b8_h64_s1024_ps16": {
+      "h100_cuda_us": 27.077,
+      "h100_eager_us": 1555.119,
+      "rel_l2": 0.002545,
+      "h100_pcie_cuda_us_legacy": 124.306
+    },
+    "decode_b4_h128_s1024_ps32": {
+      "h100_cuda_us": 26.584,
+      "h100_eager_us": 786.932,
+      "rel_l2": 0.002573,
+      "h100_pcie_cuda_us_legacy": 126.233
+    },
+    "decode_b8_h128_s2048_ps32": {
+      "h100_cuda_us": 32.027,
+      "h100_eager_us": 1588.845,
+      "rel_l2": 0.002562,
+      "h100_pcie_cuda_us_legacy": 125.575
+    },
+    "decode_b16_h64_s2048_ps16": {
+      "h100_cuda_us": 34.17,
+      "h100_eager_us": 3134.605,
+      "rel_l2": 0.002571,
+      "h100_pcie_cuda_us_legacy": 160.618
+    }
+  },
+  "task": "l4-mla-paged-decode-absorbed",
+  "calibration_version": "sxm5_v3_authentic_upstream"
+}

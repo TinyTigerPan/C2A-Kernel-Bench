@@ -1,0 +1,11 @@
+name: swiglu_per_row_int8_quant
+level: L1
+source_repo: vllm-project/vllm
+source_file: csrc/activation_kernels.cu
+inputs:
+  gate_up:  {dtype: bfloat16, shape: "[M, 2*D]", contiguous: true}
+outputs:
+  q:        {dtype: int8, shape: "[M, D]"}
+  scale:    {dtype: float32, shape: "[M]"}
+accuracy: {q_max_abs_diff: 1, scale_atol: 1.0e-4, scale_rtol: 1.0e-3}
+hardware_peak_910b3: {hbm_tbps: 1.6}

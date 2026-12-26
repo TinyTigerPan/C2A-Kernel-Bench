@@ -1,0 +1,17 @@
+name: sinkhorn_log_ot_forward
+level: L4
+domain: LLM/Bio/Vision
+source_repo: jeanfeydy/geomloss
+source_file: src/geomloss/_legacy/sinkhorn_samples.py
+inputs:
+  x: {dtype: float32, shape: "[B, N, D]", contiguous: true, constraint: "D in {16, 32, 64}"}
+  y: {dtype: float32, shape: "[B, M, D]", contiguous: true}
+  log_a: {dtype: float32, shape: "[B, N]", contiguous: true}
+  log_b: {dtype: float32, shape: "[B, M]", contiguous: true}
+  eps: {type: float, default: 0.1}
+  n_iters: {type: int, default: 10}
+outputs:
+  f: {dtype: float32, shape: "[B, N]", contiguous: true}
+  g: {dtype: float32, shape: "[B, M]", contiguous: true}
+accuracy: {atol: 1.0e-3, rtol: 1.0e-3, max_rel_l2: 5.0e-4}
+hardware_peak_910b3: {hbm_tbps: 1.6, vec_fp32_tflops: 9.2}

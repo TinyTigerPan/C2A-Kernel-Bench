@@ -1,0 +1,17 @@
+name: paged_cascade_shared_prefix
+level: L4
+source_repo: flashinfer-ai/flashinfer
+source_file: include/flashinfer/attention/cascade.cuh
+inputs:
+  q:              {dtype: bfloat16, shape: "[B, H_q, D]", contiguous: true}
+  prefix_k:       {dtype: bfloat16, shape: "[S_pre, H_kv, D]", contiguous: true}
+  prefix_v:       {dtype: bfloat16, shape: "[S_pre, H_kv, D]", contiguous: true}
+  suffix_k_cache: {dtype: bfloat16, shape: "[num_pages, page_size, H_kv, D]", contiguous: true}
+  suffix_v_cache: {dtype: bfloat16, shape: "[num_pages, page_size, H_kv, D]", contiguous: true}
+  page_table:     {dtype: int32, shape: "[B, max_pages]", contiguous: true}
+  suffix_lens:    {dtype: int32, shape: "[B]", contiguous: true}
+  sm_scale:       {type: float}
+outputs:
+  out: {dtype: bfloat16, shape: "[B, H_q, D]"}
+accuracy: {atol: 1.5e-2, rtol: 1.5e-2, rel_l2: 5.0e-3}
+hardware_peak_910b3: {hbm_tbps: 1.6, cube_bf16_tflops: 313.0}

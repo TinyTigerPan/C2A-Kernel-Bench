@@ -1,0 +1,16 @@
+name: speculative_tree_verify_attn
+level: L4
+source_repo: flashinfer-ai/flashinfer
+source_file: include/flashinfer/attention/mask.cuh
+inputs:
+  q:              {dtype: bfloat16, shape: "[B, H_q, T_tree, D]", contiguous: true}
+  k_ctx:          {dtype: bfloat16, shape: "[B, H_kv, S_ctx, D]", contiguous: true}
+  v_ctx:          {dtype: bfloat16, shape: "[B, H_kv, S_ctx, D]", contiguous: true}
+  k_tree:         {dtype: bfloat16, shape: "[B, H_kv, T_tree, D]", contiguous: true}
+  v_tree:         {dtype: bfloat16, shape: "[B, H_kv, T_tree, D]", contiguous: true}
+  tree_mask_bits: {dtype: int32, shape: "[B, T_tree, ceil(T_tree / 32)]", contiguous: true}
+  sm_scale:       {type: float}
+outputs:
+  out: {dtype: bfloat16, shape: "[B, H_q, T_tree, D]"}
+accuracy: {atol: 1.5e-2, rtol: 1.5e-2, rel_l2: 5.0e-3}
+hardware_peak_910b3: {hbm_tbps: 1.6, cube_bf16_tflops: 313.0}

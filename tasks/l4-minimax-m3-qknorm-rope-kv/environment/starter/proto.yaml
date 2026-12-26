@@ -1,0 +1,23 @@
+name: minimax_m3_qknorm_rope_kv
+level: L4
+source_repo: vllm-project/vllm
+source_file: csrc/fused_minimax_m3_qknorm_rope_kv_insert_kernel.cu
+inputs:
+  qkv:           {dtype: bfloat16, shape: "[M, (n_q + 2*n_kv + n_iq + 1) * 128]", contiguous: true}
+  q_norm_w:      {dtype: bfloat16, shape: "[128]", contiguous: true}
+  k_norm_w:      {dtype: bfloat16, shape: "[128]", contiguous: true}
+  iq_norm_w:     {dtype: bfloat16, shape: "[128]", contiguous: true}
+  ik_norm_w:     {dtype: bfloat16, shape: "[128]", contiguous: true}
+  cos_sin_cache: {dtype: bfloat16, shape: "[max_pos, rotary_dim]", contiguous: true}
+  positions:     {dtype: int64, shape: "[M]", contiguous: true}
+  slot_mapping:  {dtype: int64, shape: "[M]", contiguous: true, note: "-1 skips KV/index_K cache insert"}
+  q_out:         {dtype: bfloat16, shape: "[M, n_q, 128]", contiguous: true, out_in_place: true}
+  index_q_out:   {dtype: bfloat16, shape: "[M, n_iq, 128]", contiguous: true, out_in_place: true}
+  k_cache:       {dtype: bfloat16, shape: "[num_blocks, n_kv, block_size, 128]", contiguous: true, in_place_mutated: true}
+  v_cache:       {dtype: bfloat16, shape: "[num_blocks, n_kv, block_size, 128]", contiguous: true, in_place_mutated: true}
+  index_k_cache: {dtype: bfloat16, shape: "[num_blocks, block_size, 128]", contiguous: true, in_place_mutated: true}
+  n_q:           {type: int}
+  n_kv:          {type: int}
+  n_iq:          {type: int}
+  rotary_dim:    {type: int, note: "64 or 96 (< 128)"}
+  eps:           {type: float, default: 1.0e-6}

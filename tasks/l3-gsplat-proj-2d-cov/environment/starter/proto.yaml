@@ -1,0 +1,24 @@
+name: gsplat_proj_2d_cov
+level: L3
+source_repo: nerfstudio-project/gsplat
+source_file: gsplat/cuda/csrc/ProjectionEWA3DGSFused.cu
+inputs:
+  means:        {dtype: float32, shape: "[N, 3]", contiguous: true}
+  quats:        {dtype: float32, shape: "[N, 4]", contiguous: true}
+  scales:       {dtype: float32, shape: "[N, 3]", contiguous: true}
+  viewmats:     {dtype: float32, shape: "[C, 4, 4]", contiguous: true}
+  Ks:           {dtype: float32, shape: "[C, 3, 3]", contiguous: true}
+  image_width:  {type: int}
+  image_height: {type: int}
+  eps2d:        {type: float, default: 0.3}
+  near_plane:   {type: float, default: 0.01}
+  far_plane:    {type: float, default: 1.0e10}
+  radius_clip:  {type: float, default: 0.0}
+outputs:
+  radii:         {dtype: int32, shape: "[C, N, 2]"}
+  means2d:       {dtype: float32, shape: "[C, N, 2]"}
+  depths:        {dtype: float32, shape: "[C, N]"}
+  conics:        {dtype: float32, shape: "[C, N, 3]"}
+  compensations: {dtype: float32, shape: "[C, N]"}
+accuracy: {atol: 1.0e-3, rtol: 1.0e-3}
+hardware_peak_910b3: {hbm_tbps: 1.6, fp32_vec_tflops: 19.6}

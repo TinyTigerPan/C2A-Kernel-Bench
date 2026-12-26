@@ -1,0 +1,33 @@
+{
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "method": "upstream_official_lib (FlashInfer MultiLevelCascade / BatchDecode + merge_state SM90)",
+  "cases": {
+    "cascade_b16_pre512_suf128": {
+      "h100_cuda_us": 21.305,
+      "h100_eager_us": 2318.391,
+      "h100_pcie_cuda_us_legacy": 63.029
+    },
+    "cascade_b32_pre1024_suf256": {
+      "h100_cuda_us": 34.996,
+      "h100_eager_us": 4637.0,
+      "h100_pcie_cuda_us_legacy": 115.331
+    },
+    "cascade_b64_pre2048_suf256": {
+      "h100_cuda_us": 60.962,
+      "h100_eager_us": 9217.037,
+      "h100_pcie_cuda_us_legacy": 217.839
+    },
+    "cascade_b32_pre4096_suf512": {
+      "h100_cuda_us": 82.595,
+      "h100_eager_us": 8666.451,
+      "h100_pcie_cuda_us_legacy": 322.682
+    },
+    "cascade_b64_pre4096_suf512": {
+      "h100_cuda_us": 100.3,
+      "h100_eager_us": 17286.401,
+      "h100_pcie_cuda_us_legacy": 413.917
+    }
+  },
+  "task": "l4-paged-cascade-shared-prefix",
+  "calibration_version": "sxm5_v3_authentic_upstream"
+}

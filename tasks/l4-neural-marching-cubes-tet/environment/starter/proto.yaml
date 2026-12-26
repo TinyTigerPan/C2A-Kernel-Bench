@@ -1,0 +1,13 @@
+name: marching_tetrahedra_extract
+level: L4
+source_repo: NVIDIAGameWorks/kaolin
+source_file: kaolin/ops/conversions/tetmesh.py
+inputs:
+  verts: {dtype: float32, shape: "[V, 3]", contiguous: true}
+  sdf:   {dtype: float32, shape: "[V]", contiguous: true}
+  tets:  {dtype: int32,   shape: "[T, 4]", contiguous: true}
+outputs:
+  tri_verts:  {dtype: float32, shape: "[T, 2, 3, 3]"}
+  tri_counts: {dtype: int32,   shape: "[T]"}
+accuracy: {tri_verts_atol: 1.0e-4, tri_verts_rtol: 1.0e-4, tri_counts: exact}
+hardware_peak_910b3: {hbm_tbps: 1.6, vec_fp32_tflops: 9.2}

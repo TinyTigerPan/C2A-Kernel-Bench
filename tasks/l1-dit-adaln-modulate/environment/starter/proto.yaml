@@ -1,0 +1,16 @@
+name: dit_adaln_modulate
+level: L1
+source_repo: sgl-project/sglang
+source_file: python/sglang/kernels/ops/diffusion/modulate/scale_shift_triton.py
+inputs:
+  x:        {dtype: bfloat16, shape: "[B, S, D]", contiguous: true}
+  residual: {dtype: bfloat16, shape: "[B, S, D]", contiguous: true}
+  gate_msa: {dtype: bfloat16, shape: "[B, D]", contiguous: true}
+  scale:    {dtype: bfloat16, shape: "[B, D]", contiguous: true}
+  shift:    {dtype: bfloat16, shape: "[B, D]", contiguous: true}
+  eps:      {type: float, default: 1.0e-6}
+outputs:
+  mod_out:  {dtype: bfloat16, shape: "[B, S, D]"}
+  res_out:  {dtype: bfloat16, shape: "[B, S, D]"}
+accuracy: {atol: 2.5e-2, rtol: 2.5e-2}
+hardware_peak_910b3: {hbm_tbps: 1.6}

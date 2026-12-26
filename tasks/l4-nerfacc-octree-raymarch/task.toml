@@ -1,0 +1,20 @@
+schema_version = "1.4"
+
+[metadata]
+budget_tier = "standard"
+name = "l4-nerfacc-octree-raymarch"
+level = "L4"
+category = "rendering_dda_raymarch"
+source_repo = "nerfstudio-project/nerfacc"
+source_file = "nerfacc/cuda/csrc/grid.cu"
+target_hardware = "Ascend910B3"
+reference_gpu = "NVIDIA H100 PCIe"
+
+[agent]
+timeout_sec = 5400.0
+
+[verifier]
+timeout_sec = 900.0
+
+[environment]
+build_timeout_sec = 600.0

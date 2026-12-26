@@ -1,0 +1,17 @@
+name: dp4_grad_clip_global_norm
+level: L5
+world_size: 4
+interconnect: Ascend910B3_FullMesh_HCCS
+source_repo: pytorch/pytorch
+source_file: torch/nn/utils/clip_grad.py
+inputs:
+  grad_shard: {dtype: float32, shape: "[N_shard]", contiguous: true, note: "rank-local flattened parameter gradient shard; may be empty (N_shard=0) or contain NaN/Inf"}
+  max_norm:   {type: float, default: 1.0, note: "max global L2 norm (>= 0)"}
+  eps:        {type: float, default: 1.0e-6, note: "epsilon added to global_norm in clip denominator (>= 0)"}
+  group:      {type: ProcessGroup, world_size: 4, backend: hccl}
+outputs:
+  grad_clipped: {dtype: float32, shape: "[N_shard]", note: "out-of-place clipped gradient shard (all zeros if global found_inf != 0)"}
+  global_norm:  {dtype: float32, shape: "[1]", note: "global L2 norm across all ranks (+inf if global found_inf != 0)"}
+  found_inf:    {dtype: int32, shape: "[1]", note: "1 if any rank had NaN/Inf in grad_shard, else 0"}
+accuracy: {fp32_atol: 1.0e-4, fp32_rtol: 1.0e-4, found_inf_exact: true}
+hardware_peak_4x910b3: {hbm_tbps: 1.6, hccs_link_gbps: 196.0}

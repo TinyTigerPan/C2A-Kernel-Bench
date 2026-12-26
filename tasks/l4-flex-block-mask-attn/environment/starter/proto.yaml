@@ -1,0 +1,17 @@
+name: flex_block_mask_attn
+level: L4
+domain: Multimodal/DiT-Video
+source_repo: pytorch/pytorch
+source_file: torch/nn/attention/flex_attention.py
+inputs:
+  q:             {dtype: bfloat16, shape: "[B, H, S, D]", contiguous: true}
+  k:             {dtype: bfloat16, shape: "[B, H, S, D]", contiguous: true}
+  v:             {dtype: bfloat16, shape: "[B, H, S, D]", contiguous: true}
+  kv_num_blocks: {dtype: int32,    shape: "[B, H, S // 64]", contiguous: true}
+  kv_indices:    {dtype: int32,    shape: "[B, H, S // 64, max_kv_blks]", contiguous: true}
+  alibi_slopes:  {dtype: float32,  shape: "[H]", contiguous: true}
+  sm_scale:      {type: float, optional: true, default: "1 / sqrt(D)"}
+outputs:
+  out:           {dtype: bfloat16, shape: "[B, H, S, D]"}
+accuracy: {atol: 2.5e-2, rtol: 2.5e-2}
+hardware_peak_910b3: {hbm_tbps: 1.6, bf16_cube_tflops: 313.0}

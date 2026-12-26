@@ -1,0 +1,33 @@
+{
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "method": "upstream_original_cu (tiny-cuda-nn grid.h 2D-grid float2 __ldg SM90)",
+  "cases": {
+    "nerf_n16k_t14": {
+      "h100_cuda_us": 14.192,
+      "h100_eager_us": 17176.913,
+      "h100_pcie_cuda_us_legacy": 21.274
+    },
+    "nerf_n65k_t14": {
+      "h100_cuda_us": 42.884,
+      "h100_eager_us": 17130.482,
+      "h100_pcie_cuda_us_legacy": 61.836
+    },
+    "nerf_n131k_t16": {
+      "h100_cuda_us": 98.719,
+      "h100_eager_us": 17073.163,
+      "h100_pcie_cuda_us_legacy": 131.651
+    },
+    "nerf_n262k_t14": {
+      "h100_cuda_us": 126.756,
+      "h100_eager_us": 17132.738,
+      "h100_pcie_cuda_us_legacy": 205.198
+    },
+    "nerf_n262k_t16": {
+      "h100_cuda_us": 190.093,
+      "h100_eager_us": 17130.831,
+      "h100_pcie_cuda_us_legacy": 267.859
+    }
+  },
+  "task": "l4-tiny-cuda-nn-hashgrid-enc",
+  "calibration_version": "sxm5_v3_authentic_upstream"
+}

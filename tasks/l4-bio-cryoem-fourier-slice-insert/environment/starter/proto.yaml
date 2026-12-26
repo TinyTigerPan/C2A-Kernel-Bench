@@ -1,0 +1,15 @@
+name: cryoem_fourier_slice_insert
+level: L4
+source_repo: 3dem/relion
+source_file: src/acc/cuda/cuda_kernels/wavg.cuh
+inputs:
+  vol_re:   {dtype: float32, shape: "[D, D, D]", contiguous: true}
+  vol_im:   {dtype: float32, shape: "[D, D, D]", contiguous: true}
+  rot_mats: {dtype: float32, shape: "[B, 3, 3]", contiguous: true}
+  ctf:      {dtype: float32, shape: "[B, S, S]", contiguous: true}
+  kb_alpha: {type: float, default: 4.0}
+outputs:
+  slice_re: {dtype: float32, shape: "[B, S, S]"}
+  slice_im: {dtype: float32, shape: "[B, S, S]"}
+accuracy: {atol: 1.0e-4, rtol: 1.0e-4}
+hardware_peak_910b3: {hbm_tbps: 1.6, vec_fp32_tflops: 9.2}

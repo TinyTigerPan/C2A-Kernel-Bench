@@ -1,0 +1,7 @@
+{
+  "task_id": "l4-mamba2-ssd-chunk-scan",
+  "level": "L4",
+  "tier": "standard",
+  "budget_sec": 5400,
+  "soft_margin_sec": 150
+}

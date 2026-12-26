@@ -1,0 +1,20 @@
+schema_version = "1.4"
+
+[metadata]
+budget_tier = "standard"
+name = "l2-fused-cross-entropy-zloss"
+level = "L2"
+category = "llm_training_fused_cross_entropy_zloss"
+source_repo = "linkedin/Liger-Kernel"
+source_file = "fused_cross_entropy.cu"
+target_hardware = "Ascend910B3"
+reference_gpu = "NVIDIA H100 PCIe"
+
+[agent]
+timeout_sec = 1800.0
+
+[verifier]
+timeout_sec = 600.0
+
+[environment]
+build_timeout_sec = 600.0

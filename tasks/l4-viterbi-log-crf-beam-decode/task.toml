@@ -1,0 +1,20 @@
+schema_version = "1.4"
+
+[metadata]
+budget_tier = "standard"
+name = "l4-viterbi-log-crf-beam-decode"
+level = "L4"
+category = "crf_viterbi_trellis_decode"
+source_repo = "nanoporetech/dorado"
+source_file = "dorado/basecall/decode/CUDADecoder.cpp"
+target_hardware = "Ascend910B3"
+reference_gpu = "NVIDIA H100 PCIe"
+
+[agent]
+timeout_sec = 5400.0
+
+[verifier]
+timeout_sec = 900.0
+
+[environment]
+build_timeout_sec = 600.0

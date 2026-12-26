@@ -1,0 +1,20 @@
+schema_version = "1.4"
+
+[metadata]
+budget_tier = "standard"
+name = "l4-fsm-trie-bitmask-logits"
+level = "L4"
+category = "structured_decoding_bitmask_top_p"
+source_repo = "mlc-ai/xgrammar"
+source_file = "python/xgrammar/kernels/apply_token_bitmask_inplace_cuda.cu"
+target_hardware = "Ascend910B3"
+reference_gpu = "NVIDIA H100 PCIe"
+
+[agent]
+timeout_sec = 5400.0
+
+[verifier]
+timeout_sec = 900.0
+
+[environment]
+build_timeout_sec = 600.0

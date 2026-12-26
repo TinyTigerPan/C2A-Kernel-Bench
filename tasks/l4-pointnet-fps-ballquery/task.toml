@@ -1,0 +1,21 @@
+schema_version = "1.4"
+
+[metadata]
+budget_tier = "standard"
+name = "l4-pointnet-fps-ballquery"
+level = "L4"
+category = "pointcloud_3d_fps_ballquery_fusion"
+domain = "Multimodal/3D PointCloud"
+source_repo = "open-mmlab/OpenPCDet"
+source_file = "pcdet/ops/pointnet2/pointnet2_batch/src/sampling_gpu.cu"
+target_hardware = "Ascend910B3"
+reference_gpu = "NVIDIA H100 PCIe"
+
+[agent]
+timeout_sec = 5400.0
+
+[verifier]
+timeout_sec = 900.0
+
+[environment]
+build_timeout_sec = 600.0

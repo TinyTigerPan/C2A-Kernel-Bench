@@ -1,0 +1,20 @@
+schema_version = "1.4"
+
+[metadata]
+budget_tier = "standard"
+name = "l4-signal-sar-backprojection"
+level = "L4"
+category = "signal_radar_sar_backprojection"
+source_repo = "atalNZM/Synthetic-Aperture-Radar-Backprojection-Imager"
+source_file = "kernels.cuh"
+target_hardware = "Ascend910B3"
+reference_gpu = "NVIDIA H100 PCIe"
+
+[agent]
+timeout_sec = 5400.0
+
+[verifier]
+timeout_sec = 900.0
+
+[environment]
+build_timeout_sec = 600.0

@@ -1,0 +1,18 @@
+name: kimi_k3_attn_res
+level: L3
+source_repo: vllm-project/vllm
+source_file: csrc/kimi_k3/attn_res_kernel.cu
+inputs:
+  prefix:             {dtype: bfloat16, shape: "[M, 7168]", contiguous: true, in_place_mutated_if_delta: true}
+  delta:              {dtype: bfloat16, shape: "[M, 7168]", optional: true}
+  blocks:             {dtype: bfloat16, shape: "[M, max_blocks, 7168]", contiguous: true, in_place_mutated_if_write_idx: true}
+  norm_weight:        {dtype: bfloat16, shape: "[7168]", contiguous: true}
+  qk_weight:          {dtype: bfloat16, shape: "[7168]", contiguous: true}
+  output_norm_weight: {dtype: bfloat16, shape: "[7168]", optional: true}
+  output:             {dtype: bfloat16, shape: "[M, 7168]", contiguous: true, out_in_place: true}
+  num_blocks:         {type: int, range: "0..min(8, max_blocks)"}
+  block_write_idx:    {type: int, range: "-1 or num_blocks..max_blocks-1", default: -1}
+  eps:                {type: float, default: 1.0e-6}
+  output_norm_eps:    {type: float, default: 1.0e-6}
+accuracy: {atol: 3.5e-2, rtol: 3.5e-2}
+hardware_peak_910b3: {hbm_tbps: 1.6}

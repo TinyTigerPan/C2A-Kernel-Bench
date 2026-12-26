@@ -1,0 +1,7 @@
+{
+  "task_id": "l2-paged-kv-cache-fp8-write",
+  "level": "L2",
+  "tier": "standard",
+  "budget_sec": 1800,
+  "soft_margin_sec": 120
+}

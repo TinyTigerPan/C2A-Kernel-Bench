@@ -1,0 +1,53 @@
+{
+  "gpu": "NVIDIA H100 80GB HBM3 (SXM5)",
+  "method": "Upstream 5-kernel Triton + inline PTX (native H100 SM90)",
+  "cases": {
+    "wan_192x320_9f_n720": {
+      "h100_cuda_us": 48.639,
+      "h100_eager_us": 2392.313,
+      "h100_speedup": 23.59,
+      "rel_l2": 9.2e-05,
+      "h100_pcie_cuda_us_legacy": 93.443
+    },
+    "wan_256x448_17f_n2240": {
+      "h100_cuda_us": 100.083,
+      "h100_eager_us": 6210.238,
+      "h100_speedup": 46.41,
+      "rel_l2": 9.9e-05,
+      "h100_pcie_cuda_us_legacy": 113.424
+    },
+    "wan_256x448_33f_n4032": {
+      "h100_cuda_us": 156.401,
+      "h100_eager_us": 10175.599,
+      "h100_speedup": 43.94,
+      "rel_l2": 0.000101,
+      "h100_pcie_cuda_us_legacy": 201.478
+    },
+    "wan_320x512_25f_n4480": {
+      "h100_cuda_us": 220.571,
+      "h100_eager_us": 11491.445,
+      "h100_speedup": 43.8,
+      "rel_l2": 9.8e-05,
+      "h100_pcie_cuda_us_legacy": 225.213
+    },
+    "wan_256x448_65f_n7616": {
+      "h100_cuda_us": 284.428,
+      "h100_eager_us": 18813.171,
+      "h100_speedup": 43.76,
+      "rel_l2": 0.000102,
+      "h100_pcie_cuda_us_legacy": 365.312
+    },
+    "wan_384x640_49f_n12480": {
+      "h100_cuda_us": 456.288,
+      "h100_eager_us": 30174.923,
+      "h100_speedup": 46.08,
+      "rel_l2": 0.000102,
+      "h100_pcie_cuda_us_legacy": 574.061
+    }
+  },
+  "calibration_mode": "sm90_native_triton",
+  "geomean_sxm5_us": 167.131,
+  "geomean_sxm5_eager_us": 9976.882,
+  "geomean_pcie_us_legacy": 215.749,
+  "ratio_pcie_over_sxm5": 1.291
+}

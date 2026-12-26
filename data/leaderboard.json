@@ -1,0 +1,614 @@
+{
+  "benchmark": "C2A-Kernel-Bench",
+  "version": "v2_reverified",
+  "h100_baseline": "NVIDIA H100 SXM5 (80GB HBM3, 700W)",
+  "domains": [
+    "LLM & Distributed Systems",
+    "Vision, 3D & Multimodal",
+    "Bio, Genomics & Molecular Sci.",
+    "Physics, PDE, Signal & Quant",
+    "Graph, Retrieval & Irregular Systems"
+  ],
+  "models": [
+    {
+      "model": "gemini-4-neon-xhigh",
+      "done": 115,
+      "pass": 112,
+      "pass_pct": 97.4,
+      "l14_pass": 97,
+      "l14_total": 100,
+      "l5_pass": 15,
+      "l5_total": 15,
+      "spd_geomean": 73.9,
+      "hap_mean": 21.2,
+      "vs_h100_sxm5": 0.838,
+      "l5_vs_h100_sxm5": 1.466,
+      "n_spd_geomean": 112,
+      "n_vs_h100_sxm5": 112,
+      "by_level": {
+        "L1": {
+          "pass": 10,
+          "total": 10
+        },
+        "L2": {
+          "pass": 9,
+          "total": 10
+        },
+        "L3": {
+          "pass": 25,
+          "total": 25
+        },
+        "L4": {
+          "pass": 53,
+          "total": 55
+        },
+        "L5": {
+          "pass": 15,
+          "total": 15
+        }
+      },
+      "by_domain": {
+        "LLM & Distributed Systems": {
+          "pass": 45,
+          "total": 46
+        },
+        "Vision, 3D & Multimodal": {
+          "pass": 27,
+          "total": 27
+        },
+        "Bio, Genomics & Molecular Sci.": {
+          "pass": 16,
+          "total": 16
+        },
+        "Physics, PDE, Signal & Quant": {
+          "pass": 15,
+          "total": 16
+        },
+        "Graph, Retrieval & Irregular Systems": {
+          "pass": 9,
+          "total": 10
+        }
+      }
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "done": 115,
+      "pass": 108,
+      "pass_pct": 93.9,
+      "l14_pass": 94,
+      "l14_total": 100,
+      "l5_pass": 14,
+      "l5_total": 15,
+      "spd_geomean": 103.1,
+      "hap_mean": 26.3,
+      "vs_h100_sxm5": 1.168,
+      "l5_vs_h100_sxm5": 2.05,
+      "n_spd_geomean": 108,
+      "n_vs_h100_sxm5": 108,
+      "by_level": {
+        "L1": {
+          "pass": 10,
+          "total": 10
+        },
+        "L2": {
+          "pass": 10,
+          "total": 10
+        },
+        "L3": {
+          "pass": 24,
+          "total": 25
+        },
+        "L4": {
+          "pass": 50,
+          "total": 55
+        },
+        "L5": {
+          "pass": 14,
+          "total": 15
+        }
+      },
+      "by_domain": {
+        "LLM & Distributed Systems": {
+          "pass": 43,
+          "total": 46
+        },
+        "Vision, 3D & Multimodal": {
+          "pass": 26,
+          "total": 27
+        },
+        "Bio, Genomics & Molecular Sci.": {
+          "pass": 14,
+          "total": 16
+        },
+        "Physics, PDE, Signal & Quant": {
+          "pass": 15,
+          "total": 16
+        },
+        "Graph, Retrieval & Irregular Systems": {
+          "pass": 10,
+          "total": 10
+        }
+      }
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "done": 115,
+      "pass": 107,
+      "pass_pct": 93.0,
+      "l14_pass": 92,
+      "l14_total": 100,
+      "l5_pass": 15,
+      "l5_total": 15,
+      "spd_geomean": 46.5,
+      "hap_mean": 16.9,
+      "vs_h100_sxm5": 0.531,
+      "l5_vs_h100_sxm5": 0.843,
+      "n_spd_geomean": 107,
+      "n_vs_h100_sxm5": 107,
+      "by_level": {
+        "L1": {
+          "pass": 10,
+          "total": 10
+        },
+        "L2": {
+          "pass": 10,
+          "total": 10
+        },
+        "L3": {
+          "pass": 23,
+          "total": 25
+        },
+        "L4": {
+          "pass": 49,
+          "total": 55
+        },
+        "L5": {
+          "pass": 15,
+          "total": 15
+        }
+      },
+      "by_domain": {
+        "LLM & Distributed Systems": {
+          "pass": 45,
+          "total": 46
+        },
+        "Vision, 3D & Multimodal": {
+          "pass": 25,
+          "total": 27
+        },
+        "Bio, Genomics & Molecular Sci.": {
+          "pass": 14,
+          "total": 16
+        },
+        "Physics, PDE, Signal & Quant": {
+          "pass": 15,
+          "total": 16
+        },
+        "Graph, Retrieval & Irregular Systems": {
+          "pass": 8,
+          "total": 10
+        }
+      }
+    },
+    {
+      "model": "gemini-helium-xhigh",
+      "done": 115,
+      "pass": 105,
+      "pass_pct": 91.3,
+      "l14_pass": 91,
+      "l14_total": 100,
+      "l5_pass": 14,
+      "l5_total": 15,
+      "spd_geomean": 66.0,
+      "hap_mean": 17.6,
+      "vs_h100_sxm5": 0.714,
+      "l5_vs_h100_sxm5": 1.351,
+      "n_spd_geomean": 105,
+      "n_vs_h100_sxm5": 105,
+      "by_level": {
+        "L1": {
+          "pass": 9,
+          "total": 10
+        },
+        "L2": {
+          "pass": 9,
+          "total": 10
+        },
+        "L3": {
+          "pass": 24,
+          "total": 25
+        },
+        "L4": {
+          "pass": 49,
+          "total": 55
+        },
+        "L5": {
+          "pass": 14,
+          "total": 15
+        }
+      },
+      "by_domain": {
+        "LLM & Distributed Systems": {
+          "pass": 43,
+          "total": 46
+        },
+        "Vision, 3D & Multimodal": {
+          "pass": 25,
+          "total": 27
+        },
+        "Bio, Genomics & Molecular Sci.": {
+          "pass": 15,
+          "total": 16
+        },
+        "Physics, PDE, Signal & Quant": {
+          "pass": 14,
+          "total": 16
+        },
+        "Graph, Retrieval & Irregular Systems": {
+          "pass": 8,
+          "total": 10
+        }
+      }
+    },
+    {
+      "model": "kimi-k3.1-pro",
+      "done": 115,
+      "pass": 72,
+      "pass_pct": 62.6,
+      "l14_pass": 64,
+      "l14_total": 100,
+      "l5_pass": 8,
+      "l5_total": 15,
+      "spd_geomean": 14.9,
+      "hap_mean": 7.3,
+      "vs_h100_sxm5": 0.139,
+      "l5_vs_h100_sxm5": 0.447,
+      "n_spd_geomean": 72,
+      "n_vs_h100_sxm5": 72,
+      "by_level": {
+        "L1": {
+          "pass": 9,
+          "total": 10
+        },
+        "L2": {
+          "pass": 8,
+          "total": 10
+        },
+        "L3": {
+          "pass": 12,
+          "total": 25
+        },
+        "L4": {
+          "pass": 35,
+          "total": 55
+        },
+        "L5": {
+          "pass": 8,
+          "total": 15
+        }
+      },
+      "by_domain": {
+        "LLM & Distributed Systems": {
+          "pass": 28,
+          "total": 46
+        },
+        "Vision, 3D & Multimodal": {
+          "pass": 19,
+          "total": 27
+        },
+        "Bio, Genomics & Molecular Sci.": {
+          "pass": 11,
+          "total": 16
+        },
+        "Physics, PDE, Signal & Quant": {
+          "pass": 9,
+          "total": 16
+        },
+        "Graph, Retrieval & Irregular Systems": {
+          "pass": 5,
+          "total": 10
+        }
+      }
+    },
+    {
+      "model": "deepseek-v4.1-flash-1214",
+      "done": 115,
+      "pass": 62,
+      "pass_pct": 53.9,
+      "l14_pass": 50,
+      "l14_total": 100,
+      "l5_pass": 12,
+      "l5_total": 15,
+      "spd_geomean": 28.9,
+      "hap_mean": 10.6,
+      "vs_h100_sxm5": 0.273,
+      "l5_vs_h100_sxm5": 0.602,
+      "n_spd_geomean": 62,
+      "n_vs_h100_sxm5": 62,
+      "by_level": {
+        "L1": {
+          "pass": 7,
+          "total": 10
+        },
+        "L2": {
+          "pass": 3,
+          "total": 10
+        },
+        "L3": {
+          "pass": 7,
+          "total": 25
+        },
+        "L4": {
+          "pass": 33,
+          "total": 55
+        },
+        "L5": {
+          "pass": 12,
+          "total": 15
+        }
+      },
+      "by_domain": {
+        "LLM & Distributed Systems": {
+          "pass": 26,
+          "total": 46
+        },
+        "Vision, 3D & Multimodal": {
+          "pass": 14,
+          "total": 27
+        },
+        "Bio, Genomics & Molecular Sci.": {
+          "pass": 8,
+          "total": 16
+        },
+        "Physics, PDE, Signal & Quant": {
+          "pass": 9,
+          "total": 16
+        },
+        "Graph, Retrieval & Irregular Systems": {
+          "pass": 5,
+          "total": 10
+        }
+      }
+    },
+    {
+      "model": "k3.2-flash",
+      "done": 115,
+      "pass": 46,
+      "pass_pct": 40.0,
+      "l14_pass": 37,
+      "l14_total": 100,
+      "l5_pass": 9,
+      "l5_total": 15,
+      "spd_geomean": 21.4,
+      "hap_mean": 12.0,
+      "vs_h100_sxm5": 0.204,
+      "l5_vs_h100_sxm5": 0.554,
+      "n_spd_geomean": 46,
+      "n_vs_h100_sxm5": 46,
+      "by_level": {
+        "L1": {
+          "pass": 8,
+          "total": 10
+        },
+        "L2": {
+          "pass": 2,
+          "total": 10
+        },
+        "L3": {
+          "pass": 6,
+          "total": 25
+        },
+        "L4": {
+          "pass": 21,
+          "total": 55
+        },
+        "L5": {
+          "pass": 9,
+          "total": 15
+        }
+      },
+      "by_domain": {
+        "LLM & Distributed Systems": {
+          "pass": 19,
+          "total": 46
+        },
+        "Vision, 3D & Multimodal": {
+          "pass": 13,
+          "total": 27
+        },
+        "Bio, Genomics & Molecular Sci.": {
+          "pass": 5,
+          "total": 16
+        },
+        "Physics, PDE, Signal & Quant": {
+          "pass": 5,
+          "total": 16
+        },
+        "Graph, Retrieval & Irregular Systems": {
+          "pass": 4,
+          "total": 10
+        }
+      }
+    },
+    {
+      "model": "qwen4-max",
+      "done": 115,
+      "pass": 28,
+      "pass_pct": 24.3,
+      "l14_pass": 19,
+      "l14_total": 100,
+      "l5_pass": 9,
+      "l5_total": 15,
+      "spd_geomean": 7.8,
+      "hap_mean": 9.7,
+      "vs_h100_sxm5": 0.211,
+      "l5_vs_h100_sxm5": 0.372,
+      "n_spd_geomean": 28,
+      "n_vs_h100_sxm5": 28,
+      "by_level": {
+        "L1": {
+          "pass": 4,
+          "total": 10
+        },
+        "L2": {
+          "pass": 2,
+          "total": 10
+        },
+        "L3": {
+          "pass": 2,
+          "total": 25
+        },
+        "L4": {
+          "pass": 11,
+          "total": 55
+        },
+        "L5": {
+          "pass": 9,
+          "total": 15
+        }
+      },
+      "by_domain": {
+        "LLM & Distributed Systems": {
+          "pass": 13,
+          "total": 46
+        },
+        "Vision, 3D & Multimodal": {
+          "pass": 6,
+          "total": 27
+        },
+        "Bio, Genomics & Molecular Sci.": {
+          "pass": 3,
+          "total": 16
+        },
+        "Physics, PDE, Signal & Quant": {
+          "pass": 3,
+          "total": 16
+        },
+        "Graph, Retrieval & Irregular Systems": {
+          "pass": 3,
+          "total": 10
+        }
+      }
+    },
+    {
+      "model": "glm-5.4",
+      "done": 115,
+      "pass": 18,
+      "pass_pct": 15.7,
+      "l14_pass": 11,
+      "l14_total": 100,
+      "l5_pass": 7,
+      "l5_total": 15,
+      "spd_geomean": 5.3,
+      "hap_mean": 7.4,
+      "vs_h100_sxm5": 0.107,
+      "l5_vs_h100_sxm5": 0.312,
+      "n_spd_geomean": 18,
+      "n_vs_h100_sxm5": 18,
+      "by_level": {
+        "L1": {
+          "pass": 2,
+          "total": 10
+        },
+        "L2": {
+          "pass": 0,
+          "total": 10
+        },
+        "L3": {
+          "pass": 1,
+          "total": 25
+        },
+        "L4": {
+          "pass": 8,
+          "total": 55
+        },
+        "L5": {
+          "pass": 7,
+          "total": 15
+        }
+      },
+      "by_domain": {
+        "LLM & Distributed Systems": {
+          "pass": 9,
+          "total": 46
+        },
+        "Vision, 3D & Multimodal": {
+          "pass": 5,
+          "total": 27
+        },
+        "Bio, Genomics & Molecular Sci.": {
+          "pass": 1,
+          "total": 16
+        },
+        "Physics, PDE, Signal & Quant": {
+          "pass": 2,
+          "total": 16
+        },
+        "Graph, Retrieval & Irregular Systems": {
+          "pass": 1,
+          "total": 10
+        }
+      }
+    },
+    {
+      "model": "MiniMax-M4",
+      "done": 115,
+      "pass": 14,
+      "pass_pct": 12.2,
+      "l14_pass": 9,
+      "l14_total": 100,
+      "l5_pass": 5,
+      "l5_total": 15,
+      "spd_geomean": 2.9,
+      "hap_mean": 4.2,
+      "vs_h100_sxm5": 0.056,
+      "l5_vs_h100_sxm5": 0.275,
+      "n_spd_geomean": 14,
+      "n_vs_h100_sxm5": 14,
+      "by_level": {
+        "L1": {
+          "pass": 0,
+          "total": 10
+        },
+        "L2": {
+          "pass": 3,
+          "total": 10
+        },
+        "L3": {
+          "pass": 1,
+          "total": 25
+        },
+        "L4": {
+          "pass": 5,
+          "total": 55
+        },
+        "L5": {
+          "pass": 5,
+          "total": 15
+        }
+      },
+      "by_domain": {
+        "LLM & Distributed Systems": {
+          "pass": 7,
+          "total": 46
+        },
+        "Vision, 3D & Multimodal": {
+          "pass": 1,
+          "total": 27
+        },
+        "Bio, Genomics & Molecular Sci.": {
+          "pass": 2,
+          "total": 16
+        },
+        "Physics, PDE, Signal & Quant": {
+          "pass": 3,
+          "total": 16
+        },
+        "Graph, Retrieval & Irregular Systems": {
+          "pass": 1,
+          "total": 10
+        }
+      }
+    }
+  ]
+}

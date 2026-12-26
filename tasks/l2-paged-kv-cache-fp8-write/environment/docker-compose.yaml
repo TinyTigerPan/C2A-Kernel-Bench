@@ -1,0 +1,11 @@
+services:
+  main:
+    shm_size: "16g"
+    devices:
+      - /dev/davinci${C2A_NPU_ID:-5}:/dev/davinci${C2A_NPU_ID:-5}
+      - /dev/davinci_manager:/dev/davinci_manager
+      - /dev/devmm_svm:/dev/devmm_svm
+      - /dev/hisi_hdc:/dev/hisi_hdc
+    volumes:
+      - /usr/local/Ascend/driver:/usr/local/Ascend/driver:ro
+      - /usr/local/sbin/npu-smi:/usr/local/sbin/npu-smi:ro

@@ -1,0 +1,21 @@
+schema_version = "1.4"
+
+[metadata]
+budget_tier = "standard"
+name = "l4-bitnet-158-trit-lut-gemm"
+level = "L4"
+category = "ternary_trit_lut_gemm"
+domain = "LLM/Exotic"
+source_repo = "microsoft/BitNet"
+source_file = "gpu/bitnet_kernels/bitnet_kernels.cu"
+target_hardware = "Ascend910B3"
+reference_gpu = "NVIDIA H100 PCIe"
+
+[agent]
+timeout_sec = 5400.0
+
+[verifier]
+timeout_sec = 900.0
+
+[environment]
+build_timeout_sec = 600.0

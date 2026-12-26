@@ -1,0 +1,33 @@
+{
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "method": "upstream_official_lib (SageAttention quant_per_block + attn_qk_int8_per_block)",
+  "cases": {
+    "dit_b1_h8_s256_d64": {
+      "h100_cuda_us": 105.394,
+      "h100_eager_us": 273.37,
+      "h100_pcie_cuda_us_legacy": 70.991
+    },
+    "dit_b1_h8_s512_d128": {
+      "h100_cuda_us": 103.923,
+      "h100_eager_us": 254.916,
+      "h100_pcie_cuda_us_legacy": 71.336
+    },
+    "dit_b2_h8_s1024_d64": {
+      "h100_cuda_us": 110.052,
+      "h100_eager_us": 444.42,
+      "h100_pcie_cuda_us_legacy": 74.699
+    },
+    "dit_b1_h16_s1024_d128": {
+      "h100_cuda_us": 110.12,
+      "h100_eager_us": 551.771,
+      "h100_pcie_cuda_us_legacy": 74.09
+    },
+    "dit_b1_h8_s2048_d128": {
+      "h100_cuda_us": 128.92,
+      "h100_eager_us": 906.605,
+      "h100_pcie_cuda_us_legacy": 104.621
+    }
+  },
+  "task": "l3-sage-int8-qk-block-attn",
+  "calibration_version": "sxm5_v3_authentic_upstream"
+}

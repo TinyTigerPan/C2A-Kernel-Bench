@@ -1,0 +1,15 @@
+name: natten_2d_neighborhood_attn
+level: L3
+source_repo: SHI-Labs/NATTEN
+source_file: csrc/include/natten/cuda/fna/kernel_forward.h
+inputs:
+  q:           {dtype: bfloat16, shape: "[B, H, W, Heads, 64]", contiguous: true}
+  k:           {dtype: bfloat16, shape: "[B, H, W, Heads, 64]", contiguous: true}
+  v:           {dtype: bfloat16, shape: "[B, H, W, Heads, 64]", contiguous: true}
+  rpb:         {dtype: float32, shape: "[Heads, 2*K-1, 2*K-1]", contiguous: true}
+  kernel_size: {type: int, values: [5, 7]}
+  scale:       {type: float, optional: true, default: "1 / sqrt(D)"}
+outputs:
+  out:         {dtype: bfloat16, shape: "[B, H, W, Heads, 64]"}
+accuracy: {atol: 2.5e-2, rtol: 2.5e-2}
+hardware_peak_910b3: {hbm_tbps: 1.6, bf16_cube_tflops: 313.0}

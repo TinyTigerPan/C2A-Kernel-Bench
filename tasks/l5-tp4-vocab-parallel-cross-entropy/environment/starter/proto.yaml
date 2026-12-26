@@ -1,0 +1,15 @@
+name: tp4_vocab_parallel_cross_entropy
+level: L5
+world_size: 4
+interconnect: Ascend910B3_FullMesh_HCCS
+source_repo: NVIDIA/Megatron-LM
+source_file: megatron/core/tensor_parallel/vocab_parallel_cross_entropy.cu
+inputs:
+  vocab_logits: {dtype: bfloat16, shape: "[M, V_local]", contiguous: true, note: "rank r owns global vocab slice [r*V_local, (r+1)*V_local)"}
+  targets:      {dtype: int64, shape: "[M]", contiguous: true, note: "global token IDs in [0, world*V_local) or ignore_index"}
+  ignore_index: {type: int, default: -100}
+  group:        {type: ProcessGroup, world_size: 4, backend: hccl}
+outputs:
+  loss:         {dtype: float32, shape: "[M]", note: "per-token FP32 cross-entropy loss; 0.0 where targets[m] == ignore_index"}
+accuracy: {atol: 2.0e-4, rtol: 2.0e-4}
+hardware_peak_4x910b3: {hbm_tbps: 1.6, hccs_link_gbps: 196.0}

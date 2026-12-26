@@ -1,0 +1,80 @@
+{
+  "gpu": "NVIDIA H100 80GB HBM3 (SXM5)",
+  "cases": [
+    {
+      "name": "decode_1x152064_bf16",
+      "shape": [
+        1,
+        152064
+      ],
+      "dtype": "bfloat16",
+      "multiplier": 1.25,
+      "soft_cap_temp": 30.0,
+      "max_abs_diff": 3.814697265625e-06,
+      "h100_cuda_us": 4.17,
+      "h100_gbps": 218.78,
+      "h100_pcie_cuda_us_legacy": 4.963
+    },
+    {
+      "name": "decode_16x152064_bf16",
+      "shape": [
+        16,
+        152064
+      ],
+      "dtype": "bfloat16",
+      "multiplier": 1.25,
+      "soft_cap_temp": 30.0,
+      "max_abs_diff": 3.814697265625e-06,
+      "h100_cuda_us": 15.157,
+      "h100_gbps": 963.14,
+      "h100_pcie_cuda_us_legacy": 17.164
+    },
+    {
+      "name": "prefill_256x152064_bf16",
+      "shape": [
+        256,
+        152064
+      ],
+      "dtype": "bfloat16",
+      "multiplier": 0.8,
+      "soft_cap_temp": 50.0,
+      "max_abs_diff": 7.62939453125e-06,
+      "h100_cuda_us": 223.945,
+      "h100_gbps": 1042.98,
+      "h100_pcie_cuda_us_legacy": 265.061
+    },
+    {
+      "name": "prefill_512x128256_fp16",
+      "shape": [
+        512,
+        128256
+      ],
+      "dtype": "float16",
+      "multiplier": 1.5,
+      "soft_cap_temp": 20.0,
+      "max_abs_diff": 2.86102294921875e-06,
+      "h100_cuda_us": 373.232,
+      "h100_gbps": 1055.65,
+      "h100_pcie_cuda_us_legacy": 419.026
+    },
+    {
+      "name": "unaligned_33x32003_bf16",
+      "shape": [
+        33,
+        32003
+      ],
+      "dtype": "bfloat16",
+      "multiplier": 1.1,
+      "soft_cap_temp": 30.0,
+      "max_abs_diff": 3.814697265625e-06,
+      "h100_cuda_us": 8.488,
+      "h100_gbps": 746.56,
+      "h100_pcie_cuda_us_legacy": 9.144
+    }
+  ],
+  "calibration_mode": "sm90_official_bench_h100",
+  "timing_method": "cuda_event_official",
+  "geomean_sxm5_us": 33.911,
+  "geomean_pcie_us_legacy": 38.674,
+  "ratio_pcie_over_sxm5": 1.14
+}

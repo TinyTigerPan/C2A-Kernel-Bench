@@ -1,0 +1,20 @@
+schema_version = "1.4"
+
+[metadata]
+budget_tier = "standard"
+name = "l3-chem-pme-bspline-spread"
+level = "L3"
+category = "compchem_md_pme_bspline_spread"
+source_repo = "openmm/openmm"
+source_file = "platforms/common/src/kernels/pme.cc"
+target_hardware = "Ascend910B3"
+reference_gpu = "NVIDIA H100 PCIe"
+
+[agent]
+timeout_sec = 2700.0
+
+[verifier]
+timeout_sec = 600.0
+
+[environment]
+build_timeout_sec = 600.0

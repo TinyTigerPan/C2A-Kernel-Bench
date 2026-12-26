@@ -1,0 +1,21 @@
+schema_version = "1.4"
+
+[metadata]
+budget_tier = "standard"
+name = "l5-pp4-halo-3d-stencil-cfd"
+level = "L5"
+category = "multi_npu_pp4_halo_3d_stencil_cfd"
+source_repo = "NVIDIA/multi-gpu-programming-models"
+source_file = "single_threaded_copy_overlap/jacobi.cu"
+target_hardware = "4x Ascend910B3 (HCCS)"
+reference_gpu = "2x NVIDIA H100 PCIe"
+num_npus = 4
+
+[agent]
+timeout_sec = 7200.0
+
+[verifier]
+timeout_sec = 900.0
+
+[environment]
+build_timeout_sec = 600.0

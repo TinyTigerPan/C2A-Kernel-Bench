@@ -1,0 +1,15 @@
+name: qwen4_exp_hc_up_gate_mix
+level: L3
+source_repo: vllm-project/vllm
+source_file: csrc/qwen4_exp/hc_up_gate_mix.cu
+inputs:
+  lowrank: {dtype: bfloat16, shape: "[M, R]", stride: "stride(1)==1, stride(0)%8==0"}
+  xn:      {dtype: bfloat16, shape: "[M, 4*H]", stride: "stride(1)==1, stride(0)%8==0"}
+  w_up:    {dtype: bfloat16, shape: "[4*H, R]", contiguous: true}
+outputs:
+  out:     {dtype: bfloat16, shape: "[M, H]", stride: "stride(1)==1, stride(0)%8==0"}
+valid_configs:
+  - {HC: 4, H: 2560, R: 320}
+  - {HC: 4, H: 2048, R: 256}
+accuracy: {atol: 2e-2, rtol: 2e-2}
+hardware_peak_910b3: {hbm_tbps: 1.6, cube_bf16_tflops: 313.0}

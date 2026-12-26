@@ -1,0 +1,20 @@
+schema_version = "1.4"
+
+[metadata]
+budget_tier = "standard"
+name = "l1-llm-fused-l2norm-qk-scale"
+level = "L1"
+category = "llm_qk_rmsnorm_scale"
+source_repo = "flashinfer-ai/flashinfer"
+source_file = "include/flashinfer/norm.cuh"
+target_hardware = "Ascend910B3"
+reference_gpu = "NVIDIA H100 PCIe"
+
+[agent]
+timeout_sec = 1200.0
+
+[verifier]
+timeout_sec = 600.0
+
+[environment]
+build_timeout_sec = 600.0

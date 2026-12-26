@@ -1,0 +1,12 @@
+name: pme_bspline_spread
+level: L3
+source_repo: openmm/openmm
+source_file: platforms/common/src/kernels/pme.cc
+inputs:
+  coords:    {dtype: float32, shape: "[M, 3]", contiguous: true}
+  charges:   {dtype: float32, shape: "[M]", contiguous: true}
+  grid_size: {type: int, default: 32}
+outputs:
+  grid:      {dtype: float32, shape: "[grid_size, grid_size, grid_size]"}
+accuracy: {atol: 2.0e-3, rtol: 2.0e-3}
+hardware_peak_910b3: {hbm_tbps: 1.6, vec_fp32_tflops: 9.2}

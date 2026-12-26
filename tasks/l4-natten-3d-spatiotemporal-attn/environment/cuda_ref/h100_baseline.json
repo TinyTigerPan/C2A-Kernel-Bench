@@ -1,0 +1,33 @@
+{
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "method": "upstream_official_lib (NATTEN 0.17.5 na3d SM90 CUTLASS FNA)",
+  "cases": {
+    "vid_t4_12x12_h4_k333_d64": {
+      "h100_cuda_us": 27.237,
+      "h100_eager_us": 3648.969,
+      "h100_pcie_cuda_us_legacy": 19.965
+    },
+    "vid_t6_16x16_h4_k333_d64": {
+      "h100_cuda_us": 46.071,
+      "h100_eager_us": 3635.338,
+      "h100_pcie_cuda_us_legacy": 35.999
+    },
+    "vid_t4_12x12_h8_k355_d32": {
+      "h100_cuda_us": 25.261,
+      "h100_eager_us": 9354.176,
+      "h100_pcie_cuda_us_legacy": 52.676
+    },
+    "vid_t8_16x16_h8_k333_d64": {
+      "h100_cuda_us": 51.32,
+      "h100_eager_us": 3614.437,
+      "h100_pcie_cuda_us_legacy": 79.164
+    },
+    "vid_b2_t6_12x12_h4_k355_d64": {
+      "h100_cuda_us": 51.783,
+      "h100_eager_us": 9352.455,
+      "h100_pcie_cuda_us_legacy": 91.202
+    }
+  },
+  "task": "l4-natten-3d-spatiotemporal-attn",
+  "calibration_version": "sxm5_v3_authentic_upstream"
+}

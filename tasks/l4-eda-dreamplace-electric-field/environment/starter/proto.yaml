@@ -1,0 +1,24 @@
+name: dreamplace_electric_field
+level: L4
+source_repo: limbo018/DREAMPlace
+source_file: dreamplace/ops/weighted_average_wirelength/src/weighted_average_wirelength_cuda_merged_kernel.cu
+inputs:
+  pin_x:      {dtype: float32, shape: "[P]", contiguous: true}
+  pin_y:      {dtype: float32, shape: "[P]", contiguous: true}
+  net_ptr:    {dtype: int32,   shape: "[N_nets+1]", contiguous: true}
+  net_weight: {dtype: float32, shape: "[N_nets]", contiguous: true}
+  gamma:      {type: float}
+  cell_x:     {dtype: float32, shape: "[N_cells]", contiguous: true}
+  cell_y:     {dtype: float32, shape: "[N_cells]", contiguous: true}
+  cell_w:     {dtype: float32, shape: "[N_cells]", contiguous: true}
+  cell_h:     {dtype: float32, shape: "[N_cells]", contiguous: true}
+  bin_w:      {type: float}
+  bin_h:      {type: float}
+  num_bins_x: {type: int}
+  num_bins_y: {type: int}
+outputs:
+  grad_x:      {dtype: float32, shape: "[P]"}
+  grad_y:      {dtype: float32, shape: "[P]"}
+  density_map: {dtype: float32, shape: "[num_bins_y, num_bins_x]"}
+accuracy: {atol: 1.0e-4, rtol: 1.0e-4}
+hardware_peak_910b3: {hbm_tbps: 1.6, vec_fp32_tflops: 9.2}

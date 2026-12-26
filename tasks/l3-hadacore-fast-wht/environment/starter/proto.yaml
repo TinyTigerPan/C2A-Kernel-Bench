@@ -1,0 +1,11 @@
+name: fast_walsh_hadamard_transform
+level: L3
+source_repo: vllm-project/vllm
+source_file: csrc/quantization/hadamard/hadacore/hadamard_transform_cuda.cu
+inputs:
+  x:     {dtype: bfloat16, shape: "[M, N]", contiguous: true, constraint: "N in {256, 512, 1024, 2048, 4096}"}
+  scale: {type: float, optional: true, default: "1.0 / sqrt(N)"}
+outputs:
+  out:   {dtype: bfloat16, shape: "[M, N]", contiguous: true}
+accuracy: {atol: 3.0e-2, rtol: 3.0e-2}
+hardware_peak_910b3: {hbm_tbps: 1.6}

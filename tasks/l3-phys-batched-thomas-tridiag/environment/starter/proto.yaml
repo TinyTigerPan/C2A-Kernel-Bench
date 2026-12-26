@@ -1,0 +1,13 @@
+name: batched_thomas_tridiag
+level: L3
+source_repo: NVIDIA/CUDALibrarySamples
+source_file: cuSPARSE/gpsvInterleavedBatch/gpsvInterleavedBatch_example.c
+inputs:
+  dl:  {dtype: float32, shape: "[B, N]", contiguous: true}
+  d:   {dtype: float32, shape: "[B, N]", contiguous: true}
+  du:  {dtype: float32, shape: "[B, N]", contiguous: true}
+  rhs: {dtype: float32, shape: "[B, N]", contiguous: true}
+outputs:
+  x:   {dtype: float32, shape: "[B, N]"}
+accuracy: {atol: 1.0e-4, rtol: 1.0e-4}
+hardware_peak_910b3: {hbm_tbps: 1.6, vec_fp32_tflops: 9.2}

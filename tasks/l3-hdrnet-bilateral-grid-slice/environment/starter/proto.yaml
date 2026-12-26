@@ -1,0 +1,10 @@
+name: hdrnet_bilateral_grid_slice
+level: L3
+source_repo: mgharbi/hdrnet
+source_file: hdrnet/ops/bilateral_slice.cu.cc
+inputs:
+  grid:  {dtype: float32, shape: "[B, 12, D_g, H_g, W_g]", contiguous: true}
+  guide: {dtype: float32, shape: "[B, H, W]", contiguous: true}
+  img:   {dtype: float32, shape: "[B, 3, H, W]", contiguous: true}
+outputs:
+  out:   {dtype: float32, shape: "[B, 3, H, W]", contiguous: true}

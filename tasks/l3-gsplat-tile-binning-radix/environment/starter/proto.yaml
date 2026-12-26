@@ -1,0 +1,17 @@
+name: gsplat_tile_binning
+level: L3
+source_repo: nerfstudio-project/gsplat
+source_file: gsplat/cuda/csrc/IntersectTile.cu
+inputs:
+  means2d:     {dtype: float32, shape: "[N, 2]", contiguous: true}
+  radii:       {dtype: int32, shape: "[N]", contiguous: true}
+  depths:      {dtype: float32, shape: "[N]", contiguous: true}
+  tile_width:  {type: int}
+  tile_height: {type: int}
+  tile_size:   {type: int, default: 16}
+outputs:
+  tiles_per_gauss: {dtype: int32, shape: "[N]"}
+  isect_offsets:   {dtype: int32, shape: "[tile_height * tile_width + 1]"}
+  isect_gauss_ids: {dtype: int32, shape: "[M_total]"}
+accuracy: {exact_match: true}
+hardware_peak_910b3: {hbm_tbps: 1.6}

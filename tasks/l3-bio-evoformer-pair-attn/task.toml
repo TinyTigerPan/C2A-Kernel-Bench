@@ -1,0 +1,20 @@
+schema_version = "1.4"
+
+[metadata]
+budget_tier = "standard"
+name = "l3-bio-evoformer-pair-attn"
+level = "L3"
+category = "compbio_evoformer_pair_attention"
+source_repo = "aqlaboratory/openfold"
+source_file = "openfold/utils/kernel/csrc/softmax_cuda_kernel.cu"
+target_hardware = "Ascend910B3"
+reference_gpu = "NVIDIA H100 PCIe"
+
+[agent]
+timeout_sec = 2700.0
+
+[verifier]
+timeout_sec = 600.0
+
+[environment]
+build_timeout_sec = 600.0

@@ -1,0 +1,18 @@
+name: natten_3d_spatiotemporal_attn
+level: L4
+domain: Multimodal/Video
+source_repo: SHI-Labs/NATTEN
+source_file: csrc/include/natten/cuda/fna/kernel_forward.h
+inputs:
+  q:        {dtype: bfloat16, shape: "[B, T, H_img, W_img, Heads, D]", contiguous: true}
+  k:        {dtype: bfloat16, shape: "[B, T, H_img, W_img, Heads, D]", contiguous: true}
+  v:        {dtype: bfloat16, shape: "[B, T, H_img, W_img, Heads, D]", contiguous: true}
+  rpb:      {dtype: float32,  shape: "[Heads, 2*kt-1, 2*kh-1, 2*kw-1]", contiguous: true}
+  kt:       {type: int, values: [3]}
+  kh:       {type: int, values: [3, 5]}
+  kw:       {type: int, values: [3, 5]}
+  sm_scale: {type: float, optional: true, default: "1 / sqrt(D)"}
+outputs:
+  out:      {dtype: bfloat16, shape: "[B, T, H_img, W_img, Heads, D]"}
+accuracy: {atol: 2.5e-2, rtol: 2.5e-2}
+hardware_peak_910b3: {hbm_tbps: 1.6, bf16_cube_tflops: 313.0}

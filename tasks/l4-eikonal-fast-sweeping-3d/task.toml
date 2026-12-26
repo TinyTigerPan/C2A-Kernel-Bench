@@ -1,0 +1,20 @@
+schema_version = "1.4"
+
+[metadata]
+budget_tier = "standard"
+name = "l4-eikonal-fast-sweeping-3d"
+level = "L4"
+category = "pde_eikonal_godunov_3d"
+source_repo = "c2a_bench/reference"
+source_file = "cuda_ref/eikonal_redblack_3d.cu"
+target_hardware = "Ascend910B3"
+reference_gpu = "NVIDIA H100 PCIe"
+
+[agent]
+timeout_sec = 5400.0
+
+[verifier]
+timeout_sec = 900.0
+
+[environment]
+build_timeout_sec = 600.0

@@ -1,0 +1,20 @@
+schema_version = "1.4"
+
+[metadata]
+budget_tier = "standard"
+name = "l4-inkling2-conv-mix"
+level = "L4"
+category = "superfused_paged_conv_multi_query_attnres_rmsnorm"
+source_repo = "vllm-project/vllm"
+source_file = "csrc/inkling2/conv_mix.cu"
+target_hardware = "Ascend910B3"
+reference_gpu = "NVIDIA H100 PCIe"
+
+[agent]
+timeout_sec = 5400.0
+
+[verifier]
+timeout_sec = 900.0
+
+[environment]
+build_timeout_sec = 600.0

@@ -1,0 +1,33 @@
+{
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "method": "upstream_original_cu (paged_kv_cache_int8_write.cu + CUDAGraph)",
+  "cases": {
+    "decode_t32_h8_d128": {
+      "h100_cuda_us": 3.471,
+      "h100_eager_us": 270.306,
+      "h100_pcie_cuda_us_legacy": 4.52
+    },
+    "chunked_t256_h8_d128": {
+      "h100_cuda_us": 3.827,
+      "h100_eager_us": 267.929,
+      "h100_pcie_cuda_us_legacy": 4.654
+    },
+    "prefill_t1024_h8_d128": {
+      "h100_cuda_us": 6.333,
+      "h100_eager_us": 268.492,
+      "h100_pcie_cuda_us_legacy": 7.711
+    },
+    "prefill_t4096_h8_d128": {
+      "h100_cuda_us": 16.467,
+      "h100_eager_us": 388.927,
+      "h100_pcie_cuda_us_legacy": 21.117
+    },
+    "prefill_t8192_h8_d256": {
+      "h100_cuda_us": 47.182,
+      "h100_eager_us": 1143.118,
+      "h100_pcie_cuda_us_legacy": 67.078
+    }
+  },
+  "task": "l2-paged-kv-cache-fp8-write",
+  "calibration_version": "sxm5_v3_authentic_upstream"
+}

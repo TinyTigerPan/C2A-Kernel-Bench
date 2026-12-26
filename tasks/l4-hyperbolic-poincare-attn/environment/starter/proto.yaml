@@ -1,0 +1,15 @@
+name: hyperbolic_poincare_attn_forward
+level: L4
+domain: LLM/Graph
+source_repo: mil-tokyo/hyperbolic_nn_plusplus
+source_file: geoopt_plusplus/manifolds/stereographic/math.py
+inputs:
+  q: {dtype: float32, shape: "[B, H, N, D]", contiguous: true, constraint: "||q|| < 1/sqrt(c), D in {32, 64}"}
+  k: {dtype: float32, shape: "[B, H, N, D]", contiguous: true, constraint: "||k|| < 1/sqrt(c)"}
+  v: {dtype: float32, shape: "[B, H, N, D]", contiguous: true, constraint: "||v|| < 1/sqrt(c)"}
+  beta: {type: float, default: 1.0}
+  c: {type: float, default: 1.0}
+outputs:
+  out: {dtype: float32, shape: "[B, H, N, D]", contiguous: true}
+accuracy: {atol: 1.0e-4, rtol: 1.0e-3, max_rel_l2: 5.0e-4}
+hardware_peak_910b3: {hbm_tbps: 1.6, vec_fp32_tflops: 9.2}

@@ -1,0 +1,46 @@
+{
+  "gpu": "4x NVIDIA H100 80GB HBM3 (SXM5 NVLink)",
+  "method": "4-GPU SXM5 NVLink NCCL AllGather + Gate/Up F.linear + SwiGLU",
+  "calibration_mode": "4gpu_sm90_cuda_nccl",
+  "ascend_world_size": 4,
+  "h100_world_size": 4,
+  "cross_hw_parity": "matched_4gpu_sxm5_nvlink_vs_4npu_910b3_hccs",
+  "recalibration_note": "Recalibrated on 4x NVIDIA H100 80GB HBM3 (SXM5 NVLink, world_size=4, NCCL). Legacy 2x H100 PCIe timings preserved under h100_2gpu_pcie_nccl_us_legacy.",
+  "warmup": 10,
+  "iters": 50,
+  "geomean_4gpu_sxm_us": 136.952,
+  "geomean_2gpu_pcie_us_legacy": 236.703,
+  "ratio_2gpu_pcie_over_4gpu_sxm": 1.728,
+  "cases": {
+    "decode_4_k5120_n3584": {
+      "h100_2gpu_nccl_us": 100.837,
+      "h100_4gpu_sxm_nccl_us": 100.837,
+      "h100_4gpu_sxm_eager_us": 115.399,
+      "h100_2gpu_pcie_nccl_us_legacy": 99.129
+    },
+    "decode_32_k5120_n3584": {
+      "h100_2gpu_nccl_us": 88.863,
+      "h100_4gpu_sxm_nccl_us": 88.863,
+      "h100_4gpu_sxm_eager_us": 106.672,
+      "h100_2gpu_pcie_nccl_us_legacy": 123.22
+    },
+    "prefill_128_k5120_n3584": {
+      "h100_2gpu_nccl_us": 124.467,
+      "h100_4gpu_sxm_nccl_us": 124.467,
+      "h100_4gpu_sxm_eager_us": 151.021,
+      "h100_2gpu_pcie_nccl_us_legacy": 237.348
+    },
+    "prefill_512_k5120_n3584": {
+      "h100_2gpu_nccl_us": 316.303,
+      "h100_4gpu_sxm_nccl_us": 316.303,
+      "h100_4gpu_sxm_eager_us": 415.218,
+      "h100_2gpu_pcie_nccl_us_legacy": 799.628
+    },
+    "prefill_256_k4096_n2816": {
+      "h100_2gpu_nccl_us": 136.568,
+      "h100_4gpu_sxm_nccl_us": 136.568,
+      "h100_4gpu_sxm_eager_us": 175.714,
+      "h100_2gpu_pcie_nccl_us_legacy": 320.528
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "task_id": "l3-gsplat-tile-binning-radix",
+  "level": "L3",
+  "tier": "standard",
+  "budget_sec": 2700,
+  "soft_margin_sec": 120
+}

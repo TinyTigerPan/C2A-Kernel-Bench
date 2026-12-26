@@ -1,0 +1,21 @@
+schema_version = "1.4"
+
+[metadata]
+budget_tier = "standard"
+name = "l4-ccl-3d-voxel-union-find"
+level = "L4"
+category = "medical_3d_ccl_union_find"
+domain = "STEM/Medical Imaging"
+source_repo = "prittt/YACCLAB"
+source_file = "cuda/src/labeling_allegretti_2019_BKE.cu"
+target_hardware = "Ascend910B3"
+reference_gpu = "NVIDIA H100 PCIe"
+
+[agent]
+timeout_sec = 5400.0
+
+[verifier]
+timeout_sec = 900.0
+
+[environment]
+build_timeout_sec = 600.0

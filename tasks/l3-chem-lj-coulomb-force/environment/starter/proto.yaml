@@ -1,0 +1,20 @@
+name: lj_coulomb_force
+level: L3
+source_repo: openmm/openmm
+source_file: platforms/cuda/src/kernels/nonbonded.cu
+inputs:
+  pos:           {dtype: float32, shape: "[N, 3]", contiguous: true}
+  charges:       {dtype: float32, shape: "[N]", contiguous: true}
+  sigma:         {dtype: float32, shape: "[N]", contiguous: true}
+  epsilon:       {dtype: float32, shape: "[N]", contiguous: true}
+  nbr_idx:       {dtype: int32,   shape: "[N, MaxNbr]", contiguous: true}
+  box:           {dtype: float32, shape: "[3]", contiguous: true}
+  rcut:          {type: float, default: 1.0}
+  k_rf:          {type: float, default: 0.483}
+  c_rf:          {type: float, default: 1.483}
+  coulomb_const: {type: float, default: 138.935456}
+outputs:
+  forces: {dtype: float32, shape: "[N, 3]"}
+  energy: {dtype: float32, shape: "[N]"}
+accuracy: {forces_atol: 2.0e-2, energy_atol: 5.0e-3, rtol: 2.0e-3}
+hardware_peak_910b3: {hbm_tbps: 1.6, vec_fp32_tflops: 9.2}

@@ -1,0 +1,14 @@
+name: equivariant_cg_tp
+level: L4
+source_repo: PASSIONLab/OpenEquivariance
+source_file: openequivariance/templates/loop_unroll_conv_det.cuh
+inputs:
+  x:       {dtype: float32, shape: "[N_nodes, C, 9]", contiguous: true}
+  sh:      {dtype: float32, shape: "[E, 9]", contiguous: true}
+  w:       {dtype: float32, shape: "[E, C, 11]", contiguous: true}
+  src_idx: {dtype: int32,   shape: "[E]", contiguous: true}
+  row_ptr: {dtype: int32,   shape: "[N_nodes + 1]", contiguous: true}
+outputs:
+  out:     {dtype: float32, shape: "[N_nodes, C, 9]"}
+accuracy: {atol: 1.0e-4, rtol: 1.0e-4}
+hardware_peak_910b3: {hbm_tbps: 1.6, vec_fp32_tflops: 9.2}

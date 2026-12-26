@@ -1,0 +1,13 @@
+name: nv12_to_rgb_norm
+level: L1
+source_repo: NVIDIA/DALI
+source_file: dali/kernels/imgproc/color_space/cvtcolor_normalize.cu
+inputs:
+  y_plane:  {dtype: uint8, shape: "[B, H, W]", contiguous: true}
+  uv_plane: {dtype: uint8, shape: "[B, H//2, W]", contiguous: true}
+  mean:     {dtype: float32, shape: "[3]", contiguous: true}
+  inv_std:  {dtype: float32, shape: "[3]", contiguous: true}
+outputs:
+  out:      {dtype: float16, shape: "[B, 3, H, W]"}
+accuracy: {atol: 1.0e-2, rtol: 1.0e-2}
+hardware_peak_910b3: {hbm_tbps: 1.6}

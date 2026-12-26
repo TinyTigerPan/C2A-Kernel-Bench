@@ -1,0 +1,13 @@
+name: soft_dtw_antidiag_forward
+level: L4
+domain: TimeSeries/Audio
+source_repo: Maghoumi/pytorch-softdtw-cuda
+source_file: soft_dtw_cuda.py
+inputs:
+  x: {dtype: float32, shape: "[B, N, D]", contiguous: true}
+  y: {dtype: float32, shape: "[B, M, D]", contiguous: true}
+  gamma: {type: float, default: 1.0}
+outputs:
+  sdtw: {dtype: float32, shape: "[B]", contiguous: true}
+accuracy: {atol: 1.0e-3, rtol: 1.0e-3, max_rel_l2: 5.0e-4}
+hardware_peak_910b3: {hbm_tbps: 1.6, vec_fp32_tflops: 9.2}

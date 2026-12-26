@@ -1,0 +1,33 @@
+{
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "method": "upstream_original_cu (Deformable-DETR ms_deform_im2col_cuda.cuh)",
+  "cases": {
+    "detr_b2_q900_c32": {
+      "h100_cuda_us": 37.808,
+      "h100_eager_us": 346.543,
+      "h100_pcie_cuda_us_legacy": 43.393
+    },
+    "detr_enc_b1_q13294_c32": {
+      "h100_cuda_us": 242.579,
+      "h100_eager_us": 1766.548,
+      "h100_pcie_cuda_us_legacy": 281.251
+    },
+    "dino_b2_q10240_c64": {
+      "h100_cuda_us": 720.022,
+      "h100_eager_us": 3034.082,
+      "h100_pcie_cuda_us_legacy": 839.249
+    },
+    "bev_b4_q4096_c32": {
+      "h100_cuda_us": 294.494,
+      "h100_eager_us": 1304.155,
+      "h100_pcie_cuda_us_legacy": 340.053
+    },
+    "hd_enc_b1_q21504_c32": {
+      "h100_cuda_us": 387.53,
+      "h100_eager_us": 2856.437,
+      "h100_pcie_cuda_us_legacy": 444.867
+    }
+  },
+  "task": "l4-deformable-attn-msda",
+  "calibration_version": "sxm5_v3_authentic_upstream"
+}

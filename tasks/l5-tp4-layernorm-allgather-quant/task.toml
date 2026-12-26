@@ -1,0 +1,21 @@
+schema_version = "1.4"
+
+[metadata]
+budget_tier = "standard"
+name = "l5-tp4-layernorm-allgather-quant"
+level = "L5"
+category = "multi_npu_tp4_layernorm_allgather_quant"
+source_repo = "vllm-project/vllm"
+source_file = "csrc/layernorm_quant_kernels.cu"
+target_hardware = "4x Ascend910B3 (HCCS)"
+reference_gpu = "2x NVIDIA H100 PCIe"
+num_npus = 4
+
+[agent]
+timeout_sec = 7200.0
+
+[verifier]
+timeout_sec = 900.0
+
+[environment]
+build_timeout_sec = 600.0

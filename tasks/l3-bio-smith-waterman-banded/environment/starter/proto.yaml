@@ -1,0 +1,17 @@
+name: smith_waterman_banded
+level: L3
+source_repo: nahmedraja/GASAL2
+source_file: src/kernels/local_kernel_template.h
+inputs:
+  query:        {dtype: uint8, shape: "[B, L]", contiguous: true}
+  target:       {dtype: uint8, shape: "[B, L]", contiguous: true}
+  match_score:  {type: int, default: 2}
+  mismatch_pen: {type: int, default: -3}
+  gap_open:     {type: int, default: -5}
+  gap_ext:      {type: int, default: -1}
+  band_w:       {type: int, default: 32}
+outputs:
+  max_score:    {dtype: int32, shape: "[B]"}
+  end_pos:      {dtype: int32, shape: "[B, 2]"}
+accuracy: {max_score: exact, end_pos: exact}
+hardware_peak_910b3: {hbm_tbps: 1.6, vec_fp32_tflops: 9.2}

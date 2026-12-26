@@ -1,0 +1,20 @@
+schema_version = "1.4"
+
+[metadata]
+budget_tier = "standard"
+name = "l4-chem-equivariant-cg-tp"
+level = "L4"
+category = "compchem_o3_equivariant_cg_tensor_product"
+source_repo = "PASSIONLab/OpenEquivariance"
+source_file = "openequivariance/templates/loop_unroll_conv_det.cuh"
+target_hardware = "Ascend910B3"
+reference_gpu = "NVIDIA H100 PCIe"
+
+[agent]
+timeout_sec = 5400.0
+
+[verifier]
+timeout_sec = 900.0
+
+[environment]
+build_timeout_sec = 600.0

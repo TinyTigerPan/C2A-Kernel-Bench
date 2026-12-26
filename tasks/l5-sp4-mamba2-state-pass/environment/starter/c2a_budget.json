@@ -1,0 +1,7 @@
+{
+  "task_id": "l5-sp4-mamba2-state-pass",
+  "level": "L5",
+  "tier": "standard",
+  "budget_sec": 7200,
+  "soft_margin_sec": 180
+}

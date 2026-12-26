@@ -1,0 +1,20 @@
+schema_version = "1.4"
+
+[metadata]
+budget_tier = "standard"
+name = "l3-hdrnet-bilateral-grid-slice"
+level = "L3"
+category = "vision_bilateral_grid_slice"
+source_repo = "mgharbi/hdrnet"
+source_file = "hdrnet/ops/bilateral_slice.cu.cc"
+target_hardware = "Ascend910B3"
+reference_gpu = "NVIDIA H100 PCIe"
+
+[agent]
+timeout_sec = 2700.0
+
+[verifier]
+timeout_sec = 600.0
+
+[environment]
+build_timeout_sec = 600.0

@@ -1,0 +1,18 @@
+name: tp4_gemm_reducescatter_rms
+level: L5
+world_size: 4
+interconnect: Ascend910B3_FullMesh_HCCS
+source_repo: vllm-project/vllm
+source_file: csrc/custom_all_gather_reduce_scatter.cuh
+inputs:
+  x_local:   {dtype: bfloat16, shape: "[M, K_local]", contiguous: true, note: "rank-local activation shard (M multiple of 4)"}
+  w_local:   {dtype: bfloat16, shape: "[N, K_local]", contiguous: true, note: "rank-local weight shard"}
+  res_shard: {dtype: bfloat16, shape: "[M//4, N]", contiguous: true, note: "rank-local sequence-parallel residual shard"}
+  gamma:     {dtype: bfloat16, shape: "[N]", contiguous: true, note: "replicated RMSNorm weight"}
+  eps:       {type: float, default: 1.0e-6}
+  group:     {type: ProcessGroup, world_size: 4, backend: hccl}
+outputs:
+  norm_shard:        {dtype: bfloat16, shape: "[M//4, N]", note: "RMSNorm(ReduceScatter_sum(x_local @ w_local^T) + res_shard, gamma, eps)"}
+  updated_res_shard: {dtype: bfloat16, shape: "[M//4, N]", note: "ReduceScatter_sum(x_local @ w_local^T) + res_shard"}
+accuracy: {atol: 5.0e-2, rtol: 5.0e-2}
+hardware_peak_4x910b3: {cube_bf16_tflops: 313.0, hbm_tbps: 1.6, hccs_link_gbps: 196.0}

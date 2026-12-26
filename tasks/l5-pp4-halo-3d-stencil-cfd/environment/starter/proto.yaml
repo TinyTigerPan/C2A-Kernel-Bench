@@ -1,0 +1,14 @@
+name: pp4_halo_3d_stencil_cfd
+level: L5
+world_size: 4
+interconnect: Ascend910B3_FullMesh_HCCS
+source_repo: NVIDIA/multi-gpu-programming-models
+source_file: single_threaded_copy_overlap/jacobi.cu
+inputs:
+  u_local: {dtype: float32, shape: "[NZ_loc, NY, NX]", contiguous: true, note: "rank-local Z-slab of 3D scalar field"}
+  weights: {dtype: float32, shape: "[3, 3, 3]", contiguous: true, note: "27-point stencil weights w[dz+1, dy+1, dx+1]"}
+  group:   {type: ProcessGroup, world_size: 4, backend: hccl}
+outputs:
+  u_next:  {dtype: float32, shape: "[NZ_loc, NY, NX]", note: "periodic 3D 27-point stencil after 4-NPU Z-halo exchange"}
+accuracy: {atol: 1.0e-4, rtol: 1.0e-4}
+hardware_peak_4x910b3: {hbm_tbps: 1.6, hccs_link_gbps: 196.0}

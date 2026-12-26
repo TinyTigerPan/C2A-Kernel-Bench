@@ -1,0 +1,14 @@
+name: hilbert_curve_spatial_hash
+level: L4
+domain: STEM/3D Geometry
+source_repo: galtay/hilbertcurve
+source_file: hilbertcurve/hilbertcurve.py
+inputs:
+  points:   {dtype: float32, shape: "[N, 3]", contiguous: true}
+  aabb_min: {dtype: float32, shape: "[3]", contiguous: true}
+  aabb_max: {dtype: float32, shape: "[3]", contiguous: true}
+  bits:     {type: int, default: 20}
+outputs:
+  hilbert_keys: {dtype: int64, shape: "[N]", contiguous: true}
+accuracy: {exact: true}
+hardware_peak_910b3: {hbm_tbps: 1.6, vec_ops_tops: 9.2}

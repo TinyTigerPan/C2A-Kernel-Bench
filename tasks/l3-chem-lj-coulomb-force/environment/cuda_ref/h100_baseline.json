@@ -1,0 +1,33 @@
+{
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "method": "upstream_original_cu (lj_coulomb_force.cu zero-sync SM90)",
+  "cases": {
+    "md_water_4k_nbr64": {
+      "h100_cuda_us": 19.61,
+      "h100_eager_us": 312.958,
+      "h100_pcie_cuda_us_legacy": 22.139
+    },
+    "md_prot_8k_nbr96": {
+      "h100_cuda_us": 35.803,
+      "h100_eager_us": 311.759,
+      "h100_pcie_cuda_us_legacy": 37.173
+    },
+    "md_solv_16k_nbr128": {
+      "h100_cuda_us": 46.692,
+      "h100_eager_us": 574.313,
+      "h100_pcie_cuda_us_legacy": 49.807
+    },
+    "md_prot_12k_nbr128": {
+      "h100_cuda_us": 42.757,
+      "h100_eager_us": 436.883,
+      "h100_pcie_cuda_us_legacy": 43.731
+    },
+    "md_large_32k_nbr96": {
+      "h100_cuda_us": 31.486,
+      "h100_eager_us": 855.912,
+      "h100_pcie_cuda_us_legacy": 40.717
+    }
+  },
+  "task": "l3-chem-lj-coulomb-force",
+  "calibration_version": "sxm5_v3_authentic_upstream"
+}

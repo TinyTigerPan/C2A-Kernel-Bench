@@ -1,0 +1,20 @@
+name: gsplat_tile_rasterize
+level: L4
+source_repo: nerfstudio-project/gsplat
+source_file: gsplat/cuda/csrc/RasterizeToPixels3DGSSerialBatchFwd.cu
+inputs:
+  means2d:      {dtype: float32, shape: "[N, 2]", contiguous: true}
+  conics:       {dtype: float32, shape: "[N, 3]", contiguous: true}
+  colors:       {dtype: float32, shape: "[N, 3]", contiguous: true}
+  opacities:    {dtype: float32, shape: "[N]", contiguous: true}
+  tile_offsets: {dtype: int32, shape: "[grid_h * grid_w + 1]", contiguous: true}
+  flatten_ids:  {dtype: int32, shape: "[n_isects]", contiguous: true}
+  background:   {dtype: float32, shape: "[3]", contiguous: true}
+  image_height: {type: int}
+  image_width:  {type: int}
+outputs:
+  render_colors: {dtype: float32, shape: "[H, W, 3]"}
+  render_alphas: {dtype: float32, shape: "[H, W]"}
+constants: {tile_size: 16, max_alpha: 0.99, alpha_threshold: 0.0039215686, transmittance_threshold: 1.0e-4}
+accuracy: {atol: 5.0e-3, rtol: 5.0e-3, mean_abs_err: 1.0e-4}
+hardware_peak_910b3: {hbm_tbps: 1.6, fp32_vec_tflops: 19.6}

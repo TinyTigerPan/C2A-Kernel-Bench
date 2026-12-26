@@ -1,0 +1,20 @@
+schema_version = "1.4"
+
+[metadata]
+budget_tier = "standard"
+name = "l4-chem-dft-eri-rys-quadrature"
+level = "L4"
+category = "compchem_dft_eri_rys_quadrature"
+source_repo = "pyscf/gpu4pyscf"
+source_file = "gpu4pyscf/lib/gint/g2e_root2.cu"
+target_hardware = "Ascend910B3"
+reference_gpu = "NVIDIA H100 PCIe"
+
+[agent]
+timeout_sec = 5400.0
+
+[verifier]
+timeout_sec = 900.0
+
+[environment]
+build_timeout_sec = 600.0

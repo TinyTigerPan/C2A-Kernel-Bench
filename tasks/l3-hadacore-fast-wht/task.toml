@@ -1,0 +1,20 @@
+schema_version = "1.4"
+
+[metadata]
+budget_tier = "standard"
+name = "l3-hadacore-fast-wht"
+level = "L3"
+category = "hadamard_transform_quantization"
+source_repo = "vllm-project/vllm"
+source_file = "csrc/quantization/hadamard/hadacore/hadamard_transform_cuda.cu"
+target_hardware = "Ascend910B3"
+reference_gpu = "NVIDIA H100 PCIe"
+
+[agent]
+timeout_sec = 2700.0
+
+[verifier]
+timeout_sec = 600.0
+
+[environment]
+build_timeout_sec = 600.0

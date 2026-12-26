@@ -1,0 +1,80 @@
+{
+  "gpu": "NVIDIA H100 80GB HBM3 (SXM5)",
+  "cases": [
+    {
+      "name": "decode_b16_t1_h16_hv32_bf16",
+      "B": 16,
+      "T": 1,
+      "H": 16,
+      "HV": 32,
+      "state_dtype": "bfloat16",
+      "sigmoid_gate": false,
+      "out_max_diff": 0.00098,
+      "state_max_diff": 0.00098,
+      "h100_cuda_us": 11.683,
+      "min_state_bytes": 33554432,
+      "h100_pcie_cuda_us_legacy": 15.284
+    },
+    {
+      "name": "mtp_b16_t4_h16_hv32_bf16",
+      "B": 16,
+      "T": 4,
+      "H": 16,
+      "HV": 32,
+      "state_dtype": "bfloat16",
+      "sigmoid_gate": false,
+      "out_max_diff": 0.00195,
+      "state_max_diff": 0.00195,
+      "h100_cuda_us": 37.969,
+      "min_state_bytes": 83886080,
+      "h100_pcie_cuda_us_legacy": 59.05
+    },
+    {
+      "name": "mtp_b32_t4_h8_hv32_bf16",
+      "B": 32,
+      "T": 4,
+      "H": 8,
+      "HV": 32,
+      "state_dtype": "bfloat16",
+      "sigmoid_gate": true,
+      "out_max_diff": 0.00781,
+      "state_max_diff": 0.00195,
+      "h100_cuda_us": 69.546,
+      "min_state_bytes": 167772160,
+      "h100_pcie_cuda_us_legacy": 109.935
+    },
+    {
+      "name": "mtp_b64_t2_h16_hv32_fp16",
+      "B": 64,
+      "T": 2,
+      "H": 16,
+      "HV": 32,
+      "state_dtype": "float16",
+      "sigmoid_gate": false,
+      "out_max_diff": 0.00195,
+      "state_max_diff": 0.00024,
+      "h100_cuda_us": 83.658,
+      "min_state_bytes": 201326592,
+      "h100_pcie_cuda_us_legacy": 131.535
+    },
+    {
+      "name": "mtp_b8_t8_h16_hv32_bf16",
+      "B": 8,
+      "T": 8,
+      "H": 16,
+      "HV": 32,
+      "state_dtype": "bfloat16",
+      "sigmoid_gate": false,
+      "out_max_diff": 0.00391,
+      "state_max_diff": 0.00098,
+      "h100_cuda_us": 35.092,
+      "min_state_bytes": 75497472,
+      "h100_pcie_cuda_us_legacy": 57.35
+    }
+  ],
+  "calibration_mode": "sm90_official_bench_h100",
+  "timing_method": "cuda_event_official",
+  "geomean_sxm5_us": 39.03,
+  "geomean_pcie_us_legacy": 59.543,
+  "ratio_pcie_over_sxm5": 1.526
+}

@@ -1,0 +1,17 @@
+name: quantum_statevector_2q_gate
+level: L4
+source_repo: NVIDIA/cuQuantum
+source_file: samples/custatevec/custatevec/gate_application.cu
+inputs:
+  sv_re:     {dtype: float32, shape: "[N]", contiguous: true}
+  sv_im:     {dtype: float32, shape: "[N]", contiguous: true}
+  gate_re:   {dtype: float32, shape: "[4, 4]", contiguous: true}
+  gate_im:   {dtype: float32, shape: "[4, 4]", contiguous: true}
+  target0:   {type: int}
+  target1:   {type: int}
+  ctrl_mask: {type: int, default: 0}
+outputs:
+  out_re:    {dtype: float32, shape: "[N]"}
+  out_im:    {dtype: float32, shape: "[N]"}
+accuracy: {atol: 1.0e-5, rtol: 1.0e-5}
+hardware_peak_910b3: {hbm_tbps: 1.6, vec_fp32_tflops: 9.2}

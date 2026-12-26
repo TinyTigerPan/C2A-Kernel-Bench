@@ -1,0 +1,22 @@
+# Build artifacts & compiled shared libraries
+build/
+*.so
+*.o
+*.a
+*.cmake
+CMakeCache.txt
+CMakeFiles/
+
+# Python caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Runtime benchmark logs & checkpoints
+opt_trace.jsonl
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db

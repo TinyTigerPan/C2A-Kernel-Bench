@@ -1,0 +1,33 @@
+{
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "method": "upstream_original_cu (vLLM fused_kda_decode_kernel.cu SM90)",
+  "cases": {
+    "decode_b1_H48_onorm": {
+      "h100_cuda_us": 6.949,
+      "h100_eager_us": 403.708,
+      "h100_pcie_cuda_us_legacy": 160.128
+    },
+    "decode_b8_H48_onorm": {
+      "h100_cuda_us": 12.703,
+      "h100_eager_us": 412.025,
+      "h100_pcie_cuda_us_legacy": 172.768
+    },
+    "decode_b32_H48_onorm": {
+      "h100_cuda_us": 79.043,
+      "h100_eager_us": 977.089,
+      "h100_pcie_cuda_us_legacy": 267.68
+    },
+    "decode_b64_H48_onorm_lb": {
+      "h100_cuda_us": 153.939,
+      "h100_eager_us": 1766.765,
+      "h100_pcie_cuda_us_legacy": 502.912
+    },
+    "decode_b16_H96_onorm": {
+      "h100_cuda_us": 78.433,
+      "h100_eager_us": 974.417,
+      "h100_pcie_cuda_us_legacy": 307.392
+    }
+  },
+  "task": "l4-kimi-k3-kda-decode",
+  "calibration_version": "sxm5_v3_authentic_upstream"
+}

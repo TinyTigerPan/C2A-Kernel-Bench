@@ -1,0 +1,11 @@
+name: fsm_bitmask_top_p_probs
+level: L4
+source_repo: mlc-ai/xgrammar
+source_file: python/xgrammar/kernels/apply_token_bitmask_inplace_cuda.cu
+inputs:
+  logits:      {dtype: float32, shape: "[B, V]", contiguous: true}
+  bitmask:     {dtype: int32,   shape: "[B, ceil(V/32)]", contiguous: true, note: "bit (v & 31) of bitmask[b, v >> 5]: 1=allowed, 0=forbidden"}
+  top_p:       {type: float, note: "nucleus threshold in (0, 1]"}
+  temperature: {type: float, note: "positive temperature > 0"}
+outputs:
+  probs:       {dtype: float32, shape: "[B, V]", note: "masked, softmaxed, Top-P thresholded, and renormalized probabilities (all 0 if all tokens forbidden)"}

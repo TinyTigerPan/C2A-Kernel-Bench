@@ -1,0 +1,18 @@
+name: moe_grouped_topk_noaux
+level: L3
+source_repo: vllm-project/vllm
+source_file: csrc/moe/grouped_topk_kernels.cu
+inputs:
+  gating_logits:           {dtype: float32, shape: "[M, 256]", contiguous: true}
+  e_score_correction_bias: {dtype: float32, shape: "[256]", contiguous: true}
+  routed_scaling_factor:   {type: float, default: 2.5}
+constants:
+  num_experts: 256
+  num_groups: 8
+  topk_group: 4
+  topk: 8
+outputs:
+  topk_weights: {dtype: float32, shape: "[M, 8]"}
+  topk_ids:     {dtype: int32,   shape: "[M, 8]", note: "sorted descending by biased score; exact tie-break by smaller expert ID"}
+accuracy: {exact_id_match: 1.0, weight_atol: 1.0e-4, weight_rtol: 1.0e-4, max_rel_l2: 1.0e-4}
+hardware_peak_910b3: {hbm_tbps: 1.6, cube_bf16_tflops: 313.0}

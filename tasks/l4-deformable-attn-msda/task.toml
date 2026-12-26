@@ -1,0 +1,20 @@
+schema_version = "1.4"
+
+[metadata]
+budget_tier = "standard"
+name = "l4-deformable-attn-msda"
+level = "L4"
+category = "vision_multiscale_deformable_attention"
+source_repo = "fundamentalvision/Deformable-DETR"
+source_file = "models/ops/src/cuda/ms_deform_im2col_cuda.cuh"
+target_hardware = "Ascend910B3"
+reference_gpu = "NVIDIA H100 PCIe"
+
+[agent]
+timeout_sec = 5400.0
+
+[verifier]
+timeout_sec = 900.0
+
+[environment]
+build_timeout_sec = 600.0

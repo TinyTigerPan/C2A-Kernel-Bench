@@ -1,0 +1,16 @@
+name: complex_matched_filter_power
+level: L1
+source_repo: rapidsai/cusignal
+source_file: cusignal/convolution/complex_matched_filter_kernel.cu
+inputs:
+  x_re:   {dtype: float32, shape: "[B, N]", contiguous: true}
+  x_im:   {dtype: float32, shape: "[B, N]", contiguous: true}
+  h_re:   {dtype: float32, shape: "[N]", contiguous: true}
+  h_im:   {dtype: float32, shape: "[N]", contiguous: true}
+  window: {dtype: float32, shape: "[N]", contiguous: true}
+outputs:
+  z_re:   {dtype: float32, shape: "[B, N]"}
+  z_im:   {dtype: float32, shape: "[B, N]"}
+  power:  {dtype: float32, shape: "[B, N]"}
+accuracy: {atol: 1.0e-4, rtol: 1.0e-4}
+hardware_peak_910b3: {hbm_tbps: 1.6}

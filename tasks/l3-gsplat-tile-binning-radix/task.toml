@@ -1,0 +1,20 @@
+schema_version = "1.4"
+
+[metadata]
+budget_tier = "standard"
+name = "l3-gsplat-tile-binning-radix"
+level = "L3"
+category = "3dgs_tile_intersection_radix_binning"
+source_repo = "nerfstudio-project/gsplat"
+source_file = "gsplat/cuda/csrc/IntersectTile.cu"
+target_hardware = "Ascend910B3"
+reference_gpu = "NVIDIA H100 PCIe"
+
+[agent]
+timeout_sec = 2700.0
+
+[verifier]
+timeout_sec = 600.0
+
+[environment]
+build_timeout_sec = 600.0

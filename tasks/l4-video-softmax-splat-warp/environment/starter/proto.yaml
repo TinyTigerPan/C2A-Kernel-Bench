@@ -1,0 +1,10 @@
+name: video_softmax_splat_warp
+level: L4
+source_repo: sniklaus/softmax-splatting
+source_file: softsplat_cuda.py
+inputs:
+  img:    {dtype: float32, shape: "[B, C, H, W]", contiguous: true}
+  flow:   {dtype: float32, shape: "[B, 2, H, W]", contiguous: true}
+  metric: {dtype: float32, shape: "[B, 1, H, W]", contiguous: true}
+outputs:
+  out:    {dtype: float32, shape: "[B, C, H, W]", contiguous: true}

@@ -1,0 +1,20 @@
+schema_version = "1.4"
+
+[metadata]
+budget_tier = "standard"
+name = "l3-chem-lj-coulomb-force"
+level = "L3"
+category = "compchem_md_nonbonded_force"
+source_repo = "openmm/openmm"
+source_file = "platforms/cuda/src/kernels/nonbonded.cu"
+target_hardware = "Ascend910B3"
+reference_gpu = "NVIDIA H100 PCIe"
+
+[agent]
+timeout_sec = 2700.0
+
+[verifier]
+timeout_sec = 600.0
+
+[environment]
+build_timeout_sec = 600.0

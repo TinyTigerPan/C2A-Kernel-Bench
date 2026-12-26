@@ -1,0 +1,25 @@
+name: dp4_fused_adamw_reducescatter
+level: L5
+world_size: 4
+interconnect: Ascend910B3_FullMesh_HCCS
+source_repo: pytorch/pytorch
+source_file: aten/src/ATen/native/cuda/FusedAdamWKernel.cu
+inputs:
+  grad_full:        {dtype: bfloat16, shape: "[N_total]", contiguous: true, note: "rank-local full gradient before ReduceScatter"}
+  param_fp32_shard: {dtype: float32, shape: "[N_total/4]", contiguous: true, note: "FP32 master weight shard"}
+  exp_avg_shard:    {dtype: float32, shape: "[N_total/4]", contiguous: true, note: "AdamW first moment shard"}
+  exp_avg_sq_shard: {dtype: float32, shape: "[N_total/4]", contiguous: true, note: "AdamW second moment shard"}
+  lr:               {type: float, default: 1.0e-3}
+  beta1:            {type: float, default: 0.9}
+  beta2:            {type: float, default: 0.999}
+  eps:              {type: float, default: 1.0e-8}
+  weight_decay:     {type: float, default: 0.01}
+  step:             {type: int, default: 1, note: "step >= 1"}
+  group:            {type: ProcessGroup, world_size: 4, backend: hccl}
+outputs:
+  param_bf16_full:      {dtype: bfloat16, shape: "[N_total]", note: "updated BF16 full parameter tensor after AllGather"}
+  new_param_fp32_shard: {dtype: float32, shape: "[N_total/4]", note: "updated FP32 master weight shard"}
+  new_exp_avg_shard:    {dtype: float32, shape: "[N_total/4]", note: "updated first moment shard"}
+  new_exp_avg_sq_shard: {dtype: float32, shape: "[N_total/4]", note: "updated second moment shard"}
+accuracy: {bf16_atol: 2.0e-2, bf16_rtol: 2.0e-2, fp32_atol: 5.0e-4, fp32_rtol: 5.0e-4}
+hardware_peak_4x910b3: {hbm_tbps: 1.6, hccs_link_gbps: 196.0}

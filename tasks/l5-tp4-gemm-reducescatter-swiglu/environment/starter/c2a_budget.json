@@ -1,0 +1,7 @@
+{
+  "task_id": "l5-tp4-gemm-reducescatter-swiglu",
+  "level": "L5",
+  "tier": "standard",
+  "budget_sec": 7200,
+  "soft_margin_sec": 180
+}

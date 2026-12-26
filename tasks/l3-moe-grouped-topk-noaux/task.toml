@@ -1,0 +1,20 @@
+schema_version = "1.4"
+
+[metadata]
+budget_tier = "standard"
+name = "l3-moe-grouped-topk-noaux"
+level = "L3"
+category = "moe_grouped_topk_routing"
+source_repo = "vllm-project/vllm"
+source_file = "csrc/moe/grouped_topk_kernels.cu"
+target_hardware = "Ascend910B3"
+reference_gpu = "NVIDIA H100 PCIe"
+
+[agent]
+timeout_sec = 2700.0
+
+[verifier]
+timeout_sec = 600.0
+
+[environment]
+build_timeout_sec = 600.0

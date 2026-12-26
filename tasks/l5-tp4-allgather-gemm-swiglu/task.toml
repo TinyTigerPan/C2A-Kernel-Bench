@@ -1,0 +1,21 @@
+schema_version = "1.4"
+
+[metadata]
+budget_tier = "standard"
+name = "l5-tp4-allgather-gemm-swiglu"
+level = "L5"
+category = "multi_npu_mc2_allgather_gemm_swiglu"
+source_repo = "vllm-project/vllm"
+source_file = "csrc/custom_all_gather_reduce_scatter.cuh"
+target_hardware = "4x Ascend910B3 (HCCS)"
+reference_gpu = "2x NVIDIA H100 PCIe"
+num_npus = 4
+
+[agent]
+timeout_sec = 7200.0
+
+[verifier]
+timeout_sec = 900.0
+
+[environment]
+build_timeout_sec = 600.0

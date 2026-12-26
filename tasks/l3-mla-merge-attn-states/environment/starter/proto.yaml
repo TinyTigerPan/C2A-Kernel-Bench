@@ -1,0 +1,12 @@
+name: mla_merge_attn_states
+level: L3
+source_repo: vllm-project/vllm
+source_file: csrc/attention/merge_attn_states.cu
+inputs:
+  split_out: {dtype: bfloat16, shape: "[B, K_splits, H, D]", contiguous: true, constraint: "K_splits <= 16, D multiple of 16 (128..512)"}
+  split_lse: {dtype: float32,  shape: "[B, K_splits, H]",    contiguous: true, notes: "natural-log LSE; -inf denotes empty/masked split"}
+outputs:
+  merged_out: {dtype: bfloat16, shape: "[B, H, D]", contiguous: true}
+  merged_lse: {dtype: float32,  shape: "[B, H]",    contiguous: true}
+accuracy: {merged_out_atol: 2.0e-2, merged_out_rtol: 2.0e-2, merged_lse_atol: 1.0e-4, merged_lse_rtol: 1.0e-4}
+hardware_peak_910b3: {hbm_tbps: 1.6}

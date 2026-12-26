@@ -1,0 +1,13 @@
+name: w8a8_blockwise_fp8_gemm
+level: L3
+source_repo: vllm-project/vllm
+source_file: csrc/quantization/w8a8/fp8/per_token_group_quant.cu
+inputs:
+  a_q:     {dtype: uint8,   shape: "[M, K]",             contiguous: true, notes: "IEEE FP8-E4M3FN bit pattern (finite values), K multiple of 128"}
+  b_q:     {dtype: uint8,   shape: "[N, K]",             contiguous: true, notes: "IEEE FP8-E4M3FN bit pattern (finite values), N multiple of 128"}
+  a_scale: {dtype: float32, shape: "[M, K // 128]",      contiguous: true, notes: "1x128 fine-grained activation scales"}
+  b_scale: {dtype: float32, shape: "[N // 128, K // 128]", contiguous: true, notes: "128x128 fine-grained weight block scales"}
+outputs:
+  out:     {dtype: bfloat16, shape: "[M, N]", contiguous: true}
+accuracy: {atol: 4.0e-2, rtol: 4.0e-2}
+hardware_peak_910b3: {hbm_tbps: 1.6, bf16_cube_tflops: 313.0}

@@ -1,0 +1,16 @@
+name: fused_qk_rmsnorm_scale
+level: L1
+source_repo: flashinfer-ai/flashinfer
+source_file: include/flashinfer/norm.cuh
+inputs:
+  q:        {dtype: bfloat16, shape: "[M, Hq, D]", contiguous: true}
+  k:        {dtype: bfloat16, shape: "[M, Hk, D]", contiguous: true}
+  q_weight: {dtype: bfloat16, shape: "[D]", contiguous: true}
+  k_weight: {dtype: bfloat16, shape: "[D]", contiguous: true}
+  scale:    {type: float}
+  eps:      {type: float, default: 1.0e-6}
+outputs:
+  q_out:    {dtype: bfloat16, shape: "[M, Hq, D]"}
+  k_out:    {dtype: bfloat16, shape: "[M, Hk, D]"}
+accuracy: {atol: 2.5e-2, rtol: 2.5e-2}
+hardware_peak_910b3: {hbm_tbps: 1.6}

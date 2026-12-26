@@ -1,0 +1,18 @@
+name: sp4_mamba2_state_pass
+level: L5
+world_size: 4
+interconnect: Ascend910B3_FullMesh_HCCS
+source_repo: state-spaces/mamba
+source_file: mamba_ssm/ops/triton/ssd_state_passing.py
+inputs:
+  y_local:           {dtype: float32, shape: "[B, S_loc, H, P]", contiguous: true, note: "local zero-init SSM output, H=16, P=64"}
+  C_local:           {dtype: float32, shape: "[B, S_loc, H, N_st]", contiguous: true, note: "local C projection, N_st=64"}
+  dA_cumsum_local:   {dtype: float32, shape: "[B, S_loc, H]", contiguous: true, note: "cumulative log-decay <= 0 from chunk start"}
+  chunk_state_local: {dtype: float32, shape: "[B, H, P, N_st]", contiguous: true, note: "rank-local zero-init final 2D state"}
+  chunk_decay_local: {dtype: float32, shape: "[B, H]", contiguous: true, note: "exp(total_log_decay_r) in (0, 1]"}
+  group:             {type: ProcessGroup, world_size: 4, backend: hccl}
+outputs:
+  y_global:           {dtype: float32, shape: "[B, S_loc, H, P]", note: "exact boundary-corrected SSM output"}
+  final_state_global: {dtype: float32, shape: "[B, H, P, N_st]", note: "exact prefix global final 2D state"}
+accuracy: {atol: 1.0e-4, rtol: 1.0e-4}
+hardware_peak_4x910b3: {hbm_tbps: 1.6, hccs_link_gbps: 196.0}

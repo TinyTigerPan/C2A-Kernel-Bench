@@ -1,0 +1,16 @@
+name: deepseek_v4_qnorm_rope_kv
+level: L3
+source_repo: vllm-project/vllm
+source_file: csrc/fused_deepseek_v4_qnorm_rope_kv_insert_kernel.cu
+inputs:
+  q:                {dtype: bfloat16, shape: "[N, H, 512]", contiguous: true, in_place: true}
+  kv:               {dtype: bfloat16, shape: "[N, 512]", contiguous: true}
+  k_cache:          {dtype: bfloat16, shape: "[num_blocks, cache_block_size, 512]", contiguous: true, in_place: true}
+  slot_mapping:     {dtype: int64, shape: "[N_insert]", contiguous: true, constraint: "N_insert <= N; -1 skips"}
+  position_ids:     {dtype: int64, shape: "[N]", contiguous: true}
+  cos_sin_cache:    {dtype: float32, shape: "[max_pos, 64]", contiguous: true}
+  eps:              {type: float, default: 1.0e-6}
+  cache_block_size: {type: int, default: 64}
+  apply_q_norm:     {type: bool, default: true}
+accuracy: {atol: 3.5e-2, rtol: 3.5e-2}
+hardware_peak_910b3: {hbm_tbps: 1.6}

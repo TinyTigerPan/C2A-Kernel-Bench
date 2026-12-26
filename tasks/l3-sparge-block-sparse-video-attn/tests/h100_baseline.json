@@ -1,0 +1,33 @@
+{
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "method": "upstream_official_lib (SpargeAttn / SM90 CUDA Block-Sparse)",
+  "cases": {
+    "video_b1_h8_s512_d64_k4": {
+      "h100_cuda_us": 127.938,
+      "h100_eager_us": 205.08,
+      "h100_pcie_cuda_us_legacy": 110.671
+    },
+    "video_b1_h8_s1024_d64_k4": {
+      "h100_cuda_us": 126.632,
+      "h100_eager_us": 205.373,
+      "h100_pcie_cuda_us_legacy": 109.252
+    },
+    "video_b1_h8_s1024_d128_k8": {
+      "h100_cuda_us": 132.398,
+      "h100_eager_us": 217.012,
+      "h100_pcie_cuda_us_legacy": 110.133
+    },
+    "video_b2_h8_s1024_d128_k4": {
+      "h100_cuda_us": 132.121,
+      "h100_eager_us": 229.593,
+      "h100_pcie_cuda_us_legacy": 109.763
+    },
+    "video_b1_h8_s2048_d128_k8": {
+      "h100_cuda_us": 127.42,
+      "h100_eager_us": 356.788,
+      "h100_pcie_cuda_us_legacy": 109.238
+    }
+  },
+  "task": "l3-sparge-block-sparse-video-attn",
+  "calibration_version": "sxm5_v3_authentic_upstream"
+}

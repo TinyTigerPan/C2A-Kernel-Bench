@@ -1,0 +1,7 @@
+{
+  "task_id": "l1-stem-complex-fft-chirp-mul",
+  "level": "L1",
+  "tier": "standard",
+  "budget_sec": 1200,
+  "soft_margin_sec": 120
+}

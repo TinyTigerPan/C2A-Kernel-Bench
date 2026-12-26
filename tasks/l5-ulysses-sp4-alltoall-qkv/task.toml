@@ -1,0 +1,21 @@
+schema_version = "1.4"
+
+[metadata]
+budget_tier = "standard"
+name = "l5-ulysses-sp4-alltoall-qkv"
+level = "L5"
+category = "multi_npu_ulysses_sp4_alltoall_rope"
+source_repo = "flashinfer-ai/flashinfer"
+source_file = "include/flashinfer/comm/ulysses_all_to_all.cuh"
+target_hardware = "4x Ascend910B3 (HCCS)"
+reference_gpu = "2x NVIDIA H100 PCIe"
+num_npus = 4
+
+[agent]
+timeout_sec = 7200.0
+
+[verifier]
+timeout_sec = 900.0
+
+[environment]
+build_timeout_sec = 600.0

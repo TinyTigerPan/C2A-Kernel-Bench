@@ -1,0 +1,20 @@
+schema_version = "1.4"
+
+[metadata]
+budget_tier = "standard"
+name = "l2-paged-kv-cache-fp8-write"
+level = "L2"
+category = "llm_serving_paged_kv_cache_quant_scatter"
+source_repo = "vllm-project/vllm"
+source_file = "csrc/cache_kernels.cu"
+target_hardware = "Ascend910B3"
+reference_gpu = "NVIDIA H100 PCIe"
+
+[agent]
+timeout_sec = 1800.0
+
+[verifier]
+timeout_sec = 600.0
+
+[environment]
+build_timeout_sec = 600.0

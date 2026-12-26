@@ -1,0 +1,12 @@
+name: marlin_w4a16_dequant_gemm
+level: L3
+source_repo: vllm-project/vllm
+source_file: csrc/quantization/marlin/marlin.cu
+inputs:
+  x:      {dtype: bfloat16, shape: "[M, K]",       contiguous: true, constraint: "K multiple of 128"}
+  w_q4:   {dtype: uint8,    shape: "[N, K // 2]",  contiguous: true, packing: "low nibble = col 2j, high nibble = col 2j+1; symmetric zero-point 8 -> signed q-8 in [-8, 7]"}
+  scales: {dtype: bfloat16, shape: "[N, K // 128]", contiguous: true, notes: "group-128 scale along K"}
+outputs:
+  out:    {dtype: bfloat16, shape: "[M, N]", contiguous: true}
+accuracy: {atol: 4.0e-2, rtol: 4.0e-2}
+hardware_peak_910b3: {hbm_tbps: 1.6, bf16_cube_tflops: 313.0}

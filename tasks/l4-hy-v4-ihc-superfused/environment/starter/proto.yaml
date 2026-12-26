@@ -1,0 +1,23 @@
+name: hy_v4_ihc_superfused
+level: L4
+source_repo: vllm-project/vllm
+source_file: csrc/hy_v4_ihc_kernels.cu
+inputs:
+  residual_in: {dtype: bfloat16, shape: "[M, 4, H]", contiguous: true}
+  x:           {dtype: bfloat16, shape: "[M, H]", optional: true}
+  post_in:     {dtype: float32, shape: "[M, 4]", optional: true}
+  weight:      {dtype: float32, shape: "[8, 4*H]", contiguous: true}
+  hc_scale:    {dtype: float32, shape: "[2]", contiguous: true}
+  hc_base:     {dtype: float32, shape: "[8]", contiguous: true}
+  norm_weight: {dtype: bfloat16, shape: "[H]", contiguous: true}
+  magnitude:   {type: float, default: 2.0}
+  hc_eps:      {type: float, default: 0.0}
+  rms_eps:     {type: float, default: 1.0e-6}
+  var_eps:     {type: float, default: 1.0e-6}
+outputs:
+  hidden_out:   {dtype: bfloat16, shape: "[M, H]", contiguous: true}
+  post_out:     {dtype: float32, shape: "[M, 4]", contiguous: true}
+  residual_out: {dtype: bfloat16, shape: "[M, 4, H]", contiguous: true}
+constraints:
+  S: 4
+  H: [2048, 4096, 6144]

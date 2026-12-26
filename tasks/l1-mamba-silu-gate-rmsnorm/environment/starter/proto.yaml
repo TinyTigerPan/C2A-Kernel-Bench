@@ -1,0 +1,14 @@
+name: mamba_silu_gate_rmsnorm
+level: L1
+source_repo: vllm-project/vllm
+source_file: vllm/model_executor/layers/mamba/ops/layernorm_gated.py
+inputs:
+  x:                {dtype: bfloat16, shape: "[M, N]", contiguous: true}
+  z:                {dtype: bfloat16, shape: "[M, N]", contiguous: true}
+  weight:           {dtype: bfloat16, shape: "[N]", contiguous: true}
+  out:              {dtype: bfloat16, shape: "[M, N]", contiguous: true, out_in_place: true}
+  group_size:       {type: int, constraint: "N % group_size == 0 and group_size % 16 == 0"}
+  norm_before_gate: {type: bool, default: true}
+  eps:              {type: float, default: 1.0e-6}
+accuracy: {atol: 3.5e-2, rtol: 3.5e-2}
+hardware_peak_910b3: {hbm_tbps: 1.6}

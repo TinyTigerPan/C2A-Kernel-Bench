@@ -1,0 +1,13 @@
+name: moe_align_block_size
+level: L2
+source_repo: vllm-project/vllm
+source_file: csrc/moe/moe_align_sum_kernels.cu
+inputs:
+  topk_ids:            {dtype: int32, shape: "[M, topk]", contiguous: true}
+  num_experts:         {type: int, range: "1..512"}
+  block_size:          {type: int, range: "16..256"}
+  sorted_token_ids:    {dtype: int32, shape: "[max_num_tokens_padded]", contiguous: true, out_in_place: true}
+  expert_ids:          {dtype: int32, shape: "[max_num_m_blocks]", contiguous: true, out_in_place: true}
+  num_tokens_post_pad: {dtype: int32, shape: "[1]", contiguous: true, out_in_place: true}
+accuracy: {exact_integer_match: true, intra_expert_permutation_allowed: true}
+hardware_peak_910b3: {hbm_tbps: 1.6}
