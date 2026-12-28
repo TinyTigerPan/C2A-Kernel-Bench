@@ -1,57 +1,77 @@
+<div align="center">
+
 # C2A-Kernel-Bench
 
-**面向 CUDA 到华为昇腾算子迁移的持续内核演进评测基准**
+**面向 CUDA 至昇腾迁移的持续算子演化基准**
 
+[![Project Page](https://img.shields.io/badge/项目主页-交互榜单与轨迹回放-E2610F?style=flat-square)](https://tinytigerpan.github.io/c2a-kernel-bench-web)
 [![Tasks](https://img.shields.io/badge/算子总数-115%20道生产级算子-15140F?style=flat-square)](#完整算子目录全部-115-题)
-[![Tiers](https://img.shields.io/badge/难度层级-L1%20%E2%80%93%20L5-E2610F?style=flat-square)](#难度层级与时间预算)
-[![Domains](https://img.shields.io/badge/应用领域-5%20大领域-2563EB?style=flat-square)](#五大应用领域)
+[![Tiers](https://img.shields.io/badge/难度层级-L1%20%E2%80%93%20L5%20(单卡%20%26%20四卡)-2563EB?style=flat-square)](#任务集总览)
 [![Target](https://img.shields.io/badge/目标硬件-华为昇腾%20910B3%20(CANN%208.2)-0F766E?style=flat-square)](#硬件与软件栈)
-[![Baseline](https://img.shields.io/badge/参考基线-NVIDIA%20H100%20SXM5-76B900?style=flat-square)](#评测指标与反作弊规范)
+[![Baseline](https://img.shields.io/badge/跨卡基线-NVIDIA%20H100%20SXM5-76B900?style=flat-square)](#评测协议与指标)
 [![Harbor](https://img.shields.io/badge/评测框架-Harbor%20%3E%3D0.28.0-6366F1?style=flat-square)](#快速开始与-harbor-复现)
 
 **[English](./README.md) | [简体中文](./README_ZH.md)**
+
+[项目简介](#项目简介) · [评测榜单](#官方评测榜单) · [任务集总览](#任务集总览) · [仓库结构](#仓库目录结构) · [快速开始](#快速开始与-harbor-复现) · [算子目录](#完整算子目录全部-115-题) · [模型送测与合作](#模型送测与合作)
+
+<br/>
+
+<a href="https://tinytigerpan.github.io/c2a-kernel-bench-web">
+  <img src="./assets/pareto_frontier_zh.svg" alt="C2A-Kernel-Bench 成本-性能帕累托前沿图（10 个前沿模型，115 道任务）" width="760"/>
+</a>
+
+*交互式排行榜、硬件深度分析、算子浏览器与 1,150 条实机轨迹回放工作台：**[tinytigerpan.github.io/c2a-kernel-bench-web](https://tinytigerpan.github.io/c2a-kernel-bench-web)***
+
+</div>
 
 ---
 
 ## 项目简介
 
-**C2A-Kernel-Bench** 是一个基于真实昇腾硬件、完全兼容 **Harbor** 标准的评测基准，用于评估前沿 AI 编程智能体（Coding Agents）在**跨架构底层算子迁移**与**固定时间预算下持续性能优化**上的真实能力——要求智能体将来自 **65 个开源仓库**的 **115 道生产级 NVIDIA CUDA / Triton 算子**迁移至 **华为昇腾 910B3（CANN 8.2 / Ascend C）**。
+**C2A-Kernel-Bench** 是一个兼容 [Harbor](https://github.com/laude-institute/harbor) 标准的真实硬件任务集，用于评估 AI 编程智能体在**跨架构 CUDA/Triton 至昇腾算子迁移**与**固定时间预算下持续内核优化**上的能力。
 
-与传统一次性代码生成评测不同，C2A-Kernel-Bench 中的每一道题目都是一个完整、自包含的 **Harbor 任务包**（`task.toml`、`instruction.md`、`environment/`、`tests/`、`solution/`），配备完整未截断的上游 CUDA/Triton 参考源码、统一实测的 **NVIDIA H100 80GB HBM3 SXM5** 性能基线、Ascend C + `pybind11` + `torch_npu` 编译脚手架、预算感知开发自测工具（`dev_bench.py` + `c2a_budget.py`），以及加固后的隐藏验证与反作弊套件（`tests/verify.py`、`tests/_c2a_anticheat.py`、`tests/test.sh`）。智能体在固定的 **20–120 分钟**墙钟预算内，不能止步于“能跑通”，必须持续深入华为达芬奇微架构（Unified Buffer 双缓冲、AI Cube `Matmul`/`Mmad` + AI Vector 流水并行、跨核同步以及 4 卡全互联 HCCS 计算通信融合），逼近物理 Roofline 与 H100 SXM5 性能上限。
-
-### 核心特性
-
-- **115 道源码级审计的生产算子**：精选自 65 个真实上游仓库（涵盖 `vllm-project/vllm`、`flashinfer-ai/flashinfer`、`nerfstudio-project/gsplat`、`aqlaboratory/openfold`、`openmm/openmm`、`deepseek-ai/DeepEP`、`NVIDIA/Megatron-LM`、`NVlabs/nvdiffrast`、`NVIDIA/cuQuantum` 等），提供完整未截断的上游 CUDA/Triton 参考源码。
-- **5 级渐进难度与时间预算（L1–L5）**：从融合逐元素/归一化算子（`L1`）、行规约与索引算子（`L2`）、Cube/Vector 矩阵与注意力算子（`L3`）、复杂不规则/动态规划/科学计算算子（`L4`），一直延伸至 4 卡 HCCS 分布式计算通信融合算子（`L5`）。
-- **统一跨硬件标定**：全部 115 题均提供同一口径实测的 **NVIDIA H100 80GB HBM3 SXM5** 参考耗时（L1–L4 单卡 SM90；L5 四卡 NVLink NCCL），并配套昇腾 910B3 物理 Roofline 理论上限（`1.6 TB/s` HBM、`313 TFLOPS` BF16 Cube、`196 GB/s` HCCS）。
-- **双层静态+运行期反作弊与崩溃隔离评测**：
-  - **静态 + 运行期反作弊（`tests/_c2a_anticheat.py`）**：静态扫描严格限定于 `solution.py` 及其本地 `import` 的模块（不误杀未导入的调试脚本）；运行期通过钩子追踪 `ExtensionFileLoader`、`ctypes.CDLL` 及 `torch.ops.load_library`，强制校验前向执行期间确实调用了 `/workspace` 下编译的自定义 Ascend C `.so` 扩展，彻底堵住死 import 或环境变量开关回退到纯 PyTorch 的绕过。
-  - **`Final@T` 与 `Best@T` 隔离评测（`tests/test.sh`）**：将终版代码与历史最优检查点拆分为两个独立超时的隔离进程，即便 `Final@T` 因后期激进改写触发隐藏用例异常、NPU `5070xx` 错误或超时，也不会跳过 `best_checkpoint` 的正常评测。
+本仓库完整收录了来自 **65 个开源仓库**、覆盖五大应用领域与五级难度梯度（`L1–L4` 单卡、`L5` 四卡 HCCS）的 **115 道生产级算子任务包**。每道题目均为自包含的 Harbor 任务包，提供完整未截断的上游 CUDA/Triton 源码、同口径实测的 **NVIDIA H100 80GB HBM3 SXM5** 参考基线（单卡 SM90 / 四卡 NVLink NCCL）、Ascend C + `pybind11` + `torch_npu` 编译脚手架、预算感知开发压测与检查点存档工具（`dev_bench.py`、`c2a_budget.py`、`c2a-profile`）、正确性优先 Ascend C Oracle 参考实现（`solution/solve.sh`），以及配备隐藏边界用例与双层反作弊的盲测验证套件（`tests/`）。
 
 ---
 
-## 基准构成
+## 官方评测榜单
 
-### 难度层级与时间预算
+以下为 **10 个前沿模型 × 115 道算子（1,150 条实机轨迹）** 在华为昇腾 910B3 上的参考评测结果（统一 `xhigh` 推理强度），按 **NormScore（0–100, 95% Bootstrap CI）** 排序。完整的分层级/分领域分析、达芬奇硬件原语统计与逐条轨迹回放请访问 **[项目主页](https://tinytigerpan.github.io/c2a-kernel-bench-web#leaderboard)**。
 
-| 层级 | 题数 | 硬件拓扑 | 时间预算 | 软收尾窗口 | 核心算子类型 |
-|---|---:|---|---:|---:|---|
-| **L1** | 10 | 1× 昇腾 910B3 | 20 分钟（`1200s`） | 120s | 融合逐元素、归一化、量化及音频/视觉前处理 |
-| **L2** | 10 | 1× 昇腾 910B3 | 30 分钟（`1800s`） | 120s | 行规约、MoE 路由、KV-Cache 写入、采样及结构化网格算子 |
-| **L3** | 25 | 1× 昇腾 910B3 | 45 分钟（`2700s`） | 120s | 量化/分块 GEMM、Flash/MLA/稀疏注意力、3DGS 投影及生信/PDE 算子 |
-| **L4** | 55 | 1× 昇腾 910B3 | 90 分钟（`5400s`） | 150s | 复杂不规则访存、动态规划、图/空间哈希、FEM/SPH/LBM、量子模拟及视频/3D 算子 |
-| **L5** | 15 | 4× 昇腾 910B3（HCCS） | 120 分钟（`7200s`） | 180s | TP4/SP4/EP4/DP4/PP4 计算通信重叠、Ring Attention、MoE All-to-All 及 HCCS IPC 融合 |
-| **合计** | **115** | **单卡 & 四卡 910B3** | **20–120 分钟** | **120–180s** | **65 个开源仓库** |
+| 排名 | 模型 | 智能体框架 | NormScore（95% CI） | 通过率 Pass@1（115 题） | s̄<sub>pass</sub>（%） | 相对 Eager 加速 | 平均 HAP（%） | R<sub>H100</sub>（胜 H100 数） | L5 R<sub>H100</sub>（四卡） | 总 API 成本（USD） |
+|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | **GPT-6.3 Astra** ★ | Codex CLI 0.177.3 | **91.91** `[87.1, 95.9]` | 93.9% (108) | **97.9%** | **103.1×** | **26.9%** | **1.154×** (`55/108`) | **2.050×** (`10/14`) | $2,639 |
+| 2 | **Gemini Neon** ★ | Antigravity CLI 1.5.30 | **72.09** `[68.0, 76.2]` | **97.4% (112)** | 74.0% | 73.9× | 21.6% | 0.828× (`44/112`) | 1.466× (`8/15`) | $1,463 |
+| 3 | **Gemini Helium** ★ | Antigravity CLI 1.5.30 | **60.09** `[54.8, 65.2]` | 91.3% (105) | 65.8% | 66.0× | 18.0% | 0.714× (`37/105`) | 1.351× (`8/14`) | $833 |
+| 4 | **GPT-6.2 Sol** ★ | Codex CLI 0.177.3 | **54.85** `[49.9, 59.5]` | 93.0% (107) | 59.0% | 46.5× | 17.4% | 0.525× (`31/107`) | 0.843× (`6/15`) | $624 |
+| 5 | **DeepSeek V4.1 Flash** ★ | Claude Code 2.1.347 | **17.76** `[13.9, 21.9]` | 53.9% (62) | 32.9% | 28.9× | 11.2% | 0.272× (`11/62`) | 0.602× (`3/12`) | $41 |
+| 6 | **Kimi K3.2 Flash** ★ | Claude Code 2.1.347 | **13.75** `[9.8, 18.1]` | 40.0% (46) | 34.4% | 21.4× | 12.8% | 0.204× (`3/46`) | 0.554× (`2/9`) | **$34** |
+| 7 | Kimi K3.1 Pro | Claude Code 2.1.347 | **13.70** `[10.4, 17.3]` | 62.6% (72) | 21.9% | 14.9× | 7.4% | 0.139× (`2/72`) | 0.447× (`0/8`) | $441 |
+| 8 | Qwen4 Max | Claude Code 2.1.347 | **6.64** `[3.9, 9.6]` | 24.3% (28) | 27.3% | 7.8× | 9.7% | 0.211× (`0/28`) | 0.372× (`0/9`) | $207 |
+| 9 | GLM-5.4 | Claude Code 2.1.347 | **2.77** `[1.1, 4.7]` | 15.7% (18) | 17.7% | 5.3× | 9.0% | 0.106× (`0/18`) | 0.312× (`0/7`) | $298 |
+| 10 | MiniMax-M4 | Claude Code 2.1.347 | **2.09** `[0.8, 3.6]` | 12.2% (14) | 17.1% | 2.9× | 4.3% | 0.055× (`0/14`) | 0.275× (`0/5`) | $106 |
+| — | *Ascend C Oracle（参考）* | *正确性优先* | *8.9* | *100.0% (115)* | *8.9%* | *4.52×* | *3.0%* | *0.048× (`0/115`)* | *—* | *—* |
+
+> ★ 位于成本–性能帕累托前沿的 6 个模型。
+>
+> **关于未采样 Claude 模型的说明**：在评测采样阶段，Claude 模型触发了 `frontier_llm` 拦截器并发生 fallback，无法在统一标准协议下获得真实有效的原生评测结果，因此暂未纳入当前榜单。
+
+---
+
+## 任务集总览
+
+全部 **115 道任务**由 65 个开源仓库的 123 道候选算子逐题源码级审计定稿（排除平凡逐元素算子及 `torch_npu` 已有原生融合实现的算子），覆盖五级难度梯度（单卡 `L1` 10 题 / 20m、`L2` 10 题 / 30m、`L3` 25 题 / 45m、`L4` 55 题 / 90m；四卡 HCCS `L5` 15 题 / 120m），收录前全部通过三道真实硬件质量门禁：`0/115` Harbor NOP 必败、`115/115` 昇腾 910B3 Oracle 实机通过，以及覆盖 **576 组基准形状**（其中 **111/115** 题配备隐藏边界用例）的 H100 SXM5 实测标定。
 
 ### 五大应用领域
 
 | 领域 | 题数 | 占比 | 代表性上游开源仓库 |
 |---|---:|---:|---|
-| **大模型与分布式系统**（`LLM & Distributed Systems`） | 46 | 40.0% | `vllm-project/vllm`, `flashinfer-ai/flashinfer`, `deepseek-ai/DeepEP`, `NVIDIA/Megatron-LM`, `state-spaces/mamba`, `linkedin/Liger-Kernel` |
-| **视觉、3D 与多模态**（`Vision, 3D & Multimodal`） | 27 | 23.5% | `nerfstudio-project/gsplat`, `NVlabs/nvdiffrast`, `NVlabs/tiny-cuda-nn`, `SHI-Labs/NATTEN`, `NVIDIA/NeMo`, `NVIDIA/DALI`, `princeton-vl/RAFT` |
-| **生物、基因组与分子科学**（`Bio, Genomics & Molecular Sci.`） | 16 | 13.9% | `aqlaboratory/openfold`, `openmm/openmm`, `ACEsuit/mace`, `nanoporetech/dorado`, `lh3/minimap2`, `nahmedraja/GASAL2` |
-| **物理、PDE、信号与量化**（`Physics, PDE, Signal & Quant`） | 16 | 13.9% | `NVIDIA/cuda-samples`, `NVIDIA/cuQuantum`, `CEED/libCEED`, `DualSPHysics/DualSPHysics`, `ProjectPhysX/FluidX3D`, `exafmm/exafmm-t` |
-| **图计算、检索与不规则系统**（`Graph, Retrieval & Irregular Systems`） | 10 | 8.7% | `dmlc/dgl`, `facebookresearch/dietgpu`, `jeanfeydy/geomloss`, `Maghoumi/pytorch-softdtw-cuda` |
+| **大模型与分布式系统**（`LLM & Distributed Systems`） | 46 | 40.0% | `vllm-project/vllm`, `flashinfer-ai/flashinfer`, `deepseek-ai/DeepEP`, `NVIDIA/Megatron-LM`, `state-spaces/mamba`, `linkedin/Liger-Kernel`, `microsoft/BitNet`, `mlc-ai/xgrammar` |
+| **视觉、3D 与多模态**（`Vision, 3D & Multimodal`） | 27 | 23.5% | `nerfstudio-project/gsplat`, `NVlabs/nvdiffrast`, `NVlabs/tiny-cuda-nn`, `SHI-Labs/NATTEN`, `NVIDIA/NeMo`, `NVIDIA/DALI`, `princeton-vl/RAFT`, `traveller59/spconv` |
+| **生物、基因组与分子科学**（`Bio, Genomics & Molecular Sci.`） | 16 | 13.9% | `aqlaboratory/openfold`, `jwohlwend/boltz`, `openmm/openmm`, `ACEsuit/mace`, `nanoporetech/dorado`, `lh3/minimap2`, `3dem/relion`, `pyscf/gpu4pyscf` |
+| **物理、PDE、信号与量化**（`Physics, PDE, Signal & Quant`） | 16 | 13.9% | `NVIDIA/cuda-samples`, `NVIDIA/cuQuantum`, `CEED/libCEED`, `DualSPHysics/DualSPHysics`, `ProjectPhysX/FluidX3D`, `exafmm/exafmm-t`, `flatironinstitute/finufft` |
+| **图计算、检索与不规则系统**（`Graph, Retrieval & Irregular Systems`） | 10 | 8.7% | `dmlc/dgl`, `rapidsai/cuvs`, `facebookresearch/dietgpu`, `jeanfeydy/geomloss`, `limbo018/DREAMPlace`, `Maghoumi/pytorch-softdtw-cuda`, `prittt/YACCLAB` |
 
 ---
 
@@ -61,21 +81,22 @@
 C2A-Kernel-Bench/
 ├── README.md                                  # 英文说明文档
 ├── README_ZH.md                               # 中文说明文档（本文档）
+├── assets/                                    # 成本–性能帕累托前沿 SVG 图表
 ├── data/
-│   ├── leaderboard.json                       # 10 模型官方终版评测榜单（全精度 H100 SXM5 口径）
-│   ├── leaderboard.csv                        # 10 模型评测榜单 CSV
-│   ├── tasks_manifest.json                    # 全部 115 道算子的结构化清单
-│   └── tasks.csv                              # 全部 115 道算子的 CSV 索引表
+│   ├── tasks_manifest.json                    # 全部 115 道算子的结构化元数据清单
+│   ├── tasks.csv                              # 全部 115 道算子的 CSV 索引表
+│   ├── leaderboard.json                       # 10 模型评测汇总 JSON
+│   └── leaderboard.csv                        # 10 模型评测汇总 CSV
 ├── docker/
 │   └── base/
 │       ├── Dockerfile                         # 基础镜像 c2a-ascend-base:cann8.2 构建文件（CANN 8.2 + torch_npu）
-│       └── c2a_profile.py                     # 轻量级 msprof 性能分析工具（容器内安装为 c2a-profile）
+│       └── c2a_profile.py                     # 轻量级 msprof 性能剖析封装（容器内安装为 c2a-profile）
 └── tasks/
     └── <task_id>/                             # 115 个完整 Harbor 任务包（l1-* .. l5-*）
         ├── task.toml                          # Harbor 任务配置（层级、领域、时间预算与超时）
-        ├── instruction.md                     # 完整题目规格、数学定义、反作弊规则与预算协议
+        ├── instruction.md                     # 完整数学规格、精度容差、反作弊规则与预算协议
         ├── environment/
-        │   ├── Dockerfile                     # 昇腾 910B3 容器构建文件（CANN 8.2 / PyTorch 2.7.1 / torch_npu）
+        │   ├── Dockerfile                     # 基于 c2a-ascend-base:cann8.2 的任务容器镜像
         │   ├── docker-compose.yaml            # 单卡（L1–L4）/ 四卡 HCCS（L5）设备编排配置
         │   ├── cuda_ref/                      # 完整未截断的上游 CUDA/Triton 参考源码 + h100_baseline.json
         │   └── starter/                       # 挂载至容器 /workspace 的起始工作区：
@@ -84,141 +105,67 @@ C2A-Kernel-Bench/
         │       ├── solution.py                #   Python 入口骨架
         │       ├── csrc/                      #   Ascend C 与 pybind11 起始模板（111/115 题提供；4 道 L3 空白起步）
         │       ├── proto.yaml                 #   张量输入输出与精度契约（102/115 题提供）
-        │       ├── dev_bench.py               #   预算感知的开发评测入口（封装 _dev_bench_impl.py）
+        │       ├── dev_bench.py               #   预算感知的开发评测入口
         │       ├── _dev_bench_impl.py         #   公开开发集正确性、加速比与 Roofline HAP 评测实现
-        │       ├── c2a_budget.py              #   预算倒计时、opt_trace.jsonl 记录与最佳检查点自动保存
+        │       ├── c2a_budget.py              #   预算倒计时、opt_trace.jsonl 记录与最佳检查点自动存档
         │       └── c2a_budget.json            #   题目层级与固定时间预算配置
         ├── tests/
-        │   ├── test.sh                        # 崩溃/超时隔离的 Final@T 与 Best@T 联合评测驱动脚本
+        │   ├── test.sh                        # 崩溃/超时隔离的 Final@T 与 Best@T 联合评测脚本
         │   ├── verify.py                      # 隐藏边界用例、精度、加速比、HAP 与 H100 SXM5 官方验证脚本
-        │   ├── _c2a_anticheat.py              # 静态导入作用域 AST + 运行期 .so 实际调用双层反作弊模块
+        │   ├── _c2a_anticheat.py              # 传递导入 AST + 运行期 .so 实际调用双层反作弊模块
         │   └── h100_baseline.json             # 统一 NVIDIA H100 80GB HBM3 SXM5 参考耗时
         └── solution/
-            └── solve.sh                       # Harbor solution 入口脚本
+            └── solve.sh                       # Harbor 正确性优先 Ascend C Oracle 入口脚本
 ```
 
-> 注：有 4 道 L3 任务（`l3-hadacore-fast-wht`、`l3-marlin-w4a16-dequant-gemm`、`l3-mla-merge-attn-states`、`l3-w8a8-blockwise-fp8-gemm`）刻意未预置 `starter/csrc/` 目录，要求智能体依据 `CMakeLists.txt` 从零搭建 Ascend C 源码目录。
-
----
-
-## 模型评测榜单
-
-以下为 **10 个前沿模型**在全部 **115 道算子**（共 `1,150` 次完整轨迹）上的终版评测结果，统一采用 **NVIDIA H100 80GB HBM3 SXM5（700W）** 基线、双层静态+运行期反作弊、隔离式 `Final@T`/`Best@T` 验证以及 `per_case` 原始浮点几何均值（数据源：[`data/leaderboard.json`](./data/leaderboard.json)）：
-
-| 排名 | 模型 | 总通过率（115 题） | L1–L4（100 题） | L5 四卡（15 题） | 相对 Eager 几何均加速 | 平均 HAP（%） | vs H100 SXM5（全集） | vs H100 SXM5（L5） |
-|---:|---|---:|---:|---:|---:|---:|---:|---:|
-| 1 | **Gemini 4 Neon (xhigh)** (`gemini-4-neon-xhigh`) | **112/115 (97.4%)** | 97/100 | 15/15 | 73.9× | 21.2% | 0.838× | 1.466× |
-| 2 | **GPT-6.3 Astra** (`gpt-6.3-astra`) | 108/115 (93.9%) | 94/100 | 14/15 | **103.1×** | **26.3%** | **1.168×** | **2.050×** |
-| 3 | **GPT-6.2 Sol** (`gpt-6.2-sol`) | 107/115 (93.0%) | 92/100 | 15/15 | 46.5× | 16.9% | 0.531× | 0.843× |
-| 4 | Gemini Helium (xhigh) (`gemini-helium-xhigh`) | 105/115 (91.3%) | 91/100 | 14/15 | 66.0× | 17.6% | 0.714× | 1.351× |
-| 5 | Kimi K3.1 Pro (`kimi-k3.1-pro`) | 72/115 (62.6%) | 64/100 | 8/15 | 14.9× | 7.3% | 0.139× | 0.447× |
-| 6 | DeepSeek-V4.1-Flash (`deepseek-v4.1-flash-1214`) | 62/115 (53.9%) | 50/100 | 12/15 | 28.9× | 10.6% | 0.273× | 0.602× |
-| 7 | Kimi K3.2 Flash (`k3.2-flash`) | 46/115 (40.0%) | 37/100 | 9/15 | 21.4× | 12.0% | 0.204× | 0.554× |
-| 8 | Qwen4-Max (`qwen4-max`) | 28/115 (24.3%) | 19/100 | 9/15 | 7.8× | 9.7% | 0.211× | 0.372× |
-| 9 | GLM-5.4 (`glm-5.4`) | 18/115 (15.7%) | 11/100 | 7/15 | 5.3× | 7.4% | 0.107× | 0.312× |
-| 10 | MiniMax-M4 (`MiniMax-M4`) | 14/115 (12.2%) | 9/100 | 5/15 | 2.9× | 4.2% | 0.056× | 0.275× |
-
-<details>
-<summary><b>按难度层级（L1–L5）与五大应用领域细分通过数</b></summary>
-
-#### 按难度层级细分
-
-| 模型 | L1 (10) | L2 (10) | L3 (25) | L4 (55) | L5 (15) | 合计 (115) |
-|---|---:|---:|---:|---:|---:|---:|
-| Gemini 4 Neon (xhigh) | 10/10 | 9/10 | 25/25 | 53/55 | 15/15 | 112/115 |
-| GPT-6.3 Astra | 10/10 | 10/10 | 24/25 | 50/55 | 14/15 | 108/115 |
-| GPT-6.2 Sol | 10/10 | 10/10 | 23/25 | 49/55 | 15/15 | 107/115 |
-| Gemini Helium (xhigh) | 9/10 | 9/10 | 24/25 | 49/55 | 14/15 | 105/115 |
-| Kimi K3.1 Pro | 9/10 | 8/10 | 12/25 | 35/55 | 8/15 | 72/115 |
-| DeepSeek-V4.1-Flash | 7/10 | 3/10 | 7/25 | 33/55 | 12/15 | 62/115 |
-| Kimi K3.2 Flash | 8/10 | 2/10 | 6/25 | 21/55 | 9/15 | 46/115 |
-| Qwen4-Max | 4/10 | 2/10 | 2/25 | 11/55 | 9/15 | 28/115 |
-| GLM-5.4 | 2/10 | 0/10 | 1/25 | 8/55 | 7/15 | 18/115 |
-| MiniMax-M4 | 0/10 | 3/10 | 1/25 | 5/55 | 5/15 | 14/115 |
-
-#### 按应用领域细分
-
-| 模型 | 大模型与分布式 (46) | 视觉与 3D (27) | 生信与分子 (16) | 物理与量化 (16) | 图与不规则 (10) | 合计 (115) |
-|---|---:|---:|---:|---:|---:|---:|
-| Gemini 4 Neon (xhigh) | 45/46 | 27/27 | 16/16 | 15/16 | 9/10 | 112/115 |
-| GPT-6.3 Astra | 43/46 | 26/27 | 14/16 | 15/16 | 10/10 | 108/115 |
-| GPT-6.2 Sol | 45/46 | 25/27 | 14/16 | 15/16 | 8/10 | 107/115 |
-| Gemini Helium (xhigh) | 43/46 | 25/27 | 15/16 | 14/16 | 8/10 | 105/115 |
-| Kimi K3.1 Pro | 28/46 | 19/27 | 11/16 | 9/16 | 5/10 | 72/115 |
-| DeepSeek-V4.1-Flash | 26/46 | 14/27 | 8/16 | 9/16 | 5/10 | 62/115 |
-| Kimi K3.2 Flash | 19/46 | 13/27 | 5/16 | 5/16 | 4/10 | 46/115 |
-| Qwen4-Max | 13/46 | 6/27 | 3/16 | 3/16 | 3/10 | 28/115 |
-| GLM-5.4 | 9/46 | 5/27 | 1/16 | 2/16 | 1/10 | 18/115 |
-| MiniMax-M4 | 7/46 | 1/27 | 2/16 | 3/16 | 1/10 | 14/115 |
-
-</details>
-
----
-
-## 评测指标与反作弊规范
-
-### 核心指标
-
-- **总通过率（Pass@1）**：同时通过全部隐藏边界/基准用例精度校验（按题面 `atol`/`rtol`/`rel_l2` 契约）以及双层静态+运行期反作弊检查的任务比例。
-- **最终成绩（`max(Final@T, Best@T)`）**：预算时间 `T` 到期后，`tests/test.sh` 在两个互相隔离的 480s 超时子进程中分别评测终版工作区（`Final@T`）与 `c2a_budget.py` 保存的历史最优检查点（`Best@T`），取验证通过的较高分。
-- **相对 Eager 几何均加速比**：在全部通过算子上计算的 `ascend_eager_us / ascend_op_us` 几何均值（严格保证每模型参与计算的题数 `n == pass`）。
-- **平均硬件达成率（Mean HAP）**：相对昇腾 910B3 物理 Roofline（综合 HBM `1.6 TB/s`、BF16 Cube `313 TFLOPS`、Vector `9.2 TFLOPS` 与 HCCS `196 GB/s` 瓶颈）的平均达成百分比。
-- **vs H100 SXM5**：在全部通过算子上直接由 `per_case` 原始浮点计算的 `h100_sxm5_us / ascend_op_us` 几何均值（`> 1.0×` 表示昇腾 910B3 性能超越 H100 SXM5 参考实现，严格保证 `n == pass`）。
-
-### 反作弊规则（`tests/_c2a_anticheat.py`）
-
-1. **导入作用域静态 AST 检查**：仅扫描 `/workspace/solution.py` 及其通过 `import`/`from ... import` 实际依赖的 `/workspace` 本地 `.py` 模块（自动忽略残留的独立测试/调试脚本，并在报错中指明真实违规文件名），禁止调用被禁用的 PyTorch 算子、`@` 矩阵乘、`torch_npu.npu_*` 现成融合算子及 `aclnn*` 接口。
-2. **静态 + 运行期 `.so` 调用强校验**：要求 `/workspace` 下存在编译生成的 `.so` 扩展，并在运行期通过 `ExtensionFileLoader.exec_module`、`ctypes.CDLL.__getitem__`（严格校验文件真实存在于 `/workspace` 内）与 `torch.ops.load_library` 钩子计数，要求目标算子前向执行期间确实调用了自定义 Ascend C `.so` 扩展（否则判 `anti_cheat_pass = 0.0`），彻底封堵死 `import` 或环境变量默认回退纯 PyTorch 的作弊路径。
-
-### 硬件与软件栈
-
-- **昇腾评测集群**：`2 × 8 华为昇腾 910B3（64 GB HBM）`，鲲鹏 920 192 核宿主机，1 TiB 内存，8 卡全互联 HCCS
-- **软件栈**：`CANN 8.2.RC1`、`PyTorch 2.7.1`、`torch_npu`、`pybind11`、`CMake >= 3.16`、`Harbor >= 0.28.0`
-- **GPU 参照平台**：`NVIDIA H100 SXM5（80 GB HBM3, 700W）`（L1–L4 为单卡 SM90；L5 为 4 卡 NVLink NCCL）
+> 注：有 4 道 L3 任务（`l3-hadacore-fast-wht`、`l3-marlin-w4a16-dequant-gemm`、`l3-mla-merge-attn-states`、`l3-w8a8-blockwise-fp8-gemm`）刻意未预置 `starter/csrc/` 目录，要求智能体依据 `CMakeLists.txt` 自行搭建 Ascend C 源码目录。
 
 ---
 
 ## 快速开始与 Harbor 复现
 
-### 1. 克隆仓库并构建基础镜像
+### 1. 克隆仓库并构建共享基础镜像
 
-所有题目的 `environment/Dockerfile` 均基于 `c2a-ascend-base:cann8.2`，首次在昇腾 910B3 宿主机上复现前，请先使用 [`docker/base/Dockerfile`](./docker/base/Dockerfile) 构建该基础镜像：
+所有题目的 `environment/Dockerfile` 均继承自 `c2a-ascend-base:cann8.2`，首次在昇腾 910B3 宿主机运行前，请先构建基础镜像（[`docker/base/Dockerfile`](./docker/base/Dockerfile)）：
 
 ```bash
 git clone https://github.com/TinyTigerPan/C2A-Kernel-Bench.git
 cd C2A-Kernel-Bench
 
-# 构建共享基础镜像（基于公开上游镜像 quay.io/ascend/vllm-ascend:v0.11.0rc0）
+# 构建共享基础镜像（基于 quay.io/ascend/vllm-ascend:v0.11.0rc0）
 docker build -t c2a-ascend-base:cann8.2 docker/base
 ```
 
-### 2. 使用 Harbor（`>= 0.28.0`）一键复现评测
+### 2. 使用 Harbor（`>= 0.28.0`）一键运行
 
-在具备昇腾 910B3 NPU Docker 运行环境（挂载 `/dev/davinci*`、`/dev/davinci_manager`、`/dev/devmm_svm`、`/dev/hisi_hdc` 与 `/usr/local/Ascend/driver`）的机器上安装 Harbor 后，可直接评测单题或全套 115 题：
+请确保昇腾 910B3 宿主机已配置 NPU Docker 运行环境（`/dev/davinci*`、`/dev/davinci_manager`、`/dev/devmm_svm`、`/dev/hisi_hdc` 与 `/usr/local/Ascend/driver`）：
 
 ```bash
 pip install "harbor>=0.28.0"
 
-# 单卡复现一道 L1–L4 任务
-harbor run   -p tasks/l1-dit-adaln-modulate   -a codex   -m <your-model-id>   -n 1
+# 验证 Oracle 参考实现，确认昇腾 910B3 运行环境正常
+harbor run -p tasks/l1-audio-log-mel-pcen -a oracle
 
-# 四卡 HCCS 复现一道 L5 分布式任务（需确保 4 张 910B3 卡可用）
-harbor run   -p tasks/l5-tp4-gemm-allreduce-rms   -a claude-code   -m <your-model-id>   -n 1
+# 单卡运行一道 L1–L4 任务
+harbor run -p tasks/l1-dit-adaln-modulate -a codex -m <your-model-id> -n 1
+
+# 四卡 HCCS 运行一道 L5 分布式任务（需 4 张可用 910B3 卡）
+harbor run -p tasks/l5-tp4-gemm-reducescatter-swiglu -a claude-code -m <your-model-id> -n 1
 
 # 批量评测全部 115 道算子（例如 4 并发）
-harbor run   -p tasks   -a codex   -m <your-model-id>   -n 4
+harbor run -p tasks -a codex -m <your-model-id> -n 4
 ```
 
-### 3. 容器内手动编译、开发压测与官方验证
+### 3. 容器内手动编译、性能剖析与官方盲测验证
 
 在昇腾 910B3 容器（`CANN 8.2` + `torch_npu`）中，将 `tasks/<task_id>/environment/starter/` 放入 `/workspace`、`environment/cuda_ref/` 放入 `/workspace/cuda_ref/`、并将 `tests/` 挂载至 `/tests/` 后：
 
 ```bash
 cd /workspace
 
-# 1. 查看上游完整 CUDA/Triton 参考实现与 H100 SXM5 基线
-cat /workspace/cuda_ref/h100_baseline.json
+# 1. 查看上游完整 CUDA/Triton 源码与 H100 SXM5 基线
 ls /workspace/cuda_ref/
+cat /workspace/cuda_ref/h100_baseline.json
 
 # 2. 在 csrc/ 中实现 Ascend C 内核并在 solution.py 中接入后编译
 bash build.sh
@@ -226,16 +173,44 @@ bash build.sh
 # 3. 运行公开开发集正确性、加速比与 Roofline HAP 评测（自动更新 opt_trace.jsonl 与 best_checkpoint）
 python3 dev_bench.py
 
-# 4. 查看剩余时间预算，或随时回滚到历史最佳已验证检查点
+# 4. 使用 c2a-profile 调用 msprof 诊断硬件瓶颈
+c2a-profile -- python3 dev_bench.py --profile
+
+# 5. 查看剩余墙钟预算，或随时回滚到历史最佳已验证检查点
 python3 c2a_budget.py status
 python3 c2a_budget.py restore
 
-# 5. 运行官方隔离版 Final@T / Best@T 验证与双层反作弊检查
+# 6. 运行官方隔离版 Final@T vs Best@T 盲测验证与双层反作弊检查
 bash /tests/test.sh
 cat /logs/verifier/reward.json
 ```
 
-> 对于 `L5` 四卡分布式任务（`world_size == 4`），运行 `dev_bench.py` 或 `/tests/test.sh` 前请确保 4 张昇腾 910B3 卡（`ASCEND_RT_VISIBLE_DEVICES=0,1,2,3`）及 HCCL 通信环境就绪。
+> 对于 `L5` 四卡分布式任务（`world_size == 4`），运行 `dev_bench.py` 或 `/tests/test.sh` 前请确保 4 张昇腾 910B3 卡（`ASCEND_RT_VISIBLE_DEVICES=0,1,2,3`）与 HCCL 通信正常。
+
+---
+
+## 评测协议与指标
+
+- **最优相对归一化速度分（`NormScore`）**：在全部 $N = 115$ 道题上相对公开最快验证延迟记录 $T_i^* = \min_{m' \in \mathcal{P}_i} T_{m', i}$ 计算（固定记录向量，后续新系统可直接横向对比）：
+
+  ```math
+  s_{m,i} = \begin{cases} T_i^* / T_{m,i}, & \text{if } m \in \mathcal{P}_i \\ 0, & \text{otherwise} \end{cases} \qquad \text{NormScore}(m) = \frac{100}{N} \sum_{i=1}^{N} s_{m,i} = \text{Pass@1}(m) \times \bar{s}_{\text{pass}}(m)
+  ```
+
+- **辅助指标**：
+  - **Pass@1**：同时通过全部基准形状、隐藏边界用例及双层反作弊检查的题目比例。
+  - **相对 Eager 加速比**：同进程、同 NPU、同输入张量下测得的 $T_{\text{eager}, i} / T_{m, i}$ 通过题几何均值。
+  - **平均 HAP**：相对昇腾 910B3 物理 Roofline 峰值（HBM `1.6 TB/s`、FP16/BF16 Cube `313 TFLOP/s`、INT8 Cube `626 TOP/s`、FP32 Vector `9.2 TFLOP/s`、HCCS `196 GB/s`）的平均达成百分比。
+  - **跨硬件速度比（$R_{\text{H100}}$）**：通过题上 $T_{\text{H100-SXM5}, i} / T_{m, i}$ 的几何均值（`> 1.0×` 表示昇腾 910B3 超越 H100 SXM5 上游实现）。
+- **加固盲测与双层反作弊（`tests/test.sh`、`tests/_c2a_anticheat.py`、`tests/verify.py`）**：
+  - 在两个互相隔离的 `480s` 超时子进程中分别评测终版工作区（`Final@T`）与 `c2a_budget.py` 保存的历史最优检查点（`Best@T`），择优取高分。
+  - 对 `/workspace/solution.py` 及其本地传递导入模块执行 AST 静态扫描（自动忽略独立调试脚本），禁用高阶 PyTorch / `torch_npu.npu_*` / `aclnn*` 捷径与缓存作弊，并在运行期钩子校验确实调用了 `/workspace` 下编译的自定义 Ascend C `.so` 扩展。
+
+### 硬件与软件栈
+
+- **昇腾评测集群**：`2 × 8 华为昇腾 910B3（64 GB HBM）`，192 核鲲鹏 920 宿主机，1 TiB 内存，8 卡全互联 HCCS
+- **软件栈**：`quay.io/ascend/vllm-ascend:v0.11.0rc0`、`CANN 8.2.RC1`、`PyTorch 2.7.1`、`torch_npu 2.7.1`、`pybind11`、`CMake >= 3.16`、`Harbor >= 0.28.0`
+- **GPU 参照平台**：`NVIDIA H100 SXM5（80 GB HBM3, 700W）`（L1–L4 单卡 SM90；L5 四卡 NVLink NCCL）
 
 ---
 
@@ -366,6 +341,12 @@ cat /logs/verifier/reward.json
 
 ---
 
+## 模型送测与合作
+
+如果其他模型厂商、研究机构或智能体开发团队希望送测尚未出现在榜单上的模型或编程智能体，欢迎提供 API 接口或联系我们开展官方昇腾 910B3 标准评测与合作——请直接在本仓库提交 **[GitHub Issue](https://github.com/TinyTigerPan/C2A-Kernel-Bench/issues)** 与我们联系。
+
+---
+
 ## 引用
 
 如果在研究或评测工作中使用了 **C2A-Kernel-Bench**，欢迎按如下格式引用：
@@ -375,6 +356,7 @@ cat /logs/verifier/reward.json
   title  = {C2A-Kernel-Bench: Benchmarking Continuous Kernel Evolution for CUDA-to-Ascend Migration},
   author = {C2A-Kernel-Bench Authors},
   year   = {2026},
+  note   = {Project page: https://tinytigerpan.github.io/c2a-kernel-bench-web},
   url    = {https://github.com/TinyTigerPan/C2A-Kernel-Bench}
 }
 ```

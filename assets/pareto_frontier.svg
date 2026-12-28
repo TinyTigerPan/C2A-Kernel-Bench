@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 396" width="680" height="396" role="img" aria-label="C2A-Kernel-Bench Cost-Performance Pareto Frontier">
+  <rect x="0.5" y="0.5" width="679" height="395" rx="10" fill="#F4F2EC" stroke="#DDD8CC" stroke-width="1"/>
+  <text x="64" y="28" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="500" letter-spacing="0.08em" fill="#6A675D">NORMALIZED SPEED SCORE (0–100)</text>
+  <text x="646" y="354" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="500" letter-spacing="0.08em" fill="#6A675D">TOTAL API COST (115 TASKS, USD, LOG₁₀)</text>
+  <line x1="64" y1="295.7" x2="646" y2="295.7" stroke="#E5E1D7" stroke-width="1"/>
+  <text x="54" y="299.7" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" fill="#8C887B">0</text>
+  <line x1="64" y1="248.1" x2="646" y2="248.1" stroke="#E5E1D7" stroke-width="1"/>
+  <text x="54" y="252.1" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" fill="#8C887B">20</text>
+  <line x1="64" y1="200.4" x2="646" y2="200.4" stroke="#E5E1D7" stroke-width="1"/>
+  <text x="54" y="204.4" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" fill="#8C887B">40</text>
+  <line x1="64" y1="152.8" x2="646" y2="152.8" stroke="#E5E1D7" stroke-width="1"/>
+  <text x="54" y="156.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" fill="#8C887B">60</text>
+  <line x1="64" y1="105.2" x2="646" y2="105.2" stroke="#E5E1D7" stroke-width="1"/>
+  <text x="54" y="109.2" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" fill="#8C887B">80</text>
+  <line x1="64" y1="57.5" x2="646" y2="57.5" stroke="#E5E1D7" stroke-width="1"/>
+  <text x="54" y="61.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" fill="#8C887B">100</text>
+  <line x1="101.6" y1="48" x2="101.6" y2="310" stroke="#E5E1D7" stroke-width="1"/>
+  <text x="101.6" y="330" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" fill="#8C887B">$30</text>
+  <line x1="234.9" y1="48" x2="234.9" y2="310" stroke="#E5E1D7" stroke-width="1"/>
+  <text x="234.9" y="330" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" fill="#8C887B">$100</text>
+  <line x1="356.6" y1="48" x2="356.6" y2="310" stroke="#E5E1D7" stroke-width="1"/>
+  <text x="356.6" y="330" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" fill="#8C887B">$300</text>
+  <line x1="490.0" y1="48" x2="490.0" y2="310" stroke="#E5E1D7" stroke-width="1"/>
+  <text x="490.0" y="330" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" fill="#8C887B">$1k</text>
+  <line x1="611.7" y1="48" x2="611.7" y2="310" stroke="#E5E1D7" stroke-width="1"/>
+  <text x="611.7" y="330" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" fill="#8C887B">$3k</text>
+  <path d="M116.9,263.0 L135.1,253.4 L437.7,165.1 L469.7,152.6 L532.1,124.0 L597.5,76.8 L597.5,310.0 L116.9,310.0 Z" fill="#15140F" fill-opacity="0.048"/>
+  <path d="M116.9,263.0 L135.1,253.4 L437.7,165.1 L469.7,152.6 L532.1,124.0 L597.5,76.8" fill="none" stroke="#15140F" stroke-width="1.35" stroke-dasharray="4 3.2"/>
+  <line x1="64" y1="310.0" x2="646" y2="310.0" stroke="#15140F" stroke-width="1.2"/>
+  <circle cx="399.4" cy="263.1" r="14.9" fill="#0E8576" fill-opacity="0.10" stroke="#0E8576" stroke-width="1.35"/>
+  <polygon points="399.4,258.3 404.0,267.4 394.9,267.4" fill="#0E8576" stroke="#FAF9F5" stroke-width="1.6" stroke-linejoin="round"/>
+  <circle cx="315.6" cy="279.9" r="11.5" fill="#8D4A9E" fill-opacity="0.10" stroke="#8D4A9E" stroke-width="1.35"/>
+  <polygon points="315.6,275.1 320.4,279.9 315.6,284.6 310.9,279.9" fill="#8D4A9E" stroke="#FAF9F5" stroke-width="1.6" stroke-linejoin="round"/>
+  <circle cx="356.0" cy="289.1" r="10.4" fill="#5C6978" fill-opacity="0.10" stroke="#5C6978" stroke-width="1.35"/>
+  <rect x="352.8" y="285.9" width="6.5" height="6.5" fill="#5C6978" stroke="#FAF9F5" stroke-width="1.6"/>
+  <circle cx="241.2" cy="290.7" r="9.8" fill="#9B6443" fill-opacity="0.10" stroke="#9B6443" stroke-width="1.35"/>
+  <polygon points="245.0,288.5 245.0,292.9 241.2,295.1 237.4,292.9 237.4,288.5 241.2,286.4" fill="#9B6443" stroke="#FAF9F5" stroke-width="1.6" stroke-linejoin="round"/>
+  <circle cx="597.5" cy="76.8" r="16.9" fill="#2A46D0" fill-opacity="0.20" stroke="#2A46D0" stroke-width="2.0"/>
+  <circle cx="597.5" cy="76.8" r="3.8" fill="#2A46D0" stroke="#FAF9F5" stroke-width="1.6"/>
+  <circle cx="532.1" cy="124.0" r="17.1" fill="#E2610F" fill-opacity="0.20" stroke="#E2610F" stroke-width="2.0"/>
+  <rect x="528.9" y="120.8" width="6.5" height="6.5" fill="#E2610F" stroke="#FAF9F5" stroke-width="1.6"/>
+  <circle cx="469.7" cy="152.6" r="16.8" fill="#C98212" fill-opacity="0.20" stroke="#C98212" stroke-width="2.0"/>
+  <polygon points="469.7,147.8 474.4,152.6 469.7,157.3 464.9,152.6" fill="#C98212" stroke="#FAF9F5" stroke-width="1.6" stroke-linejoin="round"/>
+  <circle cx="437.7" cy="165.1" r="16.9" fill="#4A80DE" fill-opacity="0.20" stroke="#4A80DE" stroke-width="2.0"/>
+  <circle cx="437.7" cy="165.1" r="3.8" fill="#4A80DE" stroke="#FAF9F5" stroke-width="1.6"/>
+  <circle cx="135.1" cy="253.4" r="14.2" fill="#B9386B" fill-opacity="0.20" stroke="#B9386B" stroke-width="2.0"/>
+  <polygon points="138.8,251.2 138.8,255.6 135.1,257.8 131.3,255.6 131.3,251.2 135.1,249.0" fill="#B9386B" stroke="#FAF9F5" stroke-width="1.6" stroke-linejoin="round"/>
+  <circle cx="116.9" cy="263.0" r="13.1" fill="#3AA392" fill-opacity="0.20" stroke="#3AA392" stroke-width="2.0"/>
+  <polygon points="116.9,258.2 121.5,267.3 112.4,267.3" fill="#3AA392" stroke="#FAF9F5" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="417.4" y="258.1" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="400" fill="#8C887B" stroke="#F4F2EC" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">Kimi Pro</text>
+  <text x="315.6" y="262.9" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="400" fill="#8C887B" stroke="#F4F2EC" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">Qwen4 Max</text>
+  <text x="370.0" y="293.1" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="400" fill="#8C887B" stroke="#F4F2EC" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">GLM-5.4</text>
+  <text x="227.2" y="294.7" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="400" fill="#8C887B" stroke="#F4F2EC" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">MiniMax-M4</text>
+  <text x="575.5" y="80.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600" fill="#15140F" stroke="#F4F2EC" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">Astra $2,639</text>
+  <text x="510.1" y="118.0" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600" fill="#15140F" stroke="#F4F2EC" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">Neon $1,463</text>
+  <text x="491.7" y="159.6" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600" fill="#15140F" stroke="#F4F2EC" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">Helium $833</text>
+  <text x="415.7" y="158.1" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600" fill="#15140F" stroke="#F4F2EC" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">Sol $624</text>
+  <text x="139.1" y="231.4" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600" fill="#15140F" stroke="#F4F2EC" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">DeepSeek $41</text>
+  <text x="138.9" y="279.0" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600" fill="#15140F" stroke="#F4F2EC" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">Kimi Flash $34</text>
+  <text x="340.0" y="380" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.3" fill="#6A675D">Y-axis: NormScore (0–100) · X-axis: total API cost (log₁₀) · bubble area scales with Pass@1 · dashed line = Pareto frontier</text>
+</svg>
