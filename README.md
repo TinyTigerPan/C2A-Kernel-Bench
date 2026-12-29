@@ -4,6 +4,7 @@
 
 **Benchmarking Continuous Kernel Evolution for CUDA-to-Ascend Migration**
 
+[![arXiv:2612.44332](https://img.shields.io/badge/arXiv-2612.44332-b31b1b?style=flat-square)](https://arxiv.org/abs/2612.44332)
 [![Project Page](https://img.shields.io/badge/Project%20Page-Leaderboard%20%26%20Trajectory%20Studio-E2610F?style=flat-square)](https://tinytigerpan.github.io/c2a-kernel-bench-web)
 [![Tasks](https://img.shields.io/badge/Tasks-115%20Production%20Operators-15140F?style=flat-square)](#task-catalog-all-115-operators)
 [![Tiers](https://img.shields.io/badge/Tiers-L1%20%E2%80%93%20L5%20(1%C3%97%20%26%204%C3%97%20NPU)-2563EB?style=flat-square)](#task-suite-overview)
@@ -349,14 +350,16 @@ We welcome model providers, research labs, and agent developers who would like t
 
 ## Citation
 
-If you use **C2A-Kernel-Bench** in your research or evaluation pipeline, please cite:
+If you use **C2A-Kernel-Bench** in your research or evaluation pipeline, please cite [our paper](https://arxiv.org/abs/2612.44332).
 
 ```bibtex
 @misc{c2a_kernel_bench_2026,
-  title  = {C2A-Kernel-Bench: Benchmarking Continuous Kernel Evolution for CUDA-to-Ascend Migration},
-  author = {C2A-Kernel-Bench Authors},
-  year   = {2026},
-  note   = {Project page: https://tinytigerpan.github.io/c2a-kernel-bench-web},
-  url    = {https://github.com/TinyTigerPan/C2A-Kernel-Bench}
+  title         = {{C2A-Kernel-Bench}: Benchmarking Continuous Kernel Evolution for {CUDA}-to-{Ascend} Migration},
+  author        = {Xianpan Zhou and Yin Zhang and Tao Wu},
+  year          = {2026},
+  eprint        = {2612.44332},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+  url           = {https://arxiv.org/abs/2612.44332}
 }
 ```
